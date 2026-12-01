@@ -91,7 +91,7 @@ function Hero({ lang, dict, spotlight: gromics }: SectionProps & { spotlight: Pr
               <span className="font-heading text-xl font-medium">{gromics.title[lang]}</span>
               <span className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{gromics.summary[lang]}</span>
             </Link>
-            <div className="glass flex animate-rise flex-col gap-1 rounded-[28px] p-6 [animation-delay:480ms] sm:w-60 lg:w-auto lg:self-end">
+            <div className="glass flex animate-rise flex-col gap-1 rounded-[28px] p-6 [animation-delay:480ms] sm:w-60 sm:self-end lg:w-auto">
               <CountUp value={stats[0].value} suffix={stats[0].suffix} className="font-heading text-5xl font-semibold" />
               <span className="text-sm font-medium text-muted-foreground">{stats[0].label[lang]}</span>
             </div>

@@ -670,8 +670,11 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   Edge headless (login, Welcome desktop & 820px, Portfolio "Showing 6 of 6", detail PMSF) tampil baik
   dengan foto profil — versi terbaru `main` sudah ter-deploy. Isi Life OS setelah login belum dicek
   (Claude tidak memegang password; diuji Rahul).
-- Catatan kecil: di lebar iPad (820px) kartu "100+" di Welcome ikut setinggi kartu project sehingga
-  bagian bawahnya kosong — bisa dirapikan nanti.
+- **Perbaikan Welcome:** di lebar tablet (sm–lg, mis. iPad 820px) kartu "100+" ikut melar setinggi
+  kartu project (flex-row `align-items: stretch`) → bawahnya kosong. `app/[lang]/page.tsx`:
+  `lg:self-end` → `sm:self-end`, kartu kini setinggi isinya & sejajar bawah kartu project. Skill
+  UI/UX Pro Max (`--stack html-tailwind`) hanya memberi pedoman umum flex. Lint & build lolos;
+  screenshot lokal 500px (HP: tetap lebar penuh di bawah kartu), 820px, 1280px (tak berubah).
 
 ### 2026-11-12 — Sesi 14: Foto profil asli
 - Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
