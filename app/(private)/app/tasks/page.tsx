@@ -50,7 +50,11 @@ async function TasksContent({ searchParams }: { searchParams: PageProps<"/app/ta
     return (
       <>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <nav aria-label="Filter konteks" className="-mx-1 flex max-w-full gap-2 overflow-x-auto px-1 pb-1">
+          {/* HP: geser + pudar di kanan (pr-8 agar chip terakhir lepas dari pudar). md+: membungkus, semua terlihat. */}
+          <nav
+            aria-label="Filter konteks"
+            className="-mx-1 flex max-w-full gap-2 overflow-x-auto pt-1 pr-8 pb-1 pl-1 [mask-image:linear-gradient(to_right,#000_calc(100%-2rem),transparent)] md:flex-wrap md:overflow-visible md:px-1 md:[mask-image:none]"
+          >
             <Link
               href={href({ ctx: null })}
               aria-current={!activeCtx ? "page" : undefined}

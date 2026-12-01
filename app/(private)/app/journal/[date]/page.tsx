@@ -73,8 +73,11 @@ async function JournalDay({
           {/* key = tanggal → editor baru tiap pindah hari (isi tidak tercampur). */}
           <JournalEditor key={date} date={date} entry={entry} dateLabel={label} />
 
-          <aside className="flex flex-col gap-5 lg:sticky lg:top-6">
-            <JournalSearchForm />
+          {/* md–lg: kalender & tulisan terbaru berdampingan agar sel kalender tidak melar (iPad). */}
+          <aside className="flex flex-col gap-5 md:grid md:grid-cols-2 md:items-start lg:sticky lg:top-6 lg:flex">
+            <div className="md:col-span-2">
+              <JournalSearchForm />
+            </div>
             <JournalCalendar month={month} selected={date} today={today} days={days} />
             <section aria-labelledby="journal-recent" className="flex flex-col gap-3">
               <h2 id="journal-recent" className="px-1 text-sm font-semibold text-subtle">

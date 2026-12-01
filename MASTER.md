@@ -686,6 +686,13 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - Temuan tampilan iPad (820px): kalender Jurnal turun ke bawah editor dan memakai lebar penuh →
   sel tanggal ±90px & lingkaran "hari ini" terlalu besar; chip konteks di Tasks terpotong di kanan
   (bisa digeser, tapi tanpa petunjuk visual).
+- **Perbaikan iPad:** Jurnal (`app/(private)/app/journal/[date]/page.tsx`) — sidebar di md–lg jadi
+  grid 2 kolom (pencarian selebar penuh, kalender & "Tulisan terbaru" berdampingan; lg tetap kolom
+  samping) → sel kalender 40px (sebelumnya ±90px). Tasks (`tasks/page.tsx`) — chip konteks md+
+  membungkus (semua terlihat); HP tetap geser dengan pudar di kanan (`mask-image`, `pr-8` agar chip
+  terakhir bebas pudar, `pt-1` agar ring fokus tidak terpotong). Lint & build lolos; dicek lokal
+  dengan login (hanya baca, tulis diblokir) di 390/820/1280px: tanpa scroll horizontal & error.
+- Atas izin Rahul, di-merge ke `main`.
 
 ### 2026-11-12 — Sesi 14: Foto profil asli
 - Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
@@ -991,8 +998,7 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
       DME Capstone, Skripsi CD4, PMSF; GROMICS tidak unggulan (ubah lewat switch "Unggulan" di Life OS).
 - [ ] **Rahul:** uji Jurnal di HP/iPad/komputer: tulis, mood, tag, pindah hari, kalender, cari.
 - [ ] **Rahul:** ganti password akun Life OS (dibagikan ke Claude di chat Sesi 15 untuk pengecekan).
-- [ ] Rapikan Life OS di iPad: batasi lebar kalender Jurnal saat turun ke bawah editor; beri petunjuk
-      geser (fade) pada chip konteks Tasks. (Temuan Sesi 15)
+- [x] Rapikan Life OS di iPad: kalender Jurnal & chip konteks Tasks — 2026-12-01, Sesi 15
 - [ ] Fase 4 lanjutan: unggah gambar ke jurnal (K-39), template entri harian, terjemahan menu `/`
       BlockNote ke Indonesia, ekspor jurnal ke Markdown.
 - [ ] Fase 5 — Money (akun IDR/USD, kategori, transaksi, budget, grafik, kurs) setelah Jurnal diuji.
