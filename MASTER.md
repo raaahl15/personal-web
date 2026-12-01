@@ -11,7 +11,7 @@
 | Google Drive | https://drive.google.com/drive/folders/13VVrjm4MkPGJBJFvxNU29PSw40nHE-U0 |
 | Situs (Vercel) | https://personal-web-coral-pi.vercel.app (project Vercel `personal-web`, auto-deploy dari `main`; alias lama `raaahl15-personal-web.vercel.app`) |
 | Supabase | Project `xhoonuobulugboohqxqc` (region Sydney `ap-southeast-2`, paket Free) — URL `https://xhoonuobulugboohqxqc.supabase.co` |
-| Status saat ini | **Fase 4 — Journal (kode selesai, menunggu SQL):** editor blok BlockNote per tanggal, simpan otomatis, mood, tag, kalender, pencarian. Portfolio +3 project (DME Capstone, Skripsi CD4, PMSF Katup Hidrolik) dengan tautan GitHub/Drive/dataset. Foto profil asli terpasang. SQL 0001, 0002 & 0004 sudah jalan; **`0003_journal.sql` belum terkonfirmasi — perlu dicek/dijalankan** agar Jurnal aktif |
+| Status saat ini | **Fase 4 — Journal (kode selesai, menunggu SQL):** editor blok BlockNote per tanggal, simpan otomatis, mood, tag, kalender, pencarian. Portfolio +3 project (DME Capstone, Skripsi CD4, PMSF Katup Hidrolik) dengan tautan GitHub/Drive/dataset. Foto profil asli terpasang. Semua SQL (0001–0004) sudah jalan (dicek 2026-12-01) → Jurnal aktif; **menunggu Rahul menguji Jurnal di perangkat** |
 | Terakhir diperbarui | 2026-12-01 |
 
 ## Daftar Isi
@@ -494,7 +494,7 @@ Kerjakan bertahap, tiap fase menghasilkan sesuatu yang bisa langsung dipakai.
 | **1. Public Site** | Welcome, About, Portfolio (data sementara dari file JSON), Contact | Website publik live ✅ |
 | **2. Auth & Shell** | Supabase, login, middleware `/app`, sidebar Life OS | Ruang private bisa diakses ✅ (login teruji di produksi 2026-11-10) |
 | **3. Projects & Tasks** | CRUD project + task + lampiran, Kanban; Portfolio mulai ambil data dari DB | Kumpulan tugas/project jalan (kode + SQL 0001 ✅ 2026-11-10; uji di perangkat menunggu Rahul) |
-| **4. Journal** | Editor BlockNote, satu entri per hari, mood, kalender, search | Journaling harian jalan (kode ✅ 2026-11-11, menunggu SQL 0003) |
+| **4. Journal** | Editor BlockNote, satu entri per hari, mood, kalender, search | Journaling harian jalan (kode ✅ 2026-11-11, SQL 0003 ✅ dicek 2026-12-01; uji perangkat menunggu Rahul) |
 | **5. Money** | Akun IDR/USD, kategori, transaksi, budget, grafik, kurs; lalu sub-modul Invest (aset, trade, P/L) | Money management + jurnal trading jalan |
 | **6. Dashboard Today** | Gabungkan ringkasan semua modul di `/app` | Satu layar untuk hari ini |
 | **7. Polish** | PWA (install di HP), export data, dark/light, fitur lanjutan | Siap dipakai harian |
@@ -658,8 +658,12 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - Roadmap (Bagian 7): status Fase 2 ✅ dan Fase 3 (kode + SQL 0001 ✅, uji perangkat menunggu).
 - Log Keputusan: baris K-31 dipindah ke urutan yang benar (setelah K-30).
 - Header: status menyebut 0001/0002/0004 jalan, 0003 belum terkonfirmasi.
-- Cek tabel `journal_entries` via REST gagal: Supabase tak terjangkau dari mesin ini (DNS) →
-  status 0003 belum bisa dipastikan.
+- Cek tabel `journal_entries` via REST awalnya gagal: domain project tidak ada di DNS (juga lewat
+  8.8.8.8 & 1.1.1.1) → **project Supabase ter-pause** (paket Free, ±7 hari tanpa aktivitas). Rahul
+  me-restore dari dashboard (via iPad).
+- Setelah restore, dicek via REST anon: `journal_entries` & `tasks` 200 (kosong, tertutup RLS; tabel
+  fiktif → 404 sebagai pembanding) → **SQL 0003 sudah jalan**. 6 project publik terbaca; unggulan:
+  Life OS, Video Profil, DME, Skripsi CD4, PMSF (GROMICS tidak).
 
 ### 2026-11-12 — Sesi 14: Foto profil asli
 - Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
@@ -953,14 +957,16 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
       via REST anon: 3 project publik terbaca; contexts/tasks/project_files tertutup (RLS OK).
 - [x] **Rahul:** jalankan `0002_more_projects.sql` & `0004_pmsf_project.sql` — terdeteksi sudah jalan
       2026-11-12 (Sesi 14: build membaca DME, Skripsi, PMSF dari database; DME & Skripsi unggulan).
-- [ ] **Rahul:** cek/jalankan `supabase/migrations/0003_journal.sql` di Supabase → SQL Editor (aman
-      dijalankan ulang) agar Jurnal aktif. Belum terkonfirmasi — Claude belum bisa memeriksa tabel
-      `journal_entries` (Sesi 15: Supabase tak terjangkau dari mesin ini).
+- [x] **Rahul:** jalankan `0003_journal.sql` — terkonfirmasi 2026-12-01 (Sesi 15): tabel
+      `journal_entries` ada (REST anon 200, isi tertutup RLS).
+- [ ] **Jaga Supabase tetap aktif:** paket Free di-pause otomatis setelah ±7 hari tanpa aktivitas
+      (terjadi Nov–Des 2026, di-restore Rahul 2026-12-01). Pakai Life OS minimal seminggu sekali, atau
+      pertimbangkan ping otomatis mingguan / upgrade paket.
 - [x] Bahan project PMSF ditemukan (folder `Proyek_PMSF_Kelompok`) → masuk Portfolio — Sesi 13
 - [ ] **Rahul:** ubah akses link folder Drive `Proyek_PMSF_Kelompok` dari **Editor** ke Viewer atau
       Dibatasi (anggota tetap lewat email). Bila jadi Viewer, folder bisa ditautkan di Portfolio.
-- [x] **Rahul:** pilih project unggulan di Welcome — DME & Skripsi sudah ditandai unggulan
-      (terdeteksi Sesi 14). PMSF masih belum unggulan; bisa dinyalakan lewat switch "Unggulan" di Life OS.
+- [x] **Rahul:** pilih project unggulan di Welcome — per 2026-12-01 unggulan: Life OS, Video Profil,
+      DME Capstone, Skripsi CD4, PMSF; GROMICS tidak unggulan (ubah lewat switch "Unggulan" di Life OS).
 - [ ] **Rahul:** uji Jurnal di HP/iPad/komputer: tulis, mood, tag, pindah hari, kalender, cari.
 - [ ] Fase 4 lanjutan: unggah gambar ke jurnal (K-39), template entri harian, terjemahan menu `/`
       BlockNote ke Indonesia, ekspor jurnal ke Markdown.
