@@ -62,7 +62,7 @@ async function Content({ searchParams }: { searchParams: PageProps<"/app/money/r
           )}
         </nav>
         <BudgetEditor
-          key={`${m}-${lines.length === 0}`}
+          key={m}
           month={m}
           categories={shown}
           accounts={accounts}

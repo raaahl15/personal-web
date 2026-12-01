@@ -77,12 +77,22 @@ export function BudgetEditor({
   isEmpty: boolean;
   hasPrevious: boolean;
 }) {
-  const [rows, setRows] = useState<Record<string, Row>>(() =>
-    Object.fromEntries(categories.map((c) => {
-      const l = lines.find((x) => x.category_id === c.id);
-      return [c.id, { amount: l?.amount ?? 0, account: l?.account_id ?? "" }];
-    })),
-  );
+  const build = () =>
+    Object.fromEntries(
+      categories.map((c) => {
+        const l = lines.find((x) => x.category_id === c.id);
+        return [c.id, { amount: l?.amount ?? 0, account: l?.account_id ?? "" }];
+      }),
+    ) as Record<string, Row>;
+  const [rows, setRows] = useState<Record<string, Row>>(build);
+  // Data server berubah (simpan / salin bulan lalu) → sinkronkan tabel tanpa me-mount ulang,
+  // supaya pesan "Rencana tersimpan." tetap tampil. Pola "adjust state when props change".
+  const signature = lines.map((l) => `${l.category_id}:${l.amount}:${l.account_id ?? ""}`).sort().join("|");
+  const [seen, setSeen] = useState(signature);
+  if (signature !== seen) {
+    setSeen(signature);
+    setRows(build());
+  }
   const [state, action] = useActionState<ActionResult, FormData>(saveBudget.bind(null, month), {});
   const [copying, startCopy] = useTransition();
   const [copyError, setCopyError] = useState<string>();
@@ -225,6 +235,17 @@ export function BudgetEditor({
               </section>
             );
           })}
+
+          {/* Layar kecil: ringkasan + simpan selalu terjangkau (di atas bottom nav HP). */}
+          <div className="glass sticky bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.75rem)] z-30 flex items-center justify-between gap-3 rounded-full py-2 pr-2 pl-5 md:bottom-4 xl:hidden">
+            <span className="flex min-w-0 flex-col text-[13px] leading-tight">
+              <span role="status" className={cn("text-subtle", state.error && "font-semibold text-warm", state.ok && "font-semibold text-success")}>
+                {state.error ? "Gagal — lihat pesan di bawah" : state.ok ? "Tersimpan ✓" : totals.rest < 0 ? "Kelebihan alokasi" : "Belum dialokasikan"}
+              </span>
+              <span className={cn("truncate font-semibold tabular-nums text-[15px]", totals.rest < 0 && "text-warm")}>{formatMoney(Math.abs(totals.rest))}</span>
+            </span>
+            <SubmitButton className="h-11 shrink-0 px-5 text-sm">Simpan</SubmitButton>
+          </div>
         </div>
 
         <aside className="flex flex-col gap-4 xl:sticky xl:top-6">

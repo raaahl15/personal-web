@@ -11,7 +11,7 @@
 | Google Drive | https://drive.google.com/drive/folders/13VVrjm4MkPGJBJFvxNU29PSw40nHE-U0 |
 | Situs (Vercel) | https://raaahl15.vercel.app (auto-deploy dari `main`; alamat lama `personal-web-coral-pi.vercel.app` & `raaahl15-personal-web.vercel.app` sudah mati — `DEPLOYMENT_NOT_FOUND`, dicek 2026-12-01) |
 | Supabase | Project `xhoonuobulugboohqxqc` (region Sydney `ap-southeast-2`, paket Free) — URL `https://xhoonuobulugboohqxqc.supabase.co` |
-| Status saat ini | **Fase 5a — Money (selesai & teruji):** rekening IDR/USD, kategori Kebutuhan/Keinginan/Tabungan, transaksi + catat cepat, transfer, cocokkan saldo, kurs, komposisi vs target 50/30/20 (konsep v2 K-42 dari spreadsheet planner). Fase 4 Jurnal aktif (SQL 0001–0005 sudah jalan). Situs: raaahl15.vercel.app. **Fase 5b (kode selesai):** rencana bulanan, laporan, aman/hari, transaksi berulang — **menunggu SQL `0006_budget.sql`** |
+| Status saat ini | **Fase 5a — Money (selesai & teruji):** rekening IDR/USD, kategori Kebutuhan/Keinginan/Tabungan, transaksi + catat cepat, transfer, cocokkan saldo, kurs, komposisi vs target 50/30/20 (konsep v2 K-42 dari spreadsheet planner). Fase 4 Jurnal aktif (SQL 0001–0005 sudah jalan). Situs: raaahl15.vercel.app. **Fase 5b (selesai & teruji):** rencana bulanan per sumber/pos/rekening, salin bulan lalu + sisa, laporan tahunan, aman dibelanjakan /hari, transaksi berulang (SQL 0001–0006 sudah jalan). Berikutnya: Fase 5c kekayaan bersih |
 | Terakhir diperbarui | 2026-12-01 |
 
 ## Daftar Isi
@@ -831,6 +831,20 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   benar dibiarkan), diverifikasi: selisih dengan `231b0ec` = hanya perubahan Sesi 15 yang disengaja;
   pindai 96 file teks repo → bersih. Pelajaran: di PowerShell 5.1 selalu `-Encoding UTF8` /
   `[IO.File]::ReadAllText` (lihat saran Bagian 13).
+- Rahul menjalankan `0006_budget.sql` (REST anon: `budget_lines`, `recurring` → 200 kosong). **Uji
+  ujung-ke-ujung 5b** atas izin Rahul (rekening sementara "UJI Claude", bulan 2030-01/02 agar rencana
+  asli tak tersentuh; semua dihapus): rencana Jan (Gaji 2 jt, Tabungan Umum 400 rb, Makan 900 rb,
+  Self Reward 300 rb) → panel teralokasi 1,6 jt · 80%, sisa 400 rb, isi rekening ✓; tersimpan & terbaca
+  ulang ✓; pengeluaran Makan 950 rb → "106% · Lewat budget" ✓; salin ke Feb + sisa → Makan 900 rb,
+  Self Reward 600 rb ✓; laporan 2030 + tooltip ✓; jadwal "UJI gym" tgl hari ini → muncul di Jatuh
+  tempo → Catat → saldo −1,25 jt, jadwal maju ke 1 Jan 2027 ✓; 820/390px tanpa scroll horizontal ✓;
+  pembersihan: rekening, jadwal, rencana 2030 kosong lagi ✓. Tanpa error.
+- Bug & perbaikan dari uji: (1) `key` BudgetEditor memuat "kosong?" → setelah simpan pertama editor
+  di-mount ulang dan pesan hilang → `key = bulan`, tabel disinkronkan dari data server dengan pola
+  "adjust state when props change"; (2) "Transaksi terbaru" ikut menampilkan transaksi bertanggal masa
+  depan → dibatasi ≤ hari ini; (3) HP: tombol simpan jauh di bawah → bilah lengket (sisa belum
+  dialokasikan + Simpan + status "Tersimpan ✓") di atas bottom nav, `xl:hidden` (diuji 390px).
+- Atas permintaan Rahul, di-merge ke `main`.
 
 ### 2026-11-12 — Sesi 14: Foto profil asli
 - Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
@@ -1147,7 +1161,9 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
       punya rekening USD; atur tanggal gajian.
 - [x] Fase 5b (kode) — rencana bulanan, salin bulan lalu + sisa, laporan, aman/hari, transaksi
       berulang — 2026-12-01, Sesi 15
-- [ ] **Rahul:** jalankan `supabase/migrations/0006_budget.sql` di Supabase → SQL Editor.
+- [x] **Rahul:** jalankan `supabase/migrations/0006_budget.sql` — 2026-12-01 (terkonfirmasi REST)
+- [ ] **Rahul:** isi rencana Desember di Money → Rencana (pemasukan per sumber + alokasi per pos &
+      rekening); tambahkan jadwal berulang (gym, langganan) di Pengaturan Money.
 - [ ] Fase 5c — kekayaan bersih (aset non-kas, piutang/utang, target, snapshot bulanan).
 - Catatan teknis: di Windows PowerShell 5.1 jangan pakai `Get-Content`/`Set-Content` tanpa
   `-Encoding UTF8` untuk file repo (default ANSI merusak karakter non-ASCII; insiden Sesi 15).

@@ -49,7 +49,7 @@ async function Overview() {
       getMoneySettings(),
       getUsdRate(),
       getTransactions({ from: `${month}-01`, to: lastDayOfMonth(month) }),
-      getTransactions({ limit: 6 }),
+      getTransactions({ to: today, limit: 6 }), // tanpa transaksi bertanggal masa depan
       optional(getBudget(`${month}-01`), []),
       optional(getRecurring(), []),
     ]);
