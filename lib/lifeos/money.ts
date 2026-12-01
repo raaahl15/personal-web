@@ -49,9 +49,11 @@ export type MoneySettings = {
   target_needs: number;
   target_wants: number;
   target_savings: number;
+  /** Target kekayaan bersih (IDR), Fase 5c; null = belum diatur / kolom belum ada. */
+  wealth_target: number | null;
 };
 
-export const DEFAULT_SETTINGS: MoneySettings = { payday_day: 1, target_needs: 50, target_wants: 30, target_savings: 20 };
+export const DEFAULT_SETTINGS: MoneySettings = { payday_day: 1, target_needs: 50, target_wants: 30, target_savings: 20, wealth_target: null };
 
 export const ACCOUNT_TYPE_LABEL: Record<AccountType, string> = {
   cash: "Tunai",
@@ -186,6 +188,122 @@ export function firstDueDate(today: string, day: number): string {
   const thisMonth = Math.min(day, last);
   return thisMonth >= d ? `${today.slice(0, 7)}-${String(thisMonth).padStart(2, "0")}` : nextMonthlyDate(today, day);
 }
+
+// ---------------------------------------------------------------------------
+// Fase 5c — kekayaan bersih
+// ---------------------------------------------------------------------------
+
+export type ValuationClass = "gold" | "mutual_fund" | "bond" | "stock" | "crypto" | "pension" | "property" | "other";
+
+export type Valuation = {
+  id: string;
+  name: string;
+  class: ValuationClass;
+  liquid: boolean;
+  currency: Currency;
+  value: number;
+  valued_on: string;
+  note: string | null;
+  archived: boolean;
+};
+
+export type Debt = {
+  id: string;
+  direction: "receivable" | "payable";
+  person: string;
+  amount: number;
+  currency: Currency;
+  due_on: string | null;
+  settled_on: string | null;
+  note: string | null;
+};
+
+export type Goal = {
+  id: string;
+  name: string;
+  kind: "savings" | "income";
+  target: number;
+  start_on: string;
+  deadline: string | null;
+  account_id: string | null;
+  category_id: string | null;
+  archived: boolean;
+};
+
+export type Snapshot = { period: string; net_idr: number; liquid_idr: number; nonliquid_idr: number; payable_idr: number };
+
+export const VALUATION_CLASS_LABEL: Record<ValuationClass, string> = {
+  gold: "Emas",
+  mutual_fund: "Reksa dana",
+  bond: "Obligasi / SBN",
+  stock: "Saham",
+  crypto: "Crypto",
+  pension: "BPJS / dana pensiun",
+  property: "Properti / kendaraan",
+  other: "Lainnya",
+};
+
+export type NetWorth = {
+  net: number;
+  liquid: number;
+  nonliquid: number;
+  receivable: number;
+  payable: number;
+  custodial: number;
+  /** Rincian per kelas (rekening per jenis + aset per kelas + piutang), IDR, terbesar dulu. */
+  byClass: { label: string; value: number }[];
+};
+
+/**
+ * Kekayaan bersih (IDR) = saldo rekening milik sendiri + aset non-kas + piutang − utang.
+ * Rekening titipan (is_custodial) tidak dihitung. Piutang dihitung non-likuid.
+ */
+export function computeNetWorth(accounts: Account[], valuations: Valuation[], debts: Debt[], rate: number | null): NetWorth {
+  let liquid = 0;
+  let nonliquid = 0;
+  let custodial = 0;
+  const classes = new Map<string, number>();
+  const add = (label: string, v: number) => classes.set(label, (classes.get(label) ?? 0) + v);
+  for (const a of accounts) {
+    const v = toIdr(a.balance, a.currency, rate);
+    if (a.is_custodial) {
+      custodial += v;
+      continue;
+    }
+    if (a.liquid) liquid += v;
+    else nonliquid += v;
+    add(ACCOUNT_TYPE_LABEL[a.type], v);
+  }
+  for (const x of valuations) {
+    if (x.archived) continue;
+    const v = toIdr(x.value, x.currency, rate);
+    if (x.liquid) liquid += v;
+    else nonliquid += v;
+    add(VALUATION_CLASS_LABEL[x.class], v);
+  }
+  let receivable = 0;
+  let payable = 0;
+  for (const d of debts) {
+    if (d.settled_on) continue;
+    const v = toIdr(d.amount, d.currency, rate);
+    if (d.direction === "receivable") receivable += v;
+    else payable += v;
+  }
+  if (receivable) add("Piutang", receivable);
+  nonliquid += receivable;
+  return {
+    net: liquid + nonliquid - payable,
+    liquid,
+    nonliquid,
+    receivable,
+    payable,
+    custodial,
+    byClass: [...classes.entries()].map(([label, value]) => ({ label, value })).filter((c) => c.value !== 0).sort((a, b) => b.value - a.value),
+  };
+}
+
+/** Selisih hari (b − a) untuk tanggal YYYY-MM-DD. */
+export const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
 
 /** Pengaruh transaksi terhadap saldo sebuah rekening (dalam mata uang rekening itu). */
 export function effectOn(t: Transaction, accountId: string): number {

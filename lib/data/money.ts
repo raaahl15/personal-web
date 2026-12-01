@@ -5,9 +5,13 @@ import {
   type Account,
   type BudgetLine,
   type Category,
+  type Debt,
+  type Goal,
   type MoneySettings,
   type Recurring,
+  type Snapshot,
   type Transaction,
+  type Valuation,
 } from "@/lib/lifeos/money";
 
 /** DAL Money (Fase 5a). Sama seperti lib/data/lifeos.ts: wajib login, RLS membatasi ke pemilik. */
@@ -16,10 +20,16 @@ const num = (v: unknown) => (v == null ? 0 : Number(v));
 
 export async function getMoneySettings(): Promise<MoneySettings> {
   const supabase = await db();
-  const row = check(
-    await supabase.from("money_settings").select("payday_day,target_needs,target_wants,target_savings").maybeSingle<MoneySettings>(),
-  );
-  return row ?? DEFAULT_SETTINGS;
+  // select("*"): kolom wealth_target baru ada setelah 0007 — jangan gagal sebelum itu.
+  const row = check(await supabase.from("money_settings").select("*").maybeSingle<Record<string, unknown>>());
+  if (!row) return DEFAULT_SETTINGS;
+  return {
+    payday_day: num(row.payday_day) || 1,
+    target_needs: num(row.target_needs),
+    target_wants: num(row.target_wants),
+    target_savings: num(row.target_savings),
+    wealth_target: row.wealth_target == null ? null : num(row.wealth_target),
+  };
 }
 
 type AccountRow = Omit<Account, "balance" | "initial_balance"> & { initial_balance: string | number };
@@ -109,6 +119,65 @@ export async function getRecurring(): Promise<Recurring[]> {
       .returns<(Omit<Recurring, "amount"> & { amount: string | number })[]>(),
   );
   return rows.map((r) => ({ ...r, amount: num(r.amount) }));
+}
+
+// ---------------------------------------------------------------------------
+// Fase 5c — kekayaan
+// ---------------------------------------------------------------------------
+
+export async function getValuations(): Promise<Valuation[]> {
+  const supabase = await db();
+  const rows = check(
+    await supabase
+      .from("valuations")
+      .select("id,name,class,liquid,currency,value,valued_on,note,archived")
+      .order("archived")
+      .order("value", { ascending: false })
+      .returns<(Omit<Valuation, "value"> & { value: string | number })[]>(),
+  );
+  return rows.map((r) => ({ ...r, value: num(r.value) }));
+}
+
+export async function getDebts(): Promise<Debt[]> {
+  const supabase = await db();
+  const rows = check(
+    await supabase
+      .from("debts")
+      .select("id,direction,person,amount,currency,due_on,settled_on,note")
+      .order("settled_on", { nullsFirst: true })
+      .order("due_on", { nullsFirst: false })
+      .order("created_at", { ascending: false })
+      .returns<(Omit<Debt, "amount"> & { amount: string | number })[]>(),
+  );
+  return rows.map((r) => ({ ...r, amount: num(r.amount) }));
+}
+
+export async function getGoals(): Promise<Goal[]> {
+  const supabase = await db();
+  const rows = check(
+    await supabase
+      .from("goals")
+      .select("id,name,kind,target,start_on,deadline,account_id,category_id,archived")
+      .order("archived")
+      .order("deadline", { nullsFirst: false })
+      .returns<(Omit<Goal, "target"> & { target: string | number })[]>(),
+  );
+  return rows.map((r) => ({ ...r, target: num(r.target) }));
+}
+
+export async function getSnapshots(limit = 24): Promise<Snapshot[]> {
+  const supabase = await db();
+  const rows = check(
+    await supabase
+      .from("net_worth_snapshots")
+      .select("period,net_idr,liquid_idr,nonliquid_idr,payable_idr")
+      .order("period", { ascending: false })
+      .limit(limit)
+      .returns<Record<keyof Snapshot, string | number>[]>(),
+  );
+  return rows
+    .map((r) => ({ period: String(r.period), net_idr: num(r.net_idr), liquid_idr: num(r.liquid_idr), nonliquid_idr: num(r.nonliquid_idr), payable_idr: num(r.payable_idr) }))
+    .reverse();
 }
 
 /** Kurs USD→IDR terbaru yang diisi manual (null bila belum ada). */

@@ -6,6 +6,8 @@ const TABS = [
   { href: "/app/money/transaksi", label: "Transaksi" },
   { href: "/app/money/rencana", label: "Rencana" },
   { href: "/app/money/laporan", label: "Laporan" },
+  { href: "/app/money/kekayaan", label: "Kekayaan" },
+  { href: "/app/money/target", label: "Target" },
   { href: "/app/money/invest", label: "Invest" },
   { href: "/app/money/pengaturan", label: "Pengaturan" },
 ] as const;

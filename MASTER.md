@@ -11,7 +11,7 @@
 | Google Drive | https://drive.google.com/drive/folders/13VVrjm4MkPGJBJFvxNU29PSw40nHE-U0 |
 | Situs (Vercel) | https://raaahl15.vercel.app (auto-deploy dari `main`; alamat lama `personal-web-coral-pi.vercel.app` & `raaahl15-personal-web.vercel.app` sudah mati — `DEPLOYMENT_NOT_FOUND`, dicek 2026-12-01) |
 | Supabase | Project `xhoonuobulugboohqxqc` (region Sydney `ap-southeast-2`, paket Free) — URL `https://xhoonuobulugboohqxqc.supabase.co` |
-| Status saat ini | **Fase 5a — Money (selesai & teruji):** rekening IDR/USD, kategori Kebutuhan/Keinginan/Tabungan, transaksi + catat cepat, transfer, cocokkan saldo, kurs, komposisi vs target 50/30/20 (konsep v2 K-42 dari spreadsheet planner). Fase 4 Jurnal aktif (SQL 0001–0005 sudah jalan). Situs: raaahl15.vercel.app. **Fase 5b (selesai & teruji):** rencana bulanan per sumber/pos/rekening, salin bulan lalu + sisa, laporan tahunan, aman dibelanjakan /hari, transaksi berulang (SQL 0001–0006 sudah jalan). Berikutnya: Fase 5c kekayaan bersih |
+| Status saat ini | **Fase 5a — Money (selesai & teruji):** rekening IDR/USD, kategori Kebutuhan/Keinginan/Tabungan, transaksi + catat cepat, transfer, cocokkan saldo, kurs, komposisi vs target 50/30/20 (konsep v2 K-42 dari spreadsheet planner). Fase 4 Jurnal aktif (SQL 0001–0005 sudah jalan). Situs: raaahl15.vercel.app. **Fase 5b (selesai & teruji):** rencana bulanan per sumber/pos/rekening, salin bulan lalu + sisa, laporan tahunan, aman dibelanjakan /hari, transaksi berulang (SQL 0001–0006 sudah jalan). **Fase 5c (kode selesai):** kekayaan bersih, aset non-kas, piutang/utang, target, snapshot — **menunggu SQL `0007_wealth.sql`** |
 | Terakhir diperbarui | 2026-12-01 |
 
 ## Daftar Isi
@@ -845,6 +845,23 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   depan → dibatasi ≤ hari ini; (3) HP: tombol simpan jauh di bawah → bilah lengket (sisa belum
   dialokasikan + Simpan + status "Tersimpan ✓") di atas bottom nav, `xl:hidden` (diuji 390px).
 - Atas permintaan Rahul, di-merge ke `main`.
+- **Fase 5c — kode:** `supabase/migrations/0007_wealth.sql` (`money_settings.wealth_target`;
+  `valuations` aset non-kas dinilai manual [emas, reksa dana, obligasi/SBN, saham, crypto, BPJS/pensiun,
+  properti, lainnya; likuid?; IDR/USD; tanggal penilaian]; `debts` piutang/utang [jatuh tempo, lunas];
+  `goals` [tabungan → progres = saldo rekening; pemasukan → progres = pemasukan kategori sejak tanggal
+  mulai s.d. tenggat]; `net_worth_snapshots` per bulan; RLS pemilik). `computeNetWorth()` di
+  `lib/lifeos/money.ts` = rekening milik sendiri + aset + piutang − utang; rekening titipan dipisah &
+  tidak dihitung; piutang = non-likuid. `app/(private)/app/money/wealth-actions.ts` (aset tambah/
+  perbarui nilai/arsip/hapus, piutang-utang catat/lunas/batal/hapus, target tambah/arsip/hapus, target
+  kekayaan, `recordSnapshot` menghitung ulang di server lalu upsert bulan berjalan — dipanggil sekali
+  dari client saat Kekayaan dibuka, tanpa refresh). Halaman `/app/money/kekayaan` (kekayaan bersih +
+  ≈USD, progres target, likuid/non-likuid/utang/titipan, riwayat 12 bulan [satu seri → tanpa legenda,
+  tooltip, label pembaca layar, tabel], komposisi per kelas, form target, aset non-kas, piutang &
+  utang, dana titipan) dan `/app/money/target` (kartu progres, sisa hari, butuh /hari, arsip). Tab Money
+  + Kekayaan, Target; Ringkasan: tautan "Lihat kekayaan bersih". `getMoneySettings` kini `select("*")`
+  supaya tidak gagal sebelum kolom `wealth_target` ada.
+- Lint & build lolos (46 halaman). Sebelum 0007: Ringkasan, Rencana, Pengaturan normal; Kekayaan/Target
+  menampilkan "Database belum disiapkan → 0007_wealth.sql".
 
 ### 2026-11-12 — Sesi 14: Foto profil asli
 - Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
@@ -1164,7 +1181,10 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - [x] **Rahul:** jalankan `supabase/migrations/0006_budget.sql` — 2026-12-01 (terkonfirmasi REST)
 - [ ] **Rahul:** isi rencana Desember di Money → Rencana (pemasukan per sumber + alokasi per pos &
       rekening); tambahkan jadwal berulang (gym, langganan) di Pengaturan Money.
-- [ ] Fase 5c — kekayaan bersih (aset non-kas, piutang/utang, target, snapshot bulanan).
+- [x] Fase 5c (kode) — kekayaan bersih, aset non-kas, piutang/utang, target, snapshot — 2026-12-01, Sesi 15
+- [ ] **Rahul:** jalankan `supabase/migrations/0007_wealth.sql` di Supabase → SQL Editor.
+- [ ] Fase 5d — Invest (aset, trade beli/jual/long/short, posisi & rata-rata harga, P/L, jurnal
+      trading); nilai saham/crypto/forex di Kekayaan diambil dari Invest.
 - Catatan teknis: di Windows PowerShell 5.1 jangan pakai `Get-Content`/`Set-Content` tanpa
   `-Encoding UTF8` untuk file repo (default ANSI merusak karakter non-ASCII; insiden Sesi 15).
 - [ ] **Rahul:** uji di perangkat: tambah/centang/edit task, Kanban, buat project + lampiran,

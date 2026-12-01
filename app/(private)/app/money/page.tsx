@@ -113,6 +113,12 @@ async function Overview() {
               Likuid {formatMoney(liquid)}
               {custodial.length > 0 && ` · titipan ${formatMoney(sum(custodial))} (tidak dihitung)`}
             </span>
+            <Link
+              href="/app/money/kekayaan"
+              className="mt-1 flex h-11 w-fit items-center gap-1 rounded-full text-sm font-semibold text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white"
+            >
+              Lihat kekayaan bersih <ArrowRight className="size-4" aria-hidden />
+            </Link>
           </div>
           <Stat label="Pemasukan bulan ini" value={formatMoney(income)} tone="success" />
           <Stat label="Pengeluaran bulan ini" value={formatMoney(expense)} hint={income > 0 ? `${Math.round((expense / income) * 100)}% dari pemasukan` : undefined} />
