@@ -11,8 +11,8 @@
 | Google Drive | https://drive.google.com/drive/folders/13VVrjm4MkPGJBJFvxNU29PSw40nHE-U0 |
 | Situs (Vercel) | https://personal-web-coral-pi.vercel.app (project Vercel `personal-web`, auto-deploy dari `main`; alias lama `raaahl15-personal-web.vercel.app`) |
 | Supabase | Project `xhoonuobulugboohqxqc` (region Sydney `ap-southeast-2`, paket Free) — URL `https://xhoonuobulugboohqxqc.supabase.co` |
-| Status saat ini | **Fase 4 — Journal (kode selesai, menunggu SQL):** editor blok BlockNote per tanggal, simpan otomatis, mood, tag, kalender, pencarian. Portfolio +3 project (DME Capstone, Skripsi CD4, PMSF Katup Hidrolik) dengan tautan GitHub/Drive/dataset. Foto profil asli terpasang. SQL 0002 & 0004 terdeteksi sudah jalan; **`0003_journal.sql` perlu dicek/dijalankan** agar Jurnal aktif |
-| Terakhir diperbarui | 2026-11-12 |
+| Status saat ini | **Fase 4 — Journal (kode selesai, menunggu SQL):** editor blok BlockNote per tanggal, simpan otomatis, mood, tag, kalender, pencarian. Portfolio +3 project (DME Capstone, Skripsi CD4, PMSF Katup Hidrolik) dengan tautan GitHub/Drive/dataset. Foto profil asli terpasang. SQL 0001, 0002 & 0004 sudah jalan; **`0003_journal.sql` belum terkonfirmasi — perlu dicek/dijalankan** agar Jurnal aktif |
+| Terakhir diperbarui | 2026-12-01 |
 
 ## Daftar Isi
 
@@ -492,8 +492,8 @@ Kerjakan bertahap, tiap fase menghasilkan sesuatu yang bisa langsung dipakai.
 |---|---|---|
 | **0. Persiapan & Fondasi** | Kumpulkan referensi desain → isi Bagian 6, kunci isi tiap halaman; lalu setup Next.js + Tailwind + shadcn dari awal, simpan `index.html` lama ke `legacy/` | Desain final + project baru jalan di Vercel |
 | **1. Public Site** | Welcome, About, Portfolio (data sementara dari file JSON), Contact | Website publik live ✅ |
-| **2. Auth & Shell** | Supabase, login, middleware `/app`, sidebar Life OS | Ruang private bisa diakses |
-| **3. Projects & Tasks** | CRUD project + task + lampiran, Kanban; Portfolio mulai ambil data dari DB | Kumpulan tugas/project jalan |
+| **2. Auth & Shell** | Supabase, login, middleware `/app`, sidebar Life OS | Ruang private bisa diakses ✅ (login teruji di produksi 2026-11-10) |
+| **3. Projects & Tasks** | CRUD project + task + lampiran, Kanban; Portfolio mulai ambil data dari DB | Kumpulan tugas/project jalan (kode + SQL 0001 ✅ 2026-11-10; uji di perangkat menunggu Rahul) |
 | **4. Journal** | Editor BlockNote, satu entri per hari, mood, kalender, search | Journaling harian jalan (kode ✅ 2026-11-11, menunggu SQL 0003) |
 | **5. Money** | Akun IDR/USD, kategori, transaksi, budget, grafik, kurs; lalu sub-modul Invest (aset, trade, P/L) | Money management + jurnal trading jalan |
 | **6. Dashboard Today** | Gabungkan ringkasan semua modul di `/app` | Satu layar untuk hari ini |
@@ -632,6 +632,7 @@ yang menjelaskan alasannya.
 | K-28 | 2026-11-10 | Hero Welcome & bingkainya selalu gelap memakai kelas `.dark` lokal (token tema ikut gelap di dalamnya), di mode terang maupun gelap | Alur gelap → terang (K-11) tetap utuh tanpa menggandakan komponen |
 | K-29 | 2026-11-10 | Ganti bahasa tetap memuat ulang dokumen (konsekuensi `[lang]` sebagai root layout, K-18), dihaluskan dengan View Transitions antar-dokumen + pemulihan scroll + prerender saat hover — bukan memindah i18n ke client | Struktur i18n bawaan Next tetap sederhana & SEO-friendly; di Safari/Chrome terbaru hasilnya crossfade tanpa kedip |
 | K-30 | 2026-11-10 | Auth: Supabase via `@supabase/ssr` (cookie). Rute `/app/*` dijaga di `proxy.ts` (refresh sesi + `getClaims()` yang memverifikasi JWT); semua pembacaan user lewat satu DAL `lib/auth.ts` di dalam `<Suspense>`; Server Action memverifikasi ulang. Env: `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (fallback `…_ANON_KEY`) | Pola resmi Next 16 + Cache Components (shell statis, bagian sesi streaming); `getClaims()` lebih aman daripada `getSession()` |
+| K-31 | 2026-11-10 | Area privat = route group `app/(private)` sebagai root layout kedua (ID, `noindex`); login hanya email + password untuk satu akun (sign-up dimatikan di Supabase); magic link / reset password menyusul | Pisah total dari i18n publik; cukup untuk pemakaian pribadi |
 | K-32 | 2026-11-10 | Skema Fase 3 dikelola sebagai file SQL di `supabase/migrations/` dan dijalankan Rahul di SQL Editor (idempoten); teks publik project = jsonb `{en, id}`, form Life OS mengisi keduanya (EN kosong → pakai ID) | Tanpa kunci rahasia di repo/Claude; satu sumber skema yang bisa dijalankan ulang |
 | K-33 | 2026-11-10 | Portfolio publik membaca project `is_public` dari database lewat fungsi `'use cache'` (`cacheTag('public-projects')`, `cacheLife('hours')`); setiap Server Action project memanggil `updateTag` → situs langsung segar. Gagal/kosong → data cadangan `content/profile.ts` | Prinsip "Public ← Private" (Bagian 1) tanpa mengorbankan kecepatan halaman statis |
 | K-34 | 2026-11-10 | Lampiran diunggah langsung dari browser ke bucket privat `project-files` (path diawali id user, dijaga RLS Storage), metadata dicatat lewat Server Action; unduhan memakai signed URL 1 jam. Kanban: drag & drop + pilihan "Pindah ke" (alternatif drag, WCAG 2.5.7) | Hindari batas ukuran body Server Action; file pribadi tidak pernah publik |
@@ -642,13 +643,23 @@ yang menjelaskan alasannya.
 | K-39 | 2026-11-11 | Unggah gambar ke jurnal **ditunda** (gambar lewat URL saja) | Bucket privat butuh signed URL yang kedaluwarsa → URL di isi blok akan putus; perlu resolver path → URL dulu |
 | K-40 | 2026-11-12 | Project **PMSF** (Pembelajaran Mesin untuk Sistem Fisis — klasifikasi kondisi katup hidrolik) masuk Portfolio dengan tautan ke **sumber dataset UCI**, bukan folder Drive kelompok | Folder `Proyek_PMSF_Kelompok` terbuka "siapa saja yang punya link" sebagai **Editor** → menautkannya di situs publik = orang asing bisa mengubah/menghapus isi; tidak ada repo GitHub |
 | K-41 | 2026-11-12 | **Foto profil asli** dipakai di About (potret, `preload`), kartu About di Welcome, avatar navbar & menu HP, dan avatar akun Life OS; file di `public/images/` dipotong & dikompres dari asli 4000×6000 (potret 1200×1440 ±180 KB, avatar 256×256 ±12 KB), disajikan `next/image` (srcset + blur). Logo "RG" sidebar Life OS tetap sebagai ikon aplikasi | Menggantikan placeholder Fase 1; file asli 4000×6000 terlalu berat untuk web (aturan skill: ukuran sesuai tampilan) |
-| K-31 | 2026-11-10 | Area privat = route group `app/(private)` sebagai root layout kedua (ID, `noindex`); login hanya email + password untuk satu akun (sign-up dimatikan di Supabase); magic link / reset password menyusul | Pisah total dari i18n publik; cukup untuk pemakaian pribadi |
 
 ---
 
 ## 12. Log Pengerjaan (History)
 
 Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
+
+### 2026-12-01 — Sesi 15: Rapikan MASTER.md
+- Rahul: "rapikan dulu MASTER.md yang tidak sinkron".
+- Bagian 13: item SQL dipecah — 0002 & 0004 dicentang (terdeteksi jalan di Sesi 14), 0003 tetap
+  terbuka; item project unggulan dicentang (DME & Skripsi sudah unggulan); "foto profil" dihapus dari
+  Fase 1 sisa dan catatan penundaan (sudah selesai Sesi 14).
+- Roadmap (Bagian 7): status Fase 2 ✅ dan Fase 3 (kode + SQL 0001 ✅, uji perangkat menunggu).
+- Log Keputusan: baris K-31 dipindah ke urutan yang benar (setelah K-30).
+- Header: status menyebut 0001/0002/0004 jalan, 0003 belum terkonfirmasi.
+- Cek tabel `journal_entries` via REST gagal: Supabase tak terjangkau dari mesin ini (DNS) →
+  status 0003 belum bisa dipastikan.
 
 ### 2026-11-12 — Sesi 14: Foto profil asli
 - Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
@@ -940,14 +951,16 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - [x] Fase 3 (kode): Tasks, Projects, lampiran, Konteks, Portfolio dari database — Sesi 11
 - [x] **Rahul:** jalankan `supabase/migrations/0001_projects_tasks.sql` — 2026-11-10. Dicek Claude
       via REST anon: 3 project publik terbaca; contexts/tasks/project_files tertutup (RLS OK).
-- [ ] **Rahul:** jalankan `supabase/migrations/0002_more_projects.sql`, `0003_journal.sql`, lalu
-      `0004_pmsf_project.sql` di Supabase → SQL Editor (semua aman dijalankan ulang). Setelah itu
-      DME Capstone, Skripsi, dan PMSF muncul di Portfolio, dan Jurnal aktif.
+- [x] **Rahul:** jalankan `0002_more_projects.sql` & `0004_pmsf_project.sql` — terdeteksi sudah jalan
+      2026-11-12 (Sesi 14: build membaca DME, Skripsi, PMSF dari database; DME & Skripsi unggulan).
+- [ ] **Rahul:** cek/jalankan `supabase/migrations/0003_journal.sql` di Supabase → SQL Editor (aman
+      dijalankan ulang) agar Jurnal aktif. Belum terkonfirmasi — Claude belum bisa memeriksa tabel
+      `journal_entries` (Sesi 15: Supabase tak terjangkau dari mesin ini).
 - [x] Bahan project PMSF ditemukan (folder `Proyek_PMSF_Kelompok`) → masuk Portfolio — Sesi 13
 - [ ] **Rahul:** ubah akses link folder Drive `Proyek_PMSF_Kelompok` dari **Editor** ke Viewer atau
       Dibatasi (anggota tetap lewat email). Bila jadi Viewer, folder bisa ditautkan di Portfolio.
-- [ ] **Rahul:** pilih project unggulan di Welcome (saat ini tetap GROMICS, Video Profil, Life OS;
-      DME/Skripsi bisa dinyalakan lewat switch "Unggulan" di Life OS).
+- [x] **Rahul:** pilih project unggulan di Welcome — DME & Skripsi sudah ditandai unggulan
+      (terdeteksi Sesi 14). PMSF masih belum unggulan; bisa dinyalakan lewat switch "Unggulan" di Life OS.
 - [ ] **Rahul:** uji Jurnal di HP/iPad/komputer: tulis, mood, tag, pindah hari, kalender, cari.
 - [ ] Fase 4 lanjutan: unggah gambar ke jurnal (K-39), template entri harian, terjemahan menu `/`
       BlockNote ke Indonesia, ekspor jurnal ke Markdown.
@@ -955,8 +968,8 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - [ ] **Rahul:** uji di perangkat: tambah/centang/edit task, Kanban, buat project + lampiran,
       switch Publik/Unggulan, ubah konteks.
 - [ ] Fase 3 lanjutan (opsional): urutan manual task (drag di dalam kolom), subtask, pencarian.
-- [ ] Fase 1 sisa: cek di iPad/HP asli; foto profil + cover
-      project asli (menggantikan placeholder gradien); carousel "Moments" saat foto kegiatan ada;
+- [ ] Fase 1 sisa: cek di iPad/HP asli; cover project asli (menggantikan placeholder gradien;
+      foto profil sudah terpasang, Sesi 14); carousel "Moments" saat foto kegiatan ada;
       halaman 404 bergaya; gambar OG untuk share link; kirim form kontak langsung (server action +
       layanan email, mis. Resend) menggantikan `mailto:`.
 - [ ] Desain v1.1 (setelah review): halaman About/Contact mobile, Login mobile, Journal & Money
@@ -980,9 +993,9 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - [x] Mulai Fase 0: setup project Next.js baru, pindahkan `index.html` ke `legacy/` — 2026-11-10
 - [x] Merge branch kerja ke `main` + push ke GitHub — 2026-11-10
 - [x] **Rahul:** hubungkan repo ke **Vercel** → https://raaahl15-personal-web.vercel.app — 2026-11-10
-- Catatan: cek data CV, bahan project, dan foto profil (3 poin di atas) ditunda sampai
-  desain UI/UX versi 1 selesai — **desain v1.0 sudah selesai (Sesi 7)**, jadi ketiganya
-  bisa dikerjakan sekarang; foto & cover project akan menggantikan placeholder gradien di desain.
+- Catatan: cek data CV dan bahan project (2 poin di atas) bisa dikerjakan sekarang (desain v1.0
+  selesai di Sesi 7; foto profil sudah selesai di Sesi 14); cover project akan menggantikan
+  placeholder gradien di desain.
 - [ ] Kunci isi teks tiap halaman publik (About, daftar project yang ditampilkan).
 
 ### Saran
