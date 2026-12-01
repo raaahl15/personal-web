@@ -118,15 +118,65 @@ bukan di-hardcode, tapi dari tabel `projects` yang `is_public = true`.
 - Switch `is_public` → tampil di Portfolio
 - Switch `featured` → tampil di Welcome page
 
-**💰 Money (`/app/money`)**
-- Akun/dompet: Cash, Bank, E-wallet (GoPay, OVO, dll), Broker/Exchange (akun trading)
-- **Dua mata uang: IDR dan USD** (K-16). Setiap akun punya mata uangnya sendiri;
-  transfer IDR ↔ USD mencatat jumlah keluar & jumlah masuk (kurs tersirat).
-- Total kekayaan & laporan ditampilkan dalam IDR memakai kurs harian USD→IDR
-  (disimpan di tabel `exchange_rates`; diisi manual dulu, otomatis dari API nanti).
-- Transaksi: pemasukan / pengeluaran / transfer antar akun
-- Kategori (Makan, Transport, Kos, Organisasi, ...) + budget bulanan per kategori
-- Laporan: grafik pengeluaran per kategori, tren bulanan
+**💰 Money (`/app/money`) — konsep v2 (K-42, draf 2026-12-01)**
+
+Dasar: metode spreadsheet planner Rahul ("Mastersheet Planner Rahul", template Money Management V3
+@andreqve — template berbayar berlisensi; yang diambil **metodenya**, bukan tata letak/teks). Alur
+sheet: *Setup → Budgeting (rencana per bulan) → Summary (alokasi per rekening) → Spending (catatan) →
+Report (rencana vs realisasi) → Assets (kekayaan)*. Angka & nama pribadi **tidak** ditulis di sini
+(repo publik).
+
+Yang dipertahankan dari sheet:
+- Pemasukan per **sumber** (gaji, freelance, tutor, part-time, lain-lain) → total pemasukan bulan ini.
+- Alokasi bulanan ke **3 kelompok: Kebutuhan / Keinginan / Tabungan** (pola 50/30/20) + persentase
+  tiap pos terhadap pemasukan; **sisa belum dialokasikan** & **% teralokasi**.
+- Tiap pos alokasi ditempatkan di **rekening tertentu** (sistem "amplop per rekening").
+- **Tanggal gajian** + hitung mundur ke gajian berikutnya.
+- Laporan per bulan: alokasi vs realisasi per kategori + % pemakaian, tren pengeluaran 12 bulan.
+- **Kekayaan total** dengan **target + progres**, dipisah **likuid / non-likuid**, per kelas
+  (deposito, trading, crypto, forex, saham, reksa dana, obligasi, emas), nilai dalam IDR + USD.
+- **Target sampingan** (mis. side hustle): target, sisa hari, kebutuhan per hari.
+
+Yang disempurnakan (kelemahan di sheet):
+1. **Realisasi = transaksi asli**, bukan salinan alokasi. Di sheet, Spending berisi "Alokasi … sebulan"
+   sehingga realisasi selalu sama dengan rencana. Di Life OS: catat cepat dari HP (≤3 ketukan:
+   jumlah → kategori → simpan; akun & tanggal default), plus **transaksi berulang** (gym, langganan).
+2. **Rencana vs aktual dipisah** untuk pemasukan juga (pemasukan rencana per sumber vs yang benar-benar
+   masuk).
+3. **Saldo rekening dihitung otomatis** dari transaksi (sheet tidak melacak saldo → rekening di Setup &
+   Summary bisa tidak cocok). Ada fitur **cocokkan saldo** (isi saldo asli di aplikasi bank → selisih
+   jadi transaksi penyesuaian) dan centang "sudah dicek" per transaksi.
+4. **Tabungan nyata**: alokasi tabungan = transfer ke rekening/pos tabungan; progres tabungan dari saldo
+   asli, bukan akumulasi rencana.
+5. **Kategori terkunci ke kelompoknya** (Kebutuhan/Keinginan/Tabungan) + peringatan: aman < 80%,
+   hampir 80–100%, lewat > 100%. Di sheet ada salah kategori (mis. belanja kebutuhan masuk Keinginan)
+   & pos yang lewat budget tanpa tanda.
+6. **Sisa tidak hilang**: sisa alokasi bulan lalu bisa dibawa (rollover) ke pos yang sama atau ke
+   tabungan. **"Salin rencana bulan lalu"** agar tidak mengetik ulang 12 kolom.
+7. **"Aman dibelanjakan per hari"** = sisa budget Kebutuhan+Keinginan ÷ hari sampai gajian.
+8. **Kekayaan bersih yang jujur**: aset − utang. **Piutang & utang** punya daftar sendiri (siapa,
+   jumlah, jatuh tempo, lunas). **Dana titipan** (mis. kas organisasi/BEM yang dipegang) dicatat di
+   rekening bertanda *titipan* → tampil, tapi **tidak dihitung** sebagai kekayaan pribadi.
+9. **Riwayat kekayaan**: snapshot otomatis tiap akhir bulan → grafik pertumbuhan (sheet hanya punya
+   "last update").
+10. **Tidak terikat satu tahun**: periode berjalan terus (sheet punya 12 kolom per tahun).
+11. Nilai saham/crypto/forex dari modul **Invest** (posisi × harga), aset lain (emas, reksa dana,
+    obligasi, BPJS) dinilai manual dengan tanggal penilaian.
+
+Halaman:
+- `/app/money` **Ringkasan**: hitung mundur gajian, pemasukan vs terpakai bulan ini, aman/hari,
+  bar per kelompok (Kebutuhan/Keinginan/Tabungan), pos yang hampir/lewat budget, tombol + transaksi.
+- `/app/money/transaksi` daftar + filter (bulan, akun, kategori, belum dicek) + catat cepat.
+- `/app/money/rencana` rencana bulanan: pemasukan per sumber, alokasi per pos (+ rekening), sisa,
+  komposisi 50/30/20 vs target, salin bulan lalu.
+- `/app/money/laporan` alokasi vs realisasi, tren 12 bulan, savings rate, pemasukan per sumber.
+- `/app/money/kekayaan` kekayaan bersih, target & progres, likuid/non-likuid, per kelas, piutang/utang,
+  dana titipan, grafik riwayat.
+- `/app/money/target` target tabungan & target pemasukan sampingan (sisa hari, per hari).
+- Pengaturan Money: rekening, sumber pemasukan, kategori & kelompok, tanggal gajian, rasio target.
+- **Dua mata uang: IDR dan USD** (K-16) tetap: tiap akun punya mata uang; transfer IDR ↔ USD
+  mencatat jumlah keluar & masuk (kurs tersirat); total ditampilkan dalam IDR (`exchange_rates`,
+  manual dulu).
 
 **📈 Invest (`/app/money/invest`)** — trading & investasi (K-16)
 - Aset dengan kelas: forex, saham, crypto, lainnya (reksadana, obligasi, emas, …)
@@ -225,17 +275,41 @@ journal_entries     (id, user_id, entry_date UNIQUE per user, title,
                      mood smallint 1–5?, tags text[], created_at, updated_at)
                      -- RLS: pemilik saja. Entri yang dikosongkan dihapus (kalender hanya hari bertulisan)
 
-accounts            (id, user_id, name, type[cash|bank|ewallet|broker],
-                     currency[IDR|USD], initial_balance numeric)
+-- Money v2 (K-42, draf — final saat Fase 5 dimulai)
+money_settings      (user_id pk, payday_day smallint, period[calendar|payday],
+                     target_needs/wants/savings smallint ← % (default 50/30/20))
 
-categories          (id, user_id, name, type[income|expense], icon, color)
+accounts            (id, user_id, name, type[cash|bank|ewallet|broker|deposit],
+                     currency[IDR|USD], initial_balance numeric,
+                     liquid bool, is_custodial bool ← dana titipan, tidak masuk kekayaan,
+                     archived bool, sort)
+
+categories          (id, user_id, name, kind[income|expense|savings],
+                     group[needs|wants|savings]?, ← income = sumber pemasukan
+                     default_account_id?, icon, color, archived bool)
 
 transactions        (id, user_id, account_id, category_id?,
-                     type[income|expense|transfer], amount numeric,
+                     type[income|expense|transfer|adjustment], amount numeric,
                      to_account_id?, to_amount numeric?,  ← jumlah masuk bila beda mata uang
-                     note, occurred_at, created_at)
+                     note, occurred_on date, checked bool, recurring_id?, created_at)
 
-budgets             (id, user_id, category_id, month date, amount numeric)  ← dalam IDR
+recurring           (id, user_id, template jsonb, every[month|week], next_on date, active bool)
+
+budget_lines        (id, user_id, period date ← awal periode, category_id,
+                     amount numeric (IDR), account_id?, rollover numeric default 0)
+                     -- pemasukan rencana = budget_lines dengan kategori income
+
+valuations          (id, user_id, name, class[gold|mutual_fund|bond|pension|other],
+                     liquid bool, value numeric, currency, valued_on date)  ← aset non-kas manual
+
+debts               (id, user_id, direction[receivable|payable], person, amount numeric,
+                     currency, due_on?, settled_on?, note)
+
+goals               (id, user_id, name, kind[savings|income], target numeric, deadline date?,
+                     account_id? | category_id?)  ← progres dari saldo akun / pemasukan kategori
+
+net_worth_snapshots (id, user_id, taken_on date, total_idr, liquid_idr, nonliquid_idr,
+                     breakdown jsonb)  ← otomatis akhir bulan
 
 exchange_rates      (id, rate_date, base='USD', quote='IDR', rate numeric)
 
@@ -495,7 +569,7 @@ Kerjakan bertahap, tiap fase menghasilkan sesuatu yang bisa langsung dipakai.
 | **2. Auth & Shell** | Supabase, login, middleware `/app`, sidebar Life OS | Ruang private bisa diakses ✅ (login teruji di produksi 2026-11-10) |
 | **3. Projects & Tasks** | CRUD project + task + lampiran, Kanban; Portfolio mulai ambil data dari DB | Kumpulan tugas/project jalan (kode + SQL 0001 ✅ 2026-11-10; uji di perangkat menunggu Rahul) |
 | **4. Journal** | Editor BlockNote, satu entri per hari, mood, kalender, search | Journaling harian jalan (kode ✅ 2026-11-11, SQL 0003 ✅ dicek 2026-12-01; uji perangkat menunggu Rahul) |
-| **5. Money** | Akun IDR/USD, kategori, transaksi, budget, grafik, kurs; lalu sub-modul Invest (aset, trade, P/L) | Money management + jurnal trading jalan |
+| **5. Money** (konsep v2, K-42) | **5a** rekening, kategori berkelompok, transaksi + catat cepat, transfer IDR/USD · **5b** rencana bulanan (pemasukan per sumber, alokasi per pos & rekening, 50/30/20), ringkasan, laporan · **5c** kekayaan bersih, target, piutang/utang, dana titipan, snapshot · **5d** Invest (aset, trade, P/L) | Money management + jurnal trading jalan |
 | **6. Dashboard Today** | Gabungkan ringkasan semua modul di `/app` | Satu layar untuk hari ini |
 | **7. Polish** | PWA (install di HP), export data, dark/light, fitur lanjutan | Siap dipakai harian |
 
@@ -643,6 +717,7 @@ yang menjelaskan alasannya.
 | K-39 | 2026-11-11 | Unggah gambar ke jurnal **ditunda** (gambar lewat URL saja) | Bucket privat butuh signed URL yang kedaluwarsa → URL di isi blok akan putus; perlu resolver path → URL dulu |
 | K-40 | 2026-11-12 | Project **PMSF** (Pembelajaran Mesin untuk Sistem Fisis — klasifikasi kondisi katup hidrolik) masuk Portfolio dengan tautan ke **sumber dataset UCI**, bukan folder Drive kelompok | Folder `Proyek_PMSF_Kelompok` terbuka "siapa saja yang punya link" sebagai **Editor** → menautkannya di situs publik = orang asing bisa mengubah/menghapus isi; tidak ada repo GitHub |
 | K-41 | 2026-11-12 | **Foto profil asli** dipakai di About (potret, `preload`), kartu About di Welcome, avatar navbar & menu HP, dan avatar akun Life OS; file di `public/images/` dipotong & dikompres dari asli 4000×6000 (potret 1200×1440 ±180 KB, avatar 256×256 ±12 KB), disajikan `next/image` (srcset + blur). Logo "RG" sidebar Life OS tetap sebagai ikon aplikasi | Menggantikan placeholder Fase 1; file asli 4000×6000 terlalu berat untuk web (aturan skill: ukuran sesuai tampilan) |
+| K-42 | 2026-12-01 | **Konsep Money v2** mengikuti metode spreadsheet planner Rahul (pemasukan per sumber → alokasi Kebutuhan/Keinginan/Tabungan per rekening → realisasi → laporan → kekayaan) dengan penyempurnaan: realisasi dari transaksi asli, saldo dihitung + cocokkan saldo, rollover, aman/hari, piutang/utang, dana titipan di luar kekayaan, snapshot bulanan; dikerjakan bertahap 5a–5d. **Draf — menunggu konfirmasi Rahul** (periode, import data) | Sheet sudah jadi kebiasaan Rahul; kelemahannya (realisasi = salinan rencana, saldo tak terlacak, dana organisasi tercampur) diperbaiki di aplikasi |
 
 ---
 
@@ -693,6 +768,11 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   terakhir bebas pudar, `pt-1` agar ring fokus tidak terpotong). Lint & build lolos; dicek lokal
   dengan login (hanya baca, tulis diblokir) di 390/820/1280px: tanpa scroll horizontal & error.
 - Atas izin Rahul, di-merge ke `main`.
+- **Konsep Money v2:** Rahul meminta Fase 5 mengikuti spreadsheet "Mastersheet Planner Rahul" (Google
+  Sheets, dibaca lewat konektor: READ ME, Setup, Budgeting, Summary, Spending, Report, Assets,
+  Assets+). Dianalisis → Bagian 2 (Money) & Bagian 4 (skema) ditulis ulang, Roadmap Fase 5 dipecah
+  5a–5d, keputusan K-42 (draf). Catatan: template itu berlisensi (dilarang dibagikan/dijual ulang) →
+  hanya metodenya yang dipakai; repo publik → tidak ada angka/nama pribadi dari sheet di dokumen ini.
 
 ### 2026-11-12 — Sesi 14: Foto profil asli
 - Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
@@ -1001,7 +1081,9 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - [x] Rapikan Life OS di iPad: kalender Jurnal & chip konteks Tasks — 2026-12-01, Sesi 15
 - [ ] Fase 4 lanjutan: unggah gambar ke jurnal (K-39), template entri harian, terjemahan menu `/`
       BlockNote ke Indonesia, ekspor jurnal ke Markdown.
-- [ ] Fase 5 — Money (akun IDR/USD, kategori, transaksi, budget, grafik, kurs) setelah Jurnal diuji.
+- [ ] **Rahul:** konfirmasi konsep Money v2 (K-42): periode budget (bulan kalender / siklus gajian),
+      import data sheet Jan–Sep 2026 atau mulai bersih, rasio target 50/30/20.
+- [ ] Fase 5a — Money: rekening, kategori berkelompok, transaksi + catat cepat, transfer IDR/USD.
 - [ ] **Rahul:** uji di perangkat: tambah/centang/edit task, Kanban, buat project + lampiran,
       switch Publik/Unggulan, ubah konteks.
 - [ ] Fase 3 lanjutan (opsional): urutan manual task (drag di dalam kolom), subtask, pencarian.
