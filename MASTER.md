@@ -1,4 +1,4 @@
-# MASTER â€” Personal Web "Life OS"
+# MASTER — Personal Web "Life OS"
 
 > **File induk project.** Semua konsep, sistem, keputusan, catatan pengerjaan
 > (history), dan saran ke depan dicatat di sini. Kalau ada yang berubah, file ini
@@ -9,25 +9,25 @@
 | Pemilik | Rahul Ghulam |
 | Repo | https://github.com/raaahl15/personal-web |
 | Google Drive | https://drive.google.com/drive/folders/13VVrjm4MkPGJBJFvxNU29PSw40nHE-U0 |
-| Situs (Vercel) | https://raaahl15.vercel.app (auto-deploy dari `main`; alamat lama `personal-web-coral-pi.vercel.app` & `raaahl15-personal-web.vercel.app` sudah mati â€” `DEPLOYMENT_NOT_FOUND`, dicek 2026-12-01) |
-| Supabase | Project `xhoonuobulugboohqxqc` (region Sydney `ap-southeast-2`, paket Free) â€” URL `https://xhoonuobulugboohqxqc.supabase.co` |
-| Status saat ini | **Fase 5a — Money (selesai & teruji):** rekening IDR/USD, kategori Kebutuhan/Keinginan/Tabungan, transaksi + catat cepat, transfer, cocokkan saldo, kurs, komposisi vs target 50/30/20 (konsep v2 K-42 dari spreadsheet planner). Fase 4 Jurnal aktif (SQL 0001–0005 sudah jalan). Situs: raaahl15.vercel.app. Berikutnya: Fase 5b rencana bulanan & laporan |
+| Situs (Vercel) | https://raaahl15.vercel.app (auto-deploy dari `main`; alamat lama `personal-web-coral-pi.vercel.app` & `raaahl15-personal-web.vercel.app` sudah mati — `DEPLOYMENT_NOT_FOUND`, dicek 2026-12-01) |
+| Supabase | Project `xhoonuobulugboohqxqc` (region Sydney `ap-southeast-2`, paket Free) — URL `https://xhoonuobulugboohqxqc.supabase.co` |
+| Status saat ini | **Fase 5a — Money (selesai & teruji):** rekening IDR/USD, kategori Kebutuhan/Keinginan/Tabungan, transaksi + catat cepat, transfer, cocokkan saldo, kurs, komposisi vs target 50/30/20 (konsep v2 K-42 dari spreadsheet planner). Fase 4 Jurnal aktif (SQL 0001–0005 sudah jalan). Situs: raaahl15.vercel.app. **Fase 5b (kode selesai):** rencana bulanan, laporan, aman/hari, transaksi berulang — **menunggu SQL `0006_budget.sql`** |
 | Terakhir diperbarui | 2026-12-01 |
 
 ## Daftar Isi
 
-**Bagian A â€” Konsep & Sistem**
-1. Ide Besar Â· 2. Peta Menu Â· 3. Arsitektur Â· 4. Database Â· 5. Struktur Folder Â·
-6. Desain Visual Â· 7. Roadmap Â· 8. Keamanan Â· 9. Keputusan Terbuka Â·
+**Bagian A — Konsep & Sistem**
+1. Ide Besar · 2. Peta Menu · 3. Arsitektur · 4. Database · 5. Struktur Folder ·
+6. Desain Visual · 7. Roadmap · 8. Keamanan · 9. Keputusan Terbuka ·
 10. Penyimpanan (GitHub & Drive)
 
-**Bagian B â€” Catatan Berjalan**
-11. Log Keputusan Â· 12. Log Pengerjaan (History) Â· 13. Saran & Ide ke Depan Â·
+**Bagian B — Catatan Berjalan**
+11. Log Keputusan · 12. Log Pengerjaan (History) · 13. Saran & Ide ke Depan ·
 14. Cara Memperbarui File Ini
 
 ---
 
-# BAGIAN A â€” KONSEP & SISTEM
+# BAGIAN A — KONSEP & SISTEM
 
 ---
 
@@ -46,13 +46,13 @@ lihat Bagian 6 dan K-09).
 
 Prinsip yang dipegang:
 
-1. **Modular** â€” tiap fitur (journal, money, tasks) adalah *modul* berdiri sendiri.
+1. **Modular** — tiap fitur (journal, money, tasks) adalah *modul* berdiri sendiri.
    Mau nambah fitur baru (habit tracker, reading list) tinggal nambah modul, nggak
    bongkar yang lama.
-2. **Data milik sendiri** â€” semua data di database kamu, bisa di-export kapan saja.
-3. **Public â† Private** â€” project yang ada di Life OS bisa ditandai `public`, otomatis
+2. **Data milik sendiri** — semua data di database kamu, bisa di-export kapan saja.
+3. **Public ← Private** — project yang ada di Life OS bisa ditandai `public`, otomatis
    muncul di halaman Portfolio. Jadi portfolio nggak perlu di-update manual.
-4. **Mobile-first** â€” dipakai sehari-hari, jadi harus enak dibuka di HP (bisa jadi PWA).
+4. **Mobile-first** — dipakai sehari-hari, jadi harus enak dibuka di HP (bisa jadi PWA).
 
 ---
 
@@ -62,72 +62,72 @@ Situs publik dua bahasa (K-17): Inggris tanpa prefix (`/about`), Indonesia denga
 prefix `/id` (`/id/about`). Life OS (`/app/*`) hanya bahasa Indonesia.
 
 ```
-/                       â†’ Welcome page (hero "Welcome to my website")
-/about                  â†’ Profil, skill, pengalaman, organisasi
-/portfolio              â†’ Daftar project publik (diambil dari modul Projects)
-/portfolio/[slug]       â†’ Detail project (deskripsi, gambar, tech stack, link)
-/contact                â†’ Form kontak / link sosmed
-/login                  â†’ Login (hanya kamu)
+/                       → Welcome page (hero "Welcome to my website")
+/about                  → Profil, skill, pengalaman, organisasi
+/portfolio              → Daftar project publik (diambil dari modul Projects)
+/portfolio/[slug]       → Detail project (deskripsi, gambar, tech stack, link)
+/contact                → Form kontak / link sosmed
+/login                  → Login (hanya kamu)
 
-/app                    â†’ [PRIVATE] Dashboard "Today"
-/app/journal            â†’ Journaling harian ala Notion (proxy â†’ /app/journal/<hari ini WIB>)
-/app/journal/[date]     â†’ Halaman jurnal per tanggal (editor + kalender + tulisan terbaru)
-/app/journal/cari?q=    â†’ Pencarian jurnal (judul, isi, #tag)
-/app/tasks              â†’ Tugas & to-do (kuliah, organisasi, KKN)
-/app/projects           â†’ Kumpulan project + file/link + progres
-/app/projects/[id]      â†’ Detail project (task, catatan, lampiran)
-/app/money              â†’ Money management (transaksi, budget, laporan)
-/app/money/invest       â†’ Portofolio trading/investasi (forex, saham, crypto, dll)
-/app/settings           â†’ Profil, kategori, export data
+/app                    → [PRIVATE] Dashboard "Today"
+/app/journal            → Journaling harian ala Notion (proxy → /app/journal/<hari ini WIB>)
+/app/journal/[date]     → Halaman jurnal per tanggal (editor + kalender + tulisan terbaru)
+/app/journal/cari?q=    → Pencarian jurnal (judul, isi, #tag)
+/app/tasks              → Tugas & to-do (kuliah, organisasi, KKN)
+/app/projects           → Kumpulan project + file/link + progres
+/app/projects/[id]      → Detail project (task, catatan, lampiran)
+/app/money              → Money management (transaksi, budget, laporan)
+/app/money/invest       → Portofolio trading/investasi (forex, saham, crypto, dll)
+/app/settings           → Profil, kategori, export data
 ```
 
 ### Penjelasan tiap modul
 
-**ðŸ  Welcome Page (`/`)**
+**🏠 Welcome Page (`/`)**
 Kesan pertama. Hero animasi kosmik + kalimat sambutan + 2 tombol: *Lihat Portfolio*
 dan *Tentang Saya*. Di bawahnya preview 3 project unggulan (otomatis dari data
 project yang ditandai `featured`).
 
-**ðŸ’¼ Portfolio (`/portfolio`)**
+**💼 Portfolio (`/portfolio`)**
 Grid kartu project dengan filter kategori (IoT, Web, Organisasi, Riset). Datanya
 bukan di-hardcode, tapi dari tabel `projects` yang `is_public = true`.
 
-**ðŸ“… Dashboard Today (`/app`)** â€” pusat kontrol harian
+**📅 Dashboard Today (`/app`)** — pusat kontrol harian
 - Sapaan + tanggal + quote/mood hari ini
 - Task yang jatuh tempo hari ini & minggu ini
 - Ringkasan keuangan bulan ini (pemasukan, pengeluaran, sisa budget)
 - Tombol cepat: *Tulis jurnal hari ini*, *Catat pengeluaran*, *Tambah task*
 
-**ðŸ““ Journal (`/app/journal`)** â€” ala Notion
+**📓 Journal (`/app/journal`)** — ala Notion
 - Satu halaman per hari (otomatis dibuat saat dibuka)
-- Editor berbasis *block* (heading, checklist, quote, gambar, kode) â†’ pakai **BlockNote**
-- Mood (1â€“5) & tag per entri
+- Editor berbasis *block* (heading, checklist, quote, gambar, kode) → pakai **BlockNote**
+- Mood (1–5) & tag per entri
 - Tampilan kalender untuk lompat ke tanggal tertentu, plus pencarian teks
 
-**âœ… Tasks (`/app/tasks`)**
-- Tampilan *List* dan *Kanban* (To Do â†’ In Progress â†’ Done)
+**✅ Tasks (`/app/tasks`)**
+- Tampilan *List* dan *Kanban* (To Do → In Progress → Done)
 - Field: judul, deadline, prioritas, konteks, project terkait
 - **Konteks dibuat sendiri** (K-15): bisa tambah, ganti nama, ganti warna/ikon, hapus
   di Settings. Isian awal: Kuliah, BEM, Asprak, GMRT, KKN. Konteks yang dihapus tidak
   menghapus task-nya; task jadi "tanpa konteks".
 - Bisa dihubungkan ke project
 
-**ðŸ—‚ï¸ Projects (`/app/projects`)** â€” "kumpulan tugas/project yang bisa diakses"
+**🗂️ Projects (`/app/projects`)** — "kumpulan tugas/project yang bisa diakses"
 - Setiap project punya: deskripsi, status, progres (dihitung dari task), lampiran
   (file PDF/gambar di storage), link (GitHub, Drive, Figma)
-- Switch `is_public` â†’ tampil di Portfolio
-- Switch `featured` â†’ tampil di Welcome page
+- Switch `is_public` → tampil di Portfolio
+- Switch `featured` → tampil di Welcome page
 
-**ðŸ’° Money (`/app/money`) â€” konsep v2 (K-42, dikonfirmasi 2026-12-01)**
+**💰 Money (`/app/money`) — konsep v2 (K-42, dikonfirmasi 2026-12-01)**
 
 Dasar: metode spreadsheet planner Rahul ("Mastersheet Planner Rahul", template Money Management V3
-@andreqve â€” template berbayar berlisensi; yang diambil **metodenya**, bukan tata letak/teks). Alur
-sheet: *Setup â†’ Budgeting (rencana per bulan) â†’ Summary (alokasi per rekening) â†’ Spending (catatan) â†’
-Report (rencana vs realisasi) â†’ Assets (kekayaan)*. Angka & nama pribadi **tidak** ditulis di sini
+@andreqve — template berbayar berlisensi; yang diambil **metodenya**, bukan tata letak/teks). Alur
+sheet: *Setup → Budgeting (rencana per bulan) → Summary (alokasi per rekening) → Spending (catatan) →
+Report (rencana vs realisasi) → Assets (kekayaan)*. Angka & nama pribadi **tidak** ditulis di sini
 (repo publik).
 
 Yang dipertahankan dari sheet:
-- Pemasukan per **sumber** (gaji, freelance, tutor, part-time, lain-lain) â†’ total pemasukan bulan ini.
+- Pemasukan per **sumber** (gaji, freelance, tutor, part-time, lain-lain) → total pemasukan bulan ini.
 - Alokasi bulanan ke **3 kelompok: Kebutuhan / Keinginan / Tabungan** (pola 50/30/20) + persentase
   tiap pos terhadap pemasukan; **sisa belum dialokasikan** & **% teralokasi**.
 - Tiap pos alokasi ditempatkan di **rekening tertentu** (sistem "amplop per rekening").
@@ -138,29 +138,29 @@ Yang dipertahankan dari sheet:
 - **Target sampingan** (mis. side hustle): target, sisa hari, kebutuhan per hari.
 
 Yang disempurnakan (kelemahan di sheet):
-1. **Realisasi = transaksi asli**, bukan salinan alokasi. Di sheet, Spending berisi "Alokasi â€¦ sebulan"
-   sehingga realisasi selalu sama dengan rencana. Di Life OS: catat cepat dari HP (â‰¤3 ketukan:
-   jumlah â†’ kategori â†’ simpan; akun & tanggal default), plus **transaksi berulang** (gym, langganan).
+1. **Realisasi = transaksi asli**, bukan salinan alokasi. Di sheet, Spending berisi "Alokasi … sebulan"
+   sehingga realisasi selalu sama dengan rencana. Di Life OS: catat cepat dari HP (≤3 ketukan:
+   jumlah → kategori → simpan; akun & tanggal default), plus **transaksi berulang** (gym, langganan).
 2. **Rencana vs aktual dipisah** untuk pemasukan juga (pemasukan rencana per sumber vs yang benar-benar
    masuk).
-3. **Saldo rekening dihitung otomatis** dari transaksi (sheet tidak melacak saldo â†’ rekening di Setup &
-   Summary bisa tidak cocok). Ada fitur **cocokkan saldo** (isi saldo asli di aplikasi bank â†’ selisih
+3. **Saldo rekening dihitung otomatis** dari transaksi (sheet tidak melacak saldo → rekening di Setup &
+   Summary bisa tidak cocok). Ada fitur **cocokkan saldo** (isi saldo asli di aplikasi bank → selisih
    jadi transaksi penyesuaian) dan centang "sudah dicek" per transaksi.
 4. **Tabungan nyata**: alokasi tabungan = transfer ke rekening/pos tabungan; progres tabungan dari saldo
    asli, bukan akumulasi rencana.
 5. **Kategori terkunci ke kelompoknya** (Kebutuhan/Keinginan/Tabungan) + peringatan: aman < 80%,
-   hampir 80â€“100%, lewat > 100%. Di sheet ada salah kategori (mis. belanja kebutuhan masuk Keinginan)
+   hampir 80–100%, lewat > 100%. Di sheet ada salah kategori (mis. belanja kebutuhan masuk Keinginan)
    & pos yang lewat budget tanpa tanda.
 6. **Sisa tidak hilang**: sisa alokasi bulan lalu bisa dibawa (rollover) ke pos yang sama atau ke
    tabungan. **"Salin rencana bulan lalu"** agar tidak mengetik ulang 12 kolom.
-7. **"Aman dibelanjakan per hari"** = sisa budget Kebutuhan+Keinginan Ã· hari sampai gajian.
-8. **Kekayaan bersih yang jujur**: aset âˆ’ utang. **Piutang & utang** punya daftar sendiri (siapa,
+7. **"Aman dibelanjakan per hari"** = sisa budget Kebutuhan+Keinginan ÷ hari sampai gajian.
+8. **Kekayaan bersih yang jujur**: aset − utang. **Piutang & utang** punya daftar sendiri (siapa,
    jumlah, jatuh tempo, lunas). **Dana titipan** (mis. kas organisasi/BEM yang dipegang) dicatat di
-   rekening bertanda *titipan* â†’ tampil, tapi **tidak dihitung** sebagai kekayaan pribadi.
-9. **Riwayat kekayaan**: snapshot otomatis tiap akhir bulan â†’ grafik pertumbuhan (sheet hanya punya
+   rekening bertanda *titipan* → tampil, tapi **tidak dihitung** sebagai kekayaan pribadi.
+9. **Riwayat kekayaan**: snapshot otomatis tiap akhir bulan → grafik pertumbuhan (sheet hanya punya
    "last update").
 10. **Tidak terikat satu tahun**: periode berjalan terus (sheet punya 12 kolom per tahun).
-11. Nilai saham/crypto/forex dari modul **Invest** (posisi Ã— harga), aset lain (emas, reksa dana,
+11. Nilai saham/crypto/forex dari modul **Invest** (posisi × harga), aset lain (emas, reksa dana,
     obligasi, BPJS) dinilai manual dengan tanggal penilaian.
 
 Halaman:
@@ -174,49 +174,49 @@ Halaman:
   dana titipan, grafik riwayat.
 - `/app/money/target` target tabungan & target pemasukan sampingan (sisa hari, per hari).
 - Pengaturan Money: rekening, sumber pemasukan, kategori & kelompok, tanggal gajian, rasio target.
-- **Dua mata uang: IDR dan USD** (K-16) tetap: tiap akun punya mata uang; transfer IDR â†” USD
+- **Dua mata uang: IDR dan USD** (K-16) tetap: tiap akun punya mata uang; transfer IDR ↔ USD
   mencatat jumlah keluar & masuk (kurs tersirat); total ditampilkan dalam IDR (`exchange_rates`,
   manual dulu).
 
-**ðŸ“ˆ Invest (`/app/money/invest`)** â€” trading & investasi (K-16)
-- Aset dengan kelas: forex, saham, crypto, lainnya (reksadana, obligasi, emas, â€¦)
+**📈 Invest (`/app/money/invest`)** — trading & investasi (K-16)
+- Aset dengan kelas: forex, saham, crypto, lainnya (reksadana, obligasi, emas, …)
 - Catat trade: beli/jual (atau long/short untuk forex), jumlah, harga, fee, tanggal,
   akun broker, catatan/alasan masuk (jurnal trading)
 - Posisi terbuka + rata-rata harga, P/L terealisasi per trade, ringkasan per kelas aset
 - Harga terkini diisi manual dulu; integrasi API harga (crypto/saham/forex) nanti
 - Dikerjakan **setelah** Money dasar stabil (lihat Roadmap Fase 5)
 
-**âš™ï¸ Settings**
+**⚙️ Settings**
 Kelola kategori, akun, profil publik, dan **export semua data ke JSON/CSV**.
 
 ### Fitur lanjutan (nanti, setelah inti stabil)
-Habit tracker Â· Reading/Watch list Â· Goals tahunan Â· Global search (âŒ˜K) Â·
-Reminder via email/Telegram Â· Integrasi Google Calendar.
+Habit tracker · Reading/Watch list · Goals tahunan · Global search (⌘K) ·
+Reminder via email/Telegram · Integrasi Google Calendar.
 
 ---
 
 ## 3. Arsitektur Sistem
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                     Browser / HP (PWA)                  â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                â”‚ HTTPS
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚             Next.js App  (di-host di Vercel)            â”‚
-â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â” â”‚
-â”‚  â”‚ Public pages     â”‚        â”‚ Private /app/*         â”‚ â”‚
-â”‚  â”‚ (SSG, cepat)     â”‚        â”‚ (dicek login via       â”‚ â”‚
-â”‚  â”‚                  â”‚        â”‚  middleware)           â”‚ â”‚
-â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜ â”‚
-â”‚            Server Actions / Route Handlers              â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                â”‚
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                       Supabase                          â”‚
-â”‚  Auth (login)  â”‚  Postgres (data)  â”‚  Storage (file)    â”‚
-â”‚          Row Level Security: data hanya milik user      â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌─────────────────────────────────────────────────────────┐
+│                     Browser / HP (PWA)                  │
+└───────────────┬─────────────────────────────────────────┘
+                │ HTTPS
+┌───────────────▼─────────────────────────────────────────┐
+│             Next.js App  (di-host di Vercel)            │
+│  ┌──────────────────┐        ┌────────────────────────┐ │
+│  │ Public pages     │        │ Private /app/*         │ │
+│  │ (SSG, cepat)     │        │ (dicek login via       │ │
+│  │                  │        │  middleware)           │ │
+│  └──────────────────┘        └────────────────────────┘ │
+│            Server Actions / Route Handlers              │
+└───────────────┬─────────────────────────────────────────┘
+                │
+┌───────────────▼─────────────────────────────────────────┐
+│                       Supabase                          │
+│  Auth (login)  │  Postgres (data)  │  Storage (file)    │
+│          Row Level Security: data hanya milik user      │
+└─────────────────────────────────────────────────────────┘
 ```
 
 ### Tech stack yang direkomendasikan
@@ -235,7 +235,7 @@ Reminder via email/Telegram Â· Integrasi Google Calendar.
 > Kenapa tidak tetap satu file `index.html`? File itu sekarang sudah 66 KB dan
 > semua halaman ditumpuk jadi satu (`page-home`, `page-portfolio`, `page-dashboard`,
 > dst. ditukar pakai `display:none`). Untuk fitur yang butuh **menyimpan data**
-> (jurnal, uang, task) dan **login**, kita butuh backend + database â€” satu file
+> (jurnal, uang, task) dan **login**, kita butuh backend + database — satu file
 > HTML statis tidak bisa menyimpan data dengan aman.
 
 ---
@@ -243,14 +243,14 @@ Reminder via email/Telegram Â· Integrasi Google Calendar.
 ## 4. Desain Database
 
 Semua tabel punya `user_id` dan dilindungi **Row Level Security (RLS)**:
-`user_id = auth.uid()` â†’ data cuma bisa dibaca/ditulis pemiliknya.
+`user_id = auth.uid()` → data cuma bisa dibaca/ditulis pemiliknya.
 
 ```
 profiles            (id, full_name, headline, bio, avatar_url, socials jsonb)
 
--- âœ… Fase 3: dibuat oleh supabase/migrations/0001_projects_tasks.sql
+-- ✅ Fase 3: dibuat oleh supabase/migrations/0001_projects_tasks.sql
 projects            (id, user_id, slug UNIQUE per user,
-                     title, summary, highlights, result   â† jsonb {en, id} (K-17; highlights = array per bahasa)
+                     title, summary, highlights, result   ← jsonb {en, id} (K-17; highlights = array per bahasa)
                      category text, status[idea|active|done|archived],
                      cover_style[pulse|video|dashboard], cover_url,
                      tech_stack text[], links jsonb [{label,url}],
@@ -259,57 +259,57 @@ projects            (id, user_id, slug UNIQUE per user,
                      -- RLS: pemilik semua akses; anon/semua boleh SELECT bila is_public
 
 project_files       (id, user_id, project_id, name, storage_path, mime_type, size, created_at)
-                     -- file di Storage bucket privat "project-files", path <user_id>/<project_id>/â€¦
+                     -- file di Storage bucket privat "project-files", path <user_id>/<project_id>/…
 
-contexts            (id, user_id, name, color, position, created_at)   â† dibuat sendiri (K-15)
+contexts            (id, user_id, name, color, position, created_at)   ← dibuat sendiri (K-15)
 
 tasks               (id, user_id, project_id?, context_id?, title, description,
                      status[todo|doing|done], priority[low|med|high],
                      due_date, completed_at, position, created_at, updated_at)
                      -- project_id & context_id ON DELETE SET NULL
 
--- âœ… Fase 4: dibuat oleh supabase/migrations/0003_journal.sql
+-- ✅ Fase 4: dibuat oleh supabase/migrations/0003_journal.sql
 journal_entries     (id, user_id, entry_date UNIQUE per user, title,
-                     content jsonb  â† format block BlockNote,
-                     content_text text â† judul + isi + #tag (pencarian & cuplikan),
-                     mood smallint 1â€“5?, tags text[], created_at, updated_at)
+                     content jsonb  ← format block BlockNote,
+                     content_text text ← judul + isi + #tag (pencarian & cuplikan),
+                     mood smallint 1–5?, tags text[], created_at, updated_at)
                      -- RLS: pemilik saja. Entri yang dikosongkan dihapus (kalender hanya hari bertulisan)
 
 -- Money v2 (K-42)
 money_settings      (user_id pk, payday_day smallint, period[calendar|payday],
-                     target_needs/wants/savings smallint â† % (default 50/30/20))
+                     target_needs/wants/savings smallint ← % (default 50/30/20))
 
 accounts            (id, user_id, name, type[cash|bank|ewallet|broker|deposit],
                      currency[IDR|USD], initial_balance numeric,
-                     liquid bool, is_custodial bool â† dana titipan, tidak masuk kekayaan,
+                     liquid bool, is_custodial bool ← dana titipan, tidak masuk kekayaan,
                      archived bool, sort)
 
 categories          (id, user_id, name, kind[income|expense|savings],
-                     group[needs|wants|savings]?, â† income = sumber pemasukan
+                     group[needs|wants|savings]?, ← income = sumber pemasukan
                      default_account_id?, icon, color, archived bool)
 
 transactions        (id, user_id, account_id, category_id?,
                      type[income|expense|transfer|adjustment], amount numeric,
-                     to_account_id?, to_amount numeric?,  â† jumlah masuk bila beda mata uang
+                     to_account_id?, to_amount numeric?,  ← jumlah masuk bila beda mata uang
                      note, occurred_on date, checked bool, recurring_id?, created_at)
 
 recurring           (id, user_id, template jsonb, every[month|week], next_on date, active bool)
 
-budget_lines        (id, user_id, period date â† awal periode, category_id,
+budget_lines        (id, user_id, period date ← awal periode, category_id,
                      amount numeric (IDR), account_id?, rollover numeric default 0)
                      -- pemasukan rencana = budget_lines dengan kategori income
 
 valuations          (id, user_id, name, class[gold|mutual_fund|bond|pension|other],
-                     liquid bool, value numeric, currency, valued_on date)  â† aset non-kas manual
+                     liquid bool, value numeric, currency, valued_on date)  ← aset non-kas manual
 
 debts               (id, user_id, direction[receivable|payable], person, amount numeric,
                      currency, due_on?, settled_on?, note)
 
 goals               (id, user_id, name, kind[savings|income], target numeric, deadline date?,
-                     account_id? | category_id?)  â† progres dari saldo akun / pemasukan kategori
+                     account_id? | category_id?)  ← progres dari saldo akun / pemasukan kategori
 
 net_worth_snapshots (id, user_id, taken_on date, total_idr, liquid_idr, nonliquid_idr,
-                     breakdown jsonb)  â† otomatis akhir bulan
+                     breakdown jsonb)  ← otomatis akhir bulan
 
 exchange_rates      (id, rate_date, base='USD', quote='IDR', rate numeric)
 
@@ -324,12 +324,12 @@ trades              (id, user_id, account_id, asset_id,
 ```
 
 Relasi penting:
-- `projects 1â€”N tasks` â†’ progres project = task `done` / total task
-- `projects 1â€”N project_files` â†’ lampiran disimpan di Supabase Storage
-- `accounts 1â€”N transactions`, `categories 1â€”N transactions`
-- Saldo akun **dihitung** (`initial_balance + Î£ transaksi`), tidak disimpan, supaya tidak pernah selisih
+- `projects 1—N tasks` → progres project = task `done` / total task
+- `projects 1—N project_files` → lampiran disimpan di Supabase Storage
+- `accounts 1—N transactions`, `categories 1—N transactions`
+- Saldo akun **dihitung** (`initial_balance + Σ transaksi`), tidak disimpan, supaya tidak pernah selisih
 - Saldo selalu dalam mata uang akun; konversi ke IDR hanya saat ditampilkan (pakai `exchange_rates`)
-- `contexts 1â€”N tasks`, `assets 1â€”N trades`, `accounts 1â€”N trades`
+- `contexts 1—N tasks`, `assets 1—N trades`, `accounts 1—N trades`
 
 ---
 
@@ -337,49 +337,49 @@ Relasi penting:
 
 ```
 personal-web/
-â”œâ”€ app/
-â”‚  â”œâ”€ [lang]/                     â† situs publik en | id (i18n bawaan Next.js, K-18)
-â”‚  â”‚  â”œâ”€ layout.tsx               â† root layout publik (font, tema, metadata)
-â”‚  â”‚  â”œâ”€ dictionaries.ts          â† loader teks UI per bahasa
-â”‚  â”‚  â”œâ”€ dictionaries/en.json, id.json
-â”‚  â”‚  â”œâ”€ page.tsx                 â† Welcome
-â”‚  â”‚  â”œâ”€ about/page.tsx
-â”‚  â”‚  â”œâ”€ portfolio/page.tsx
-â”‚  â”‚  â”œâ”€ portfolio/[slug]/page.tsx
-â”‚  â”‚  â””â”€ contact/page.tsx
-â”‚  â””â”€ (private)/                  â† root layout ke-2: area privat (bahasa ID, noindex)
-â”‚     â”œâ”€ layout.tsx
-â”‚     â”œâ”€ login/                   â† page + login-card (panel geser) + actions (signIn)
-â”‚     â””â”€ app/                     â† Life OS (/app/*), dijaga proxy.ts + lib/auth.ts
-â”‚        â”œâ”€ layout.tsx            â† sidebar (desktop) + bottom nav (HP)
-â”‚        â”œâ”€ actions.ts            â† signOut
-â”‚        â”œâ”€ page.tsx              â† Dashboard "Hari ini"
-â”‚        â”œâ”€ tasks/ projects/      â† Fase 3
-â”‚        â”œâ”€ journal/[date] journal/cari journal/actions.ts   â† Fase 4
-â”‚        â”œâ”€ money/ money/invest/  â† placeholder s.d. Fase 5
-â”‚        â””â”€ settings/
-â”œâ”€ components/
-â”‚  â”œâ”€ ui/                         â† shadcn (button, card, dialogâ€¦)
-â”‚  â”œâ”€ site/                       â† komponen situs publik (navbar, menu mobile, footer, kartu folder,
-â”‚  â”‚                                 reveal, counter, tab pengalaman, filter, form kontak)
-â”‚  â”œâ”€ layout/                     â† (Fase 2) Sidebar Life OS
-â”‚  â””â”€ theme-toggle.tsx            â† toggle dark/light, animasi lingkaran membesar (View Transitions)
-â”œâ”€ features/                      â† logika per modul (query, action, schema)
-â”‚  â”œâ”€ journal/
-â”‚  â”œâ”€ tasks/
-â”‚  â”œâ”€ projects/
-â”‚  â””â”€ money/
-â”œâ”€ content/profile.ts             â† profil, pendidikan, pengalaman, prestasi, skill (dari CV, {en,id})
-â”œâ”€ lib/i18n.ts                    â† daftar locale, tipe Localized, localePath()
-â”œâ”€ lib/supabase/                  â† client & server helper
-â”œâ”€ supabase/migrations/           â† SQL skema database (versi terkontrol)
-â”œâ”€ proxy.ts                       â† routing bahasa; nanti juga proteksi /app/* (Next 16: middleware â†’ proxy)
-â”œâ”€ MASTER.md                      â† dokumen ini
-â””â”€ legacy/index.html              â† versi lama, jadi referensi desain
+├─ app/
+│  ├─ [lang]/                     ← situs publik en | id (i18n bawaan Next.js, K-18)
+│  │  ├─ layout.tsx               ← root layout publik (font, tema, metadata)
+│  │  ├─ dictionaries.ts          ← loader teks UI per bahasa
+│  │  ├─ dictionaries/en.json, id.json
+│  │  ├─ page.tsx                 ← Welcome
+│  │  ├─ about/page.tsx
+│  │  ├─ portfolio/page.tsx
+│  │  ├─ portfolio/[slug]/page.tsx
+│  │  └─ contact/page.tsx
+│  └─ (private)/                  ← root layout ke-2: area privat (bahasa ID, noindex)
+│     ├─ layout.tsx
+│     ├─ login/                   ← page + login-card (panel geser) + actions (signIn)
+│     └─ app/                     ← Life OS (/app/*), dijaga proxy.ts + lib/auth.ts
+│        ├─ layout.tsx            ← sidebar (desktop) + bottom nav (HP)
+│        ├─ actions.ts            ← signOut
+│        ├─ page.tsx              ← Dashboard "Hari ini"
+│        ├─ tasks/ projects/      ← Fase 3
+│        ├─ journal/[date] journal/cari journal/actions.ts   ← Fase 4
+│        ├─ money/ money/invest/  ← placeholder s.d. Fase 5
+│        └─ settings/
+├─ components/
+│  ├─ ui/                         ← shadcn (button, card, dialog…)
+│  ├─ site/                       ← komponen situs publik (navbar, menu mobile, footer, kartu folder,
+│  │                                 reveal, counter, tab pengalaman, filter, form kontak)
+│  ├─ layout/                     ← (Fase 2) Sidebar Life OS
+│  └─ theme-toggle.tsx            ← toggle dark/light, animasi lingkaran membesar (View Transitions)
+├─ features/                      ← logika per modul (query, action, schema)
+│  ├─ journal/
+│  ├─ tasks/
+│  ├─ projects/
+│  └─ money/
+├─ content/profile.ts             ← profil, pendidikan, pengalaman, prestasi, skill (dari CV, {en,id})
+├─ lib/i18n.ts                    ← daftar locale, tipe Localized, localePath()
+├─ lib/supabase/                  ← client & server helper
+├─ supabase/migrations/           ← SQL skema database (versi terkontrol)
+├─ proxy.ts                       ← routing bahasa; nanti juga proteksi /app/* (Next 16: middleware → proxy)
+├─ MASTER.md                      ← dokumen ini
+└─ legacy/index.html              ← versi lama, jadi referensi desain
 ```
 
 Aturannya: **satu fitur = satu folder di `features/`**. Kalau nanti nambah
-habit tracker â†’ `features/habits/` + `app/app/habits/`. Selesai.
+habit tracker → `features/habits/` + `app/app/habits/`. Selesai.
 
 ---
 
@@ -399,18 +399,18 @@ lama. Nuansa "langit malam" tetap terasa lewat ujung gelap palet (dark mode).
 |---|---|
 | `_umum/design layout inspiration.jpg` (Orizon Design, "New Way Of Living") | Tata letak, kartu kaca, sidebar & navbar pil |
 | `_umum/Sky Blue Premium Palette.jpg` | Palet warna 16 tingkat |
-| `_umum/Perfect Font Pairing Formula!ðŸ’ .jpg` | Aturan pasangan font â†’ dipilih Outfit + Inter |
+| `_umum/Perfect Font Pairing Formula!💠.jpg` | Aturan pasangan font → dipilih Outfit + Inter |
 
 ### Layout & komponen
-- **Bingkai utama** bersudut sangat bulat (radius Â±32px) berisi visual/foto
+- **Bingkai utama** bersudut sangat bulat (radius ±32px) berisi visual/foto
   *full-bleed* sebagai latar.
 - **Judul raksasa** tipis, semi-transparan, menumpuk di atas visual.
 - **Kartu kaca (glassmorphism)** mengambang: putih/gelap transparan + `backdrop-blur`,
   sudut bulat, bayangan halus.
 - **Sidebar ikon vertikal berbentuk pil** (kiri): navigasi + avatar + notifikasi;
   **toggle dark/light** di bagian bawah.
-- **Navbar atas berbentuk pil**: tombol di kiriâ€“kanan, filter/menu di tengah.
-- Detail: tombol panah bulat â†—, angka statistik besar (mis. "10K+"), tumpukan avatar,
+- **Navbar atas berbentuk pil**: tombol di kiri–kanan, filter/menu di tengah.
+- Detail: tombol panah bulat ↗, angka statistik besar (mis. "10K+"), tumpukan avatar,
   ikon aksi bulat (like/save/share).
 
 Penerapan per wajah:
@@ -419,7 +419,7 @@ Penerapan per wajah:
 - **Life OS:** sidebar pil = navigasi app; kartu kaca = widget dashboard (task hari ini,
   ringkasan uang, jurnal). Animasi lebih minimal karena dipakai harian.
 
-### Palet warna â€” Sky Blue (monokrom)
+### Palet warna — Sky Blue (monokrom)
 | Nama | Hex | | Nama | Hex |
 |---|---|---|---|---|
 | Cloud | `#F0F7FF` | | Cerulean | `#1E7DFF` |
@@ -434,7 +434,7 @@ Penerapan per wajah:
 > Hex dibaca dari teks gambar; urutan nama Mist Blue/Light Sky dan
 > Twilight/Evening/Night Blue perlu dicek ulang di gambar aslinya.
 
-Pemakaian â€” sudah diterapkan sebagai token di `app/globals.css` (skala `sky-50â€¦950`
+Pemakaian — sudah diterapkan sebagai token di `app/globals.css` (skala `sky-50…950`
 + token semantik shadcn untuk light/dark):
 
 | Peran | Light mode | Dark mode |
@@ -449,10 +449,10 @@ Pemakaian â€” sudah diterapkan sebagai token di `app/globals.css` (skala `s
 
 Warna fungsional di luar palet (dipakai secukupnya): **oranye hangat** (seperti
 cahaya lampu di referensi layout) untuk pengeluaran/peringatan/notifikasi, dan
-hijau lembut untuk pemasukan/sukses â€” nilai hex ditentukan saat desain di FigCraft.
+hijau lembut untuk pemasukan/sukses — nilai hex ditentukan saat desain di FigCraft.
 
 ### Tipografi
-- **Judul:** **Outfit** (sans geometris; bobot tipisâ€“sedang untuk judul raksasa, tebal
+- **Judul:** **Outfit** (sans geometris; bobot tipis–sedang untuk judul raksasa, tebal
   untuk angka statistik).
 - **Isi & UI:** **Inter**.
 - Kombinasi sans + sans sesuai aturan referensi font pairing (hindari serif+serif,
@@ -462,23 +462,23 @@ hijau lembut untuk pemasukan/sukses â€” nilai hex ditentukan saat desain di
 Dianalisis 2026-11-10 dari 6 video di Drive `02 - Design References` (frame diambil
 otomatis dari video; easing/kecepatan masih perkiraan).
 
-**Benang merah:** hampir semua referensi memakai alur **gelap â†’ terang** saat
+**Benang merah:** hampir semua referensi memakai alur **gelap → terang** saat
 scroll. Dark/light mode dijadikan "alur cerita" welcome page, bukan sekadar setting.
 
 | Video | Sumber | Yang diambil |
 |---|---|---|
-| `welcome/suka untuk welcome page animasinya` | @heroinspo (web bank "Clarity is the real luxury") | Pembuka gelap + garis cahaya biru-ungu "warp"; latar berubah gelap â†’ putih â†’ biru langit saat scroll; angka statistik menghitung naik; judul sans + aksen *serif miring* |
-| `welcome/efect geser websitenya kebawah` | @fraxbit | Hero gelap teks besar â†’ bagian terang; parallax gambar vs konten; kartu muncul sambil bergeser naik |
-| `welcome/suka animasinya` | @samanastudio ("Montfort Trading") | Scroll sinematik "kamera menembus adegan" (gunung â†’ awan â†’ bumi â†’ hutan); judul huruf renggang terbelah saat zoom. Berat â†’ opsional, hanya untuk hero |
-| `login/suka untuk animasi login page` | @esther252005 | Panel overlay geser kiri-kanan (Sign In â†” Create Account) + teks crossfade. Ambil animasinya, warna diganti Sky Blue; panel kedua diisi konten lain (hanya 1 akun) |
-| `portfolio/suka untuk animasi di portfolio` | portfolio Eka Wahyu Maulidan | **Kartu folder yang terbuka saat hover (kertas menyembul)** untuk Projects/Certificates/Awards; navbar pil dengan indikator aktif bergeser; latar garis kontur topografi; timeline Education/Experience; teks raksasa "PORTOFOLIO" membesar sebagai transisi; tab + carousel kartu. (Efek hover foto â†’ topeng: opsional) |
+| `welcome/suka untuk welcome page animasinya` | @heroinspo (web bank "Clarity is the real luxury") | Pembuka gelap + garis cahaya biru-ungu "warp"; latar berubah gelap → putih → biru langit saat scroll; angka statistik menghitung naik; judul sans + aksen *serif miring* |
+| `welcome/efect geser websitenya kebawah` | @fraxbit | Hero gelap teks besar → bagian terang; parallax gambar vs konten; kartu muncul sambil bergeser naik |
+| `welcome/suka animasinya` | @samanastudio ("Montfort Trading") | Scroll sinematik "kamera menembus adegan" (gunung → awan → bumi → hutan); judul huruf renggang terbelah saat zoom. Berat → opsional, hanya untuk hero |
+| `login/suka untuk animasi login page` | @esther252005 | Panel overlay geser kiri-kanan (Sign In ↔ Create Account) + teks crossfade. Ambil animasinya, warna diganti Sky Blue; panel kedua diisi konten lain (hanya 1 akun) |
+| `portfolio/suka untuk animasi di portfolio` | portfolio Eka Wahyu Maulidan | **Kartu folder yang terbuka saat hover (kertas menyembul)** untuk Projects/Certificates/Awards; navbar pil dengan indikator aktif bergeser; latar garis kontur topografi; timeline Education/Experience; teks raksasa "PORTOFOLIO" membesar sebagai transisi; tab + carousel kartu. (Efek hover foto → topeng: opsional) |
 | `_umum/suka bagian transisi dari dark mode ke light mode` | @chard0xx | **Ganti tema dengan lingkaran membesar dari tombol toggle** (View Transitions API + `clip-path: circle()`); nama raksasa outline berjalan (marquee) di belakang foto; judul efek mengetik; carousel coverflow 3D; penutup tipografi tebal "LET'S WORK TOGETHER" + kartu kontak |
 
 **Penerapan per halaman:**
 
 | Halaman | Animasi |
 |---|---|
-| Welcome | Pembuka gelap + cahaya warp â†’ scroll gelap â†’ terang (biru langit); counter angka; parallax ringan; (opsional) hero sinematik menembus adegan |
+| Welcome | Pembuka gelap + cahaya warp → scroll gelap → terang (biru langit); counter angka; parallax ringan; (opsional) hero sinematik menembus adegan |
 | About | Nama raksasa outline berjalan di belakang foto; timeline pendidikan/pengalaman |
 | Portfolio | Kartu folder terbuka saat hover; carousel coverflow; judul efek mengetik; teks raksasa sebagai transisi antar bagian |
 | Contact | Penutup tipografi tebal + kartu kontak |
@@ -488,31 +488,31 @@ scroll. Dark/light mode dijadikan "alur cerita" welcome page, bukan sekadar sett
 
 **Acuan kualitas:** setiap halaman dicek dengan Pre-Delivery Checklist skill
 UI/UX Pro Max (kontras 4.5:1 di light & dark, fokus keyboard terlihat, target sentuh
-â‰¥44px, ikon SVG bukan emoji, responsif 375/768/1024/1440px, `prefers-reduced-motion`).
+≥44px, ikon SVG bukan emoji, responsif 375/768/1024/1440px, `prefers-reduced-motion`).
 
 **Catatan teknis (untuk Fase 1):** animasi scroll & transisi pakai **Motion**
 (Framer Motion) atau GSAP ScrollTrigger; ganti tema pakai View Transitions API;
 hormati `prefers-reduced-motion` (animasi berat dimatikan).
 
-**Tambahan tipografi dari referensi:** aksen *serif miring* untuk 1â€“2 kata di judul
-â†’ **dipakai: Instrument Serif Italic** (K-24), hanya untuk 1â€“2 kata aksen (mis. "*website.*").
+**Tambahan tipografi dari referensi:** aksen *serif miring* untuk 1–2 kata di judul
+→ **dipakai: Instrument Serif Italic** (K-24), hanya untuk 1–2 kata aksen (mis. "*website.*").
 
-### Desain UI/UX v1.0 (FigCraft) â€” 2026-11-10
+### Desain UI/UX v1.0 (FigCraft) — 2026-11-10
 
 File: `2026-11-10_personal-web-ui-v1.0.figcraft` (lokal: `D:\rahul\personal-web-design\`,
 plus `export/` berisi 5 PDF per halaman, 4 PNG, `tokens-v1.0.css`). Sudah diunggah ke
 Drive: [`06 - Design Files/2026-11-10_ui-v1.0`](https://drive.google.com/drive/folders/1Vmj6PjP2S_D6aJ8h5G8BHhxzK1ZbxPbF)
-â€” review dari iPad lewat PDF di folder itu.
+— review dari iPad lewat PDF di folder itu.
 
 | Halaman FigCraft | Isi |
 |---|---|
-| 00 Â· Cover & Design System | Cover, Foundations (palet 16, token Light/Dark, tipografi, radius/efek), Components, Motion & Interaction spec |
-| 01 Â· Public Site â€” Desktop (1440) | Welcome, About, Portfolio, Project Detail (GROMICS), Contact, Login |
-| 02 Â· Public Site â€” Mobile (375) | Welcome, Menu terbuka, Portfolio |
-| 03 Â· Life OS â€” Desktop (1440Ã—1024) | Today (Light + Dark), Journal, Tasks (Kanban), Money, Invest, Projects, Settings |
-| 04 Â· Life OS â€” Mobile (375) | Today (Light + Dark), bottom sheet catat pengeluaran |
+| 00 · Cover & Design System | Cover, Foundations (palet 16, token Light/Dark, tipografi, radius/efek), Components, Motion & Interaction spec |
+| 01 · Public Site — Desktop (1440) | Welcome, About, Portfolio, Project Detail (GROMICS), Contact, Login |
+| 02 · Public Site — Mobile (375) | Welcome, Menu terbuka, Portfolio |
+| 03 · Life OS — Desktop (1440×1024) | Today (Light + Dark), Journal, Tasks (Kanban), Money, Invest, Projects, Settings |
+| 04 · Life OS — Mobile (375) | Today (Light + Dark), bottom sheet catat pengeluaran |
 
-**Token tema (variabel FigCraft, koleksi `Theme`, mode Light / Dark)** â€” dipakai di semua
+**Token tema (variabel FigCraft, koleksi `Theme`, mode Light / Dark)** — dipakai di semua
 komponen; ganti mode = ganti tema (dark mode di desain cukup duplikat frame + set mode).
 
 | Token | Light | Dark | Pakai untuk |
@@ -522,7 +522,7 @@ komponen; ganti mode = ganti tema (dark mode di desain cukup duplikat frame + se
 | glass / glass-stroke | `#FFFFFF` 70% / `#FFFFFF` 90% | `#062956` 55% / `#3D9BFF` 18% | kartu kaca + blur 24 |
 | muted | `#E1F0FF` | `#041A35` | chip, track progress, input |
 | border | `#CDE4FF` | `#062956` | garis |
-| text / text-2 / text-3 | `#021024` / `#0F4FA3` / `#4A6890` | `#F0F7FF` / `#97C9FF` / `#78BAFF` | teks utama / sekunder / meta (semua â‰¥4.5:1) |
+| text / text-2 / text-3 | `#021024` / `#0F4FA3` / `#4A6890` | `#F0F7FF` / `#97C9FF` / `#78BAFF` | teks utama / sekunder / meta (semua ≥4.5:1) |
 | primary / on-primary | `#1662CC` / `#FFFFFF` | `#3D9BFF` / `#010A16` | tombol, link, nav aktif |
 | primary-soft | `#CDE4FF` | `#0A3B7A` | chip/latar aktif |
 | ring | `#1E7DFF` | `#3D9BFF` | fokus (2px + halo 4px) |
@@ -530,29 +530,29 @@ komponen; ganti mode = ganti tema (dark mode di desain cukup duplikat frame + se
 | warm / warm-soft | `#C2410C` / `#FFEDD5` | `#FB923C` / `#431407` | pengeluaran, peringatan, prioritas tinggi (K-22) |
 | chart-1/2/3 | `#1662CC` `#5CAEFF` `#0A3B7A` | `#3D9BFF` `#97C9FF` `#CDE4FF` | grafik |
 
-**Skala & bentuk:** Display Outfit ExtraLight 104â€“136 Â· H1 Outfit Light 64 Â· H2 Outfit
-Regular 40 Â· H3 Outfit Medium 24 Â· angka Outfit SemiBold (tabular) Â· body Inter 16â€“18 /
-150â€“160% Â· label Inter SemiBold 12 +14% huruf kapital. Radius 12 (input), 20 (kartu kecil),
-28â€“32 (kartu/bingkai), pill (tombol, nav). Kaca: blur 24 + border 1px + bayangan
-`0 12 32 #062956/10%`. Target sentuh â‰¥44px.
+**Skala & bentuk:** Display Outfit ExtraLight 104–136 · H1 Outfit Light 64 · H2 Outfit
+Regular 40 · H3 Outfit Medium 24 · angka Outfit SemiBold (tabular) · body Inter 16–18 /
+150–160% · label Inter SemiBold 12 +14% huruf kapital. Radius 12 (input), 20 (kartu kecil),
+28–32 (kartu/bingkai), pill (tombol, nav). Kaca: blur 24 + border 1px + bayangan
+`0 12 32 #062956/10%`. Target sentuh ≥44px.
 
 **Komponen (main component di halaman 00):** Button/Primary, Button/Glass, Button/Small,
 Button/Outline, IconButton, ThemeToggle, LangSwitch, Navbar/Public, Navbar/Mobile,
 Sidebar/LifeOS, BottomNav/LifeOS (5 item), FilterTabs, Field, StatCard, TaskRow,
-TransactionRow. Ikon = vektor gaya lucide (stroke 1.75â€“2).
+TransactionRow. Ikon = vektor gaya lucide (stroke 1.75–2).
 
 **Catatan pola halaman:**
-- Welcome: hero gelap (mode Dark) â†’ section transisi gradien gelapâ†’terang + 4 statistik â†’
-  project unggulan (kartu folder, kertas menyembul) â†’ cuplikan About (nama raksasa marquee)
-  â†’ penutup "LET'S WORK TOGETHER" â†’ footer.
+- Welcome: hero gelap (mode Dark) → section transisi gradien gelap→terang + 4 statistik →
+  project unggulan (kartu folder, kertas menyembul) → cuplikan About (nama raksasa marquee)
+  → penutup "LET'S WORK TOGETHER" → footer.
 - Life OS: sidebar pil ikon + tooltip (aria-label wajib); widget kaca di atas latar dengan
   blob blur; Money menampilkan saldo per akun dalam mata uangnya + total IDR dengan kurs
-  manual; transfer IDRâ†’USD menampilkan dua jumlah + kurs tersirat (K-16).
-- Kontras dicek: teks putih **tidak** boleh di atas Pure Sky/Bright Sky (â‰ˆ2.9:1) â€” gradien
+  manual; transfer IDR→USD menampilkan dua jumlah + kurs tersirat (K-16).
+- Kontras dicek: teks putih **tidak** boleh di atas Pure Sky/Bright Sky (≈2.9:1) — gradien
   berisi teks dimulai dari Azure/Deep Sky (K-23).
 
-**Di kode (`app/globals.css`, Sesi 8):** token sudah disamakan. Pemetaan nama: `surface` â†’
-`--card`, `text-2` â†’ `--muted-foreground`, `text-3` â†’ `--subtle`, `muted` â†’ `--muted`, plus
+**Di kode (`app/globals.css`, Sesi 8):** token sudah disamakan. Pemetaan nama: `surface` →
+`--card`, `text-2` → `--muted-foreground`, `text-3` → `--subtle`, `muted` → `--muted`, plus
 `--primary-soft`, `--glass`, `--glass-stroke`, `--backdrop`, `--success(-soft)`, `--warm(-soft)`;
 kelas utilitas `glass` = kartu kaca. Font aksen: kelas `font-accent`.
 
@@ -564,12 +564,12 @@ Kerjakan bertahap, tiap fase menghasilkan sesuatu yang bisa langsung dipakai.
 
 | Fase | Target | Hasil |
 |---|---|---|
-| **0. Persiapan & Fondasi** | Kumpulkan referensi desain â†’ isi Bagian 6, kunci isi tiap halaman; lalu setup Next.js + Tailwind + shadcn dari awal, simpan `index.html` lama ke `legacy/` | Desain final + project baru jalan di Vercel |
-| **1. Public Site** | Welcome, About, Portfolio (data sementara dari file JSON), Contact | Website publik live âœ… |
-| **2. Auth & Shell** | Supabase, login, middleware `/app`, sidebar Life OS | Ruang private bisa diakses âœ… (login teruji di produksi 2026-11-10) |
-| **3. Projects & Tasks** | CRUD project + task + lampiran, Kanban; Portfolio mulai ambil data dari DB | Kumpulan tugas/project jalan (kode + SQL 0001 âœ… 2026-11-10; uji di perangkat menunggu Rahul) |
-| **4. Journal** | Editor BlockNote, satu entri per hari, mood, kalender, search | Journaling harian jalan (kode âœ… 2026-11-11, SQL 0003 âœ… dicek 2026-12-01; uji perangkat menunggu Rahul) |
-| **5. Money** (konsep v2, K-42) | **5a** rekening, kategori berkelompok, transaksi + catat cepat, transfer IDR/USD Â· **5b** rencana bulanan (pemasukan per sumber, alokasi per pos & rekening, 50/30/20), ringkasan, laporan Â· **5c** kekayaan bersih, target, piutang/utang, dana titipan, snapshot Â· **5d** Invest (aset, trade, P/L) | Money management + jurnal trading jalan |
+| **0. Persiapan & Fondasi** | Kumpulkan referensi desain → isi Bagian 6, kunci isi tiap halaman; lalu setup Next.js + Tailwind + shadcn dari awal, simpan `index.html` lama ke `legacy/` | Desain final + project baru jalan di Vercel |
+| **1. Public Site** | Welcome, About, Portfolio (data sementara dari file JSON), Contact | Website publik live ✅ |
+| **2. Auth & Shell** | Supabase, login, middleware `/app`, sidebar Life OS | Ruang private bisa diakses ✅ (login teruji di produksi 2026-11-10) |
+| **3. Projects & Tasks** | CRUD project + task + lampiran, Kanban; Portfolio mulai ambil data dari DB | Kumpulan tugas/project jalan (kode + SQL 0001 ✅ 2026-11-10; uji di perangkat menunggu Rahul) |
+| **4. Journal** | Editor BlockNote, satu entri per hari, mood, kalender, search | Journaling harian jalan (kode ✅ 2026-11-11, SQL 0003 ✅ dicek 2026-12-01; uji perangkat menunggu Rahul) |
+| **5. Money** (konsep v2, K-42) | **5a** rekening, kategori berkelompok, transaksi + catat cepat, transfer IDR/USD · **5b** rencana bulanan (pemasukan per sumber, alokasi per pos & rekening, 50/30/20), ringkasan, laporan · **5c** kekayaan bersih, target, piutang/utang, dana titipan, snapshot · **5d** Invest (aset, trade, P/L) | Money management + jurnal trading jalan |
 | **6. Dashboard Today** | Gabungkan ringkasan semua modul di `/app` | Satu layar untuk hari ini |
 | **7. Polish** | PWA (install di HP), export data, dark/light, fitur lanjutan | Siap dipakai harian |
 
@@ -590,16 +590,16 @@ yang bisa dikirim ke orang. Fase berikutnya menambah alat bantu harian.
 
 ## 9. Keputusan yang Perlu Kamu Tentukan
 
-Semua sudah dijawab 2026-11-10 â†’ K-14 s.d. K-17.
+Semua sudah dijawab 2026-11-10 → K-14 s.d. K-17.
 
-1. ~~Nama domain~~ â†’ pakai `*.vercel.app` dulu; nama domain sendiri dipikirkan nanti (K-14).
-2. ~~Konteks task~~ â†’ dibuat sendiri, bisa tambah/ganti/hapus (K-15).
-3. ~~Mata uang~~ â†’ IDR + USD, plus sub-modul Invest untuk forex/saham/crypto (K-16).
-4. ~~Bahasa situs publik~~ â†’ dua bahasa, Inggris + Indonesia (K-17).
+1. ~~Nama domain~~ → pakai `*.vercel.app` dulu; nama domain sendiri dipikirkan nanti (K-14).
+2. ~~Konteks task~~ → dibuat sendiri, bisa tambah/ganti/hapus (K-15).
+3. ~~Mata uang~~ → IDR + USD, plus sub-modul Invest untuk forex/saham/crypto (K-16).
+4. ~~Bahasa situs publik~~ → dua bahasa, Inggris + Indonesia (K-17).
 
 Masih terbuka:
 - Nama domain sendiri (sebelum situs dibagikan luas).
-- ~~Bahasa default situs publik~~ â†’ **Inggris**, dikonfirmasi Rahul 2026-11-10 (K-17).
+- ~~Bahasa default situs publik~~ → **Inggris**, dikonfirmasi Rahul 2026-11-10 (K-17).
 
 ---
 
@@ -614,26 +614,26 @@ Struktur folder Drive **Personal Web**:
 
 ```
 Personal Web/
-â”œâ”€ README.md               â† link ke repo + aturan penyimpanan
-â”œâ”€ 01 - Docs               â† export PDF dokumen (baca offline)
-â”œâ”€ 02 - Design References  â† referensi desain dari luar
-â”‚  â”œâ”€ _umum/               â† referensi lintas halaman (layout, palet, font, toggle tema)
-â”‚  â”œâ”€ welcome/ portfolio/ login/ dashboard/ journal/ money/   â† referensi per halaman
-â”‚  â””â”€ links.txt            â† link + "kenapa suka" + nama screenshot
-â”œâ”€ 03 - Assets             â† foto profil, logo, font, ilustrasi (mentah)
-â”œâ”€ 04 - Portfolio Content  â† bahan per project (foto, laporan, video demo)
-â”œâ”€ 05 - Backups            â† export data Life OS (JSON/CSV) + README lama
-â””â”€ 06 - Design Files       â† file desain FigCraft (.figcraft) + export PNG
+├─ README.md               ← link ke repo + aturan penyimpanan
+├─ 01 - Docs               ← export PDF dokumen (baca offline)
+├─ 02 - Design References  ← referensi desain dari luar
+│  ├─ _umum/               ← referensi lintas halaman (layout, palet, font, toggle tema)
+│  ├─ welcome/ portfolio/ login/ dashboard/ journal/ money/   ← referensi per halaman
+│  └─ links.txt            ← link + "kenapa suka" + nama screenshot
+├─ 03 - Assets             ← foto profil, logo, font, ilustrasi (mentah)
+├─ 04 - Portfolio Content  ← bahan per project (foto, laporan, video demo)
+├─ 05 - Backups            ← export data Life OS (JSON/CSV) + README lama
+└─ 06 - Design Files       ← file desain FigCraft (.figcraft) + export PNG
 ```
 
 Aturan:
-1. `MASTER.md` hanya diedit di GitHub â†’ satu sumber kebenaran, tidak ada dua versi.
+1. `MASTER.md` hanya diedit di GitHub → satu sumber kebenaran, tidak ada dua versi.
 2. Nama file di Drive: `YYYY-MM-DD_nama-singkat.ext` (contoh `2026-11-09_ref-hero-dark.png`).
-3. Aset yang sudah final â†’ dioptimasi lalu masuk ke repo (`public/`).
+3. Aset yang sudah final → dioptimasi lalu masuk ke repo (`public/`).
 
 ### Format referensi desain
-- **Foto/screenshot** (PNG/JPG/WebP) â†’ paling ideal, bisa langsung dianalisis AI.
-- **Video** â†’ unggah **file videonya** ke Drive (bukan link TikTok); Claude bisa
+- **Foto/screenshot** (PNG/JPG/WebP) → paling ideal, bisa langsung dianalisis AI.
+- **Video** → unggah **file videonya** ke Drive (bukan link TikTok); Claude bisa
   mengambil frame dan menganalisisnya (K-12). Nama file = apa yang disukai
   (contoh `suka animasi login page.mp4`). Link TikTok saja tidak bisa dibuka.
 - Catat di `links.txt` per referensi: link + "kenapa suka" + nama file screenshot.
@@ -643,15 +643,15 @@ Desain dibuat lewat prompt ke Claude Code, yang menggambar langsung di FigCraft.
 
 | | |
 |---|---|
-| Aplikasi | FigCraft (ArtCraft) â€” `C:\Program Files\ArtCraft\FigCraft\` |
+| Aplikasi | FigCraft (ArtCraft) — `C:\Program Files\ArtCraft\FigCraft\` |
 | Koneksi | MCP server `figcraft` (user-scope di `~/.claude.json`): `figcraft-cli.exe mcp --attach 47821 --timeout 120` |
 | Cara buka | **Wajib** lewat shortcut Desktop **"FigCraft (Claude)"** (= `figcraft.exe --control 47821`) |
 | Tool utama | `create_node`, `set_properties`, `batch`, `run_command`, `inspect_document`, `screenshot`, `export`, `save_file` |
 
 Alur kerja desain:
-1. Buka FigCraft via shortcut â†’ buka session Claude Code.
+1. Buka FigCraft via shortcut → buka session Claude Code.
 2. Beri prompt (misal: *"welcome page desktop 1440px, background gelap, hero besar"*).
-3. Claude menggambar â†’ ambil `screenshot` untuk cek â†’ revisi lewat prompt.
+3. Claude menggambar → ambil `screenshot` untuk cek → revisi lewat prompt.
 4. File desain (`.figcraft`) + export PNG disimpan ke Drive `06 - Design Files/`;
    keputusan desain final dicatat di Bagian 6.
 
@@ -659,13 +659,13 @@ Catatan teknis FigCraft (ditemukan Sesi 7):
 - Font **Outfit** dan **Instrument Serif** belum terpasang di laptop, dan Inter bawaan sistem
   tidak punya style Medium. Di setiap sesi, Claude memuat file font resmi Google Fonts lewat
   `text.loadFont` (hanya untuk sesi itu). Supaya permanen: pasang Outfit, Inter (variable),
-  dan Instrument Serif di Windows, atau aktifkan *Download fonts* di menu Text â–¸ Missing fonts.
-- `page.select` di dalam `batch` tidak andal â†’ pindah halaman dengan `run_command` terpisah.
+  dan Instrument Serif di Windows, atau aktifkan *Download fonts* di menu Text ▸ Missing fonts.
+- `page.select` di dalam `batch` tidak andal → pindah halaman dengan `run_command` terpisah.
 - Hindari child `sizing: fill` di dalam parent `hug` (tinggi jadi 0).
 
 ---
 
-# BAGIAN B â€” CATATAN BERJALAN
+# BAGIAN B — CATATAN BERJALAN
 
 ---
 
@@ -686,38 +686,38 @@ yang menjelaskan alasannya.
 | K-08 | 2026-11-10 | Referensi desain utama berupa screenshot + catatan; video/TikTok hanya pelengkap | AI tidak bisa menonton video atau membuka link TikTok |
 | K-09 | 2026-11-10 | Arah visual baru: **biru langit monokrom + glassmorphism + sudut bulat + dark/light mode**; tema kosmik ungu-magenta lama ditinggalkan | Sesuai referensi layout & palet "Sky Blue Premium" dari Rahul; lebih tenang untuk dipakai harian |
 | K-10 | 2026-11-10 | Font: **Outfit** (judul) + **Inter** (isi), menggantikan Montserrat | Dipilih Rahul (opsi A); cocok dengan judul sans geometris di referensi layout |
-| K-11 | 2026-11-10 | Konsep animasi: alur **gelap â†’ terang** saat scroll, toggle tema lingkaran membesar, kartu folder di portfolio; Life OS animasi minimal | Hasil analisis 6 video referensi Rahul |
+| K-11 | 2026-11-10 | Konsep animasi: alur **gelap → terang** saat scroll, toggle tema lingkaran membesar, kartu folder di portfolio; Life OS animasi minimal | Hasil analisis 6 video referensi Rahul |
 | K-12 | 2026-11-10 | Video referensi dianalisis langsung oleh Claude (ambil frame otomatis); screenshot manual tidak wajib lagi (merevisi K-08) | Frame bisa diekstrak dari file video di Drive; link TikTok tetap tidak bisa dibuka |
-| K-13 | 2026-11-10 | Skill **UI/UX Pro Max** dipasang sebagai skill acuan project (`.claude/skills/ui-ux-pro-max/`); dipakai untuk aturan UX, aksesibilitas, animasi, pedoman stack & checklist â€” **tidak** untuk mengganti gaya/palet/font yang sudah diputuskan | Permintaan Rahul; uji `--design-system` otomatis menyarankan Brutalism + Caveat yang bertentangan dengan K-09/K-10, jadi keputusan MASTER.md diutamakan |
+| K-13 | 2026-11-10 | Skill **UI/UX Pro Max** dipasang sebagai skill acuan project (`.claude/skills/ui-ux-pro-max/`); dipakai untuk aturan UX, aksesibilitas, animasi, pedoman stack & checklist — **tidak** untuk mengganti gaya/palet/font yang sudah diputuskan | Permintaan Rahul; uji `--design-system` otomatis menyarankan Brutalism + Caveat yang bertentangan dengan K-09/K-10, jadi keputusan MASTER.md diutamakan |
 | K-14 | 2026-11-10 | Domain: pakai `*.vercel.app` dulu; domain sendiri diputuskan nanti | Gratis, cukup selama pengembangan |
 | K-15 | 2026-11-10 | Konteks task **dibuat sendiri** (tabel `contexts`, bisa tambah/ganti/hapus); isian awal Kuliah, BEM, Asprak, GMRT, KKN | Kegiatan berubah tiap semester |
 | K-16 | 2026-11-10 | Money mendukung **IDR + USD** (mata uang per akun, kurs harian untuk total dalam IDR) + sub-modul **Invest** (forex, saham, crypto, instrumen lain) | Rahul aktif trading di berbagai instrumen; akun broker sering dalam USD |
 | K-17 | 2026-11-10 | Situs publik **dua bahasa** (Inggris default, Indonesia di `/id`) pakai next-intl; Life OS hanya Indonesia | Portfolio bisa dibaca recruiter luar & lokal; Life OS cuma dipakai sendiri |
-| K-18 | 2026-11-10 | i18n memakai **cara bawaan Next.js 16** (`app/[lang]`, `proxy.ts` rewrite/redirect, kamus JSON) â€” bukan next-intl (merevisi K-17 bagian library) | Didukung resmi di Next 16.4 + Cache Components; tanpa dependensi tambahan; kebutuhan hanya 2 bahasa |
+| K-18 | 2026-11-10 | i18n memakai **cara bawaan Next.js 16** (`app/[lang]`, `proxy.ts` rewrite/redirect, kamus JSON) — bukan next-intl (merevisi K-17 bagian library) | Didukung resmi di Next 16.4 + Cache Components; tanpa dependensi tambahan; kebutuhan hanya 2 bahasa |
 | K-19 | 2026-11-10 | Warna tombol utama light mode = **Deep Sky `#1662CC`**, bukan Cerulean | Teks putih di Cerulean hanya 3.9:1 (gagal WCAG AA 4.5:1); Deep Sky 5.8:1 |
-| K-20 | 2026-11-10 | Konten publik awal diambil dari **CV Rahul** (versi sebelum Nov 2026) â†’ `content/profile.ts`; nomor HP tidak ditampilkan | Bahan paling lengkap yang ada; privasi |
-| K-21 | 2026-11-10 | **Desain UI/UX v1.0** di FigCraft menjadi acuan implementasi Fase 1â€“7; tema dibangun dengan **variabel FigCraft** (koleksi `Palette` + `Theme` mode Light/Dark), bukan warna mentah | Satu sumber token untuk light/dark; mudah diekspor ke CSS (`tokens-v1.0.css`) |
+| K-20 | 2026-11-10 | Konten publik awal diambil dari **CV Rahul** (versi sebelum Nov 2026) → `content/profile.ts`; nomor HP tidak ditampilkan | Bahan paling lengkap yang ada; privasi |
+| K-21 | 2026-11-10 | **Desain UI/UX v1.0** di FigCraft menjadi acuan implementasi Fase 1–7; tema dibangun dengan **variabel FigCraft** (koleksi `Palette` + `Theme` mode Light/Dark), bukan warna mentah | Satu sumber token untuk light/dark; mudah diekspor ke CSS (`tokens-v1.0.css`) |
 | K-22 | 2026-11-10 | Warna fungsional dikunci: success `#15803D`/`#4ADE80`, warm `#C2410C`/`#FB923C` (+ versi soft), teks meta `text-3` `#4A6890`/`#78BAFF`; permukaan kartu light = putih | Melengkapi Bagian 6 yang menunggu hex fungsional; semua lolos 4.5:1 |
-| K-23 | 2026-11-10 | Teks putih hanya di atas Deep Sky/Azure atau lebih gelap; gradien yang berisi teks dimulai dari `#0F4FA3`/`#1662CC` | Putih di atas Pure Sky â‰ˆ2.9:1 (gagal WCAG AA), ditemukan saat cek kontras |
-| K-24 | 2026-11-10 | Aksen **Instrument Serif Italic** dipakai untuk 1â€“2 kata di judul besar | Sesuai referensi video welcome; menutup opsi yang terbuka di Bagian 6 |
-| K-25 | 2026-11-10 | Navigasi Life OS: desktop = sidebar pil ikon + tooltip; mobile = bottom nav 5 item (Today, Journal, Tasks, Money, More); situs publik mobile = top bar + menu layar penuh | Aturan skill: bottom nav â‰¤5, target sentuh â‰¥44px, label aksesibel |
+| K-23 | 2026-11-10 | Teks putih hanya di atas Deep Sky/Azure atau lebih gelap; gradien yang berisi teks dimulai dari `#0F4FA3`/`#1662CC` | Putih di atas Pure Sky ≈2.9:1 (gagal WCAG AA), ditemukan saat cek kontras |
+| K-24 | 2026-11-10 | Aksen **Instrument Serif Italic** dipakai untuk 1–2 kata di judul besar | Sesuai referensi video welcome; menutup opsi yang terbuka di Bagian 6 |
+| K-25 | 2026-11-10 | Navigasi Life OS: desktop = sidebar pil ikon + tooltip; mobile = bottom nav 5 item (Today, Journal, Tasks, Money, More); situs publik mobile = top bar + menu layar penuh | Aturan skill: bottom nav ≤5, target sentuh ≥44px, label aksesibel |
 | K-26 | 2026-11-10 | Animasi Fase 1 pakai **CSS + IntersectionObserver + View Transitions** (tanpa GSAP/Motion dulu); semua delay & transisi nol saat `prefers-reduced-motion` | Cukup untuk reveal, counter, warp, marquee, toggle lingkaran; tanpa dependensi & bundle tambahan. GSAP ScrollTrigger dipertimbangkan bila butuh scroll scrub |
 | K-27 | 2026-11-10 | Form kontak Fase 1 = validasi di klien lalu membuka aplikasi email (`mailto:`) | Belum ada backend/layanan email; pengiriman langsung menyusul |
-| K-28 | 2026-11-10 | Hero Welcome & bingkainya selalu gelap memakai kelas `.dark` lokal (token tema ikut gelap di dalamnya), di mode terang maupun gelap | Alur gelap â†’ terang (K-11) tetap utuh tanpa menggandakan komponen |
-| K-29 | 2026-11-10 | Ganti bahasa tetap memuat ulang dokumen (konsekuensi `[lang]` sebagai root layout, K-18), dihaluskan dengan View Transitions antar-dokumen + pemulihan scroll + prerender saat hover â€” bukan memindah i18n ke client | Struktur i18n bawaan Next tetap sederhana & SEO-friendly; di Safari/Chrome terbaru hasilnya crossfade tanpa kedip |
-| K-30 | 2026-11-10 | Auth: Supabase via `@supabase/ssr` (cookie). Rute `/app/*` dijaga di `proxy.ts` (refresh sesi + `getClaims()` yang memverifikasi JWT); semua pembacaan user lewat satu DAL `lib/auth.ts` di dalam `<Suspense>`; Server Action memverifikasi ulang. Env: `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (fallback `â€¦_ANON_KEY`) | Pola resmi Next 16 + Cache Components (shell statis, bagian sesi streaming); `getClaims()` lebih aman daripada `getSession()` |
+| K-28 | 2026-11-10 | Hero Welcome & bingkainya selalu gelap memakai kelas `.dark` lokal (token tema ikut gelap di dalamnya), di mode terang maupun gelap | Alur gelap → terang (K-11) tetap utuh tanpa menggandakan komponen |
+| K-29 | 2026-11-10 | Ganti bahasa tetap memuat ulang dokumen (konsekuensi `[lang]` sebagai root layout, K-18), dihaluskan dengan View Transitions antar-dokumen + pemulihan scroll + prerender saat hover — bukan memindah i18n ke client | Struktur i18n bawaan Next tetap sederhana & SEO-friendly; di Safari/Chrome terbaru hasilnya crossfade tanpa kedip |
+| K-30 | 2026-11-10 | Auth: Supabase via `@supabase/ssr` (cookie). Rute `/app/*` dijaga di `proxy.ts` (refresh sesi + `getClaims()` yang memverifikasi JWT); semua pembacaan user lewat satu DAL `lib/auth.ts` di dalam `<Suspense>`; Server Action memverifikasi ulang. Env: `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (fallback `…_ANON_KEY`) | Pola resmi Next 16 + Cache Components (shell statis, bagian sesi streaming); `getClaims()` lebih aman daripada `getSession()` |
 | K-31 | 2026-11-10 | Area privat = route group `app/(private)` sebagai root layout kedua (ID, `noindex`); login hanya email + password untuk satu akun (sign-up dimatikan di Supabase); magic link / reset password menyusul | Pisah total dari i18n publik; cukup untuk pemakaian pribadi |
-| K-32 | 2026-11-10 | Skema Fase 3 dikelola sebagai file SQL di `supabase/migrations/` dan dijalankan Rahul di SQL Editor (idempoten); teks publik project = jsonb `{en, id}`, form Life OS mengisi keduanya (EN kosong â†’ pakai ID) | Tanpa kunci rahasia di repo/Claude; satu sumber skema yang bisa dijalankan ulang |
-| K-33 | 2026-11-10 | Portfolio publik membaca project `is_public` dari database lewat fungsi `'use cache'` (`cacheTag('public-projects')`, `cacheLife('hours')`); setiap Server Action project memanggil `updateTag` â†’ situs langsung segar. Gagal/kosong â†’ data cadangan `content/profile.ts` | Prinsip "Public â† Private" (Bagian 1) tanpa mengorbankan kecepatan halaman statis |
+| K-32 | 2026-11-10 | Skema Fase 3 dikelola sebagai file SQL di `supabase/migrations/` dan dijalankan Rahul di SQL Editor (idempoten); teks publik project = jsonb `{en, id}`, form Life OS mengisi keduanya (EN kosong → pakai ID) | Tanpa kunci rahasia di repo/Claude; satu sumber skema yang bisa dijalankan ulang |
+| K-33 | 2026-11-10 | Portfolio publik membaca project `is_public` dari database lewat fungsi `'use cache'` (`cacheTag('public-projects')`, `cacheLife('hours')`); setiap Server Action project memanggil `updateTag` → situs langsung segar. Gagal/kosong → data cadangan `content/profile.ts` | Prinsip "Public ← Private" (Bagian 1) tanpa mengorbankan kecepatan halaman statis |
 | K-34 | 2026-11-10 | Lampiran diunggah langsung dari browser ke bucket privat `project-files` (path diawali id user, dijaga RLS Storage), metadata dicatat lewat Server Action; unduhan memakai signed URL 1 jam. Kanban: drag & drop + pilihan "Pindah ke" (alternatif drag, WCAG 2.5.7) | Hindari batas ukuran body Server Action; file pribadi tidak pernah publik |
-| K-35 | 2026-11-11 | Halaman detail Portfolio menampilkan **tautan** (`links`) dan **alat** (`tech_stack`) dari database; hanya URL http(s) yang ditampilkan. Folder Drive hanya ditautkan bila sudah "siapa saja yang punya link" â€” folder Drive DME Capstone tetap terbatas untuk tim (risiko R-13 di repo capstone), jadi DME hanya ditautkan ke GitHub | Permintaan Rahul: project bisa dilihat di GitHub/Drive tanpa membuka data tim |
-| K-36 | 2026-11-11 | Gaya cover baru `plant` (sketsa P&ID) dan `cells` (citra sel) â€” dipakai DME Capstone & Skripsi sampai ada foto asli | Cover lama tidak mewakili project rekayasa proses & riset |
+| K-35 | 2026-11-11 | Halaman detail Portfolio menampilkan **tautan** (`links`) dan **alat** (`tech_stack`) dari database; hanya URL http(s) yang ditampilkan. Folder Drive hanya ditautkan bila sudah "siapa saja yang punya link" — folder Drive DME Capstone tetap terbatas untuk tim (risiko R-13 di repo capstone), jadi DME hanya ditautkan ke GitHub | Permintaan Rahul: project bisa dilihat di GitHub/Drive tanpa membuka data tim |
+| K-36 | 2026-11-11 | Gaya cover baru `plant` (sketsa P&ID) dan `cells` (citra sel) — dipakai DME Capstone & Skripsi sampai ada foto asli | Cover lama tidak mewakili project rekayasa proses & riset |
 | K-37 | 2026-11-11 | Editor jurnal: **BlockNote 0.56.0 varian shadcn** (Base UI + token tema kita, versi dipin exact; 0.57.0 dilewati karena rilis < 2 minggu), dimuat `dynamic(..., { ssr: false })`; locale EN dengan placeholder Indonesia (belum ada locale `id`) | Sesuai K-02; varian shadcn memakai Base UI yang sama dengan komponen kita, tanpa Mantine |
-| K-38 | 2026-11-11 | Jurnal **simpan otomatis**: jeda 0,9 dtk, klien selalu mengirim keadaan lengkap â†’ Server Action `upsert` (user_id, entry_date); entri dikosongkan â†’ dihapus; `content_text` (judul + isi + #tag) untuk pencarian `ilike`; `/app/journal` diarahkan `proxy.ts` ke tanggal hari ini (WIB) | Entri "otomatis ada" saat ditulis tanpa baris kosong di DB; pencarian cukup untuk skala pribadi tanpa indeks full-text |
-| K-39 | 2026-11-11 | Unggah gambar ke jurnal **ditunda** (gambar lewat URL saja) | Bucket privat butuh signed URL yang kedaluwarsa â†’ URL di isi blok akan putus; perlu resolver path â†’ URL dulu |
-| K-40 | 2026-11-12 | Project **PMSF** (Pembelajaran Mesin untuk Sistem Fisis â€” klasifikasi kondisi katup hidrolik) masuk Portfolio dengan tautan ke **sumber dataset UCI**, bukan folder Drive kelompok | Folder `Proyek_PMSF_Kelompok` terbuka "siapa saja yang punya link" sebagai **Editor** â†’ menautkannya di situs publik = orang asing bisa mengubah/menghapus isi; tidak ada repo GitHub |
-| K-41 | 2026-11-12 | **Foto profil asli** dipakai di About (potret, `preload`), kartu About di Welcome, avatar navbar & menu HP, dan avatar akun Life OS; file di `public/images/` dipotong & dikompres dari asli 4000Ã—6000 (potret 1200Ã—1440 Â±180 KB, avatar 256Ã—256 Â±12 KB), disajikan `next/image` (srcset + blur). Logo "RG" sidebar Life OS tetap sebagai ikon aplikasi | Menggantikan placeholder Fase 1; file asli 4000Ã—6000 terlalu berat untuk web (aturan skill: ukuran sesuai tampilan) |
-| K-42 | 2026-12-01 | **Konsep Money v2** mengikuti metode spreadsheet planner Rahul (pemasukan per sumber â†’ alokasi Kebutuhan/Keinginan/Tabungan per rekening â†’ realisasi â†’ laporan â†’ kekayaan) dengan penyempurnaan: realisasi dari transaksi asli, saldo dihitung + cocokkan saldo, rollover, aman/hari, piutang/utang, dana titipan di luar kekayaan, snapshot bulanan; dikerjakan bertahap 5aâ€“5d. **Dikonfirmasi Rahul 2026-12-01:** periode = bulan kalender (hitung mundur gajian tetap tampil), mulai bersih dari Desember 2026 (tanpa import sheet; kategori/sumber/rekening awal dari Setup sheet), target 50/30/20 (bisa diubah) | Sheet sudah jadi kebiasaan Rahul; kelemahannya (realisasi = salinan rencana, saldo tak terlacak, dana organisasi tercampur) diperbaiki di aplikasi |
+| K-38 | 2026-11-11 | Jurnal **simpan otomatis**: jeda 0,9 dtk, klien selalu mengirim keadaan lengkap → Server Action `upsert` (user_id, entry_date); entri dikosongkan → dihapus; `content_text` (judul + isi + #tag) untuk pencarian `ilike`; `/app/journal` diarahkan `proxy.ts` ke tanggal hari ini (WIB) | Entri "otomatis ada" saat ditulis tanpa baris kosong di DB; pencarian cukup untuk skala pribadi tanpa indeks full-text |
+| K-39 | 2026-11-11 | Unggah gambar ke jurnal **ditunda** (gambar lewat URL saja) | Bucket privat butuh signed URL yang kedaluwarsa → URL di isi blok akan putus; perlu resolver path → URL dulu |
+| K-40 | 2026-11-12 | Project **PMSF** (Pembelajaran Mesin untuk Sistem Fisis — klasifikasi kondisi katup hidrolik) masuk Portfolio dengan tautan ke **sumber dataset UCI**, bukan folder Drive kelompok | Folder `Proyek_PMSF_Kelompok` terbuka "siapa saja yang punya link" sebagai **Editor** → menautkannya di situs publik = orang asing bisa mengubah/menghapus isi; tidak ada repo GitHub |
+| K-41 | 2026-11-12 | **Foto profil asli** dipakai di About (potret, `preload`), kartu About di Welcome, avatar navbar & menu HP, dan avatar akun Life OS; file di `public/images/` dipotong & dikompres dari asli 4000×6000 (potret 1200×1440 ±180 KB, avatar 256×256 ±12 KB), disajikan `next/image` (srcset + blur). Logo "RG" sidebar Life OS tetap sebagai ikon aplikasi | Menggantikan placeholder Fase 1; file asli 4000×6000 terlalu berat untuk web (aturan skill: ukuran sesuai tampilan) |
+| K-42 | 2026-12-01 | **Konsep Money v2** mengikuti metode spreadsheet planner Rahul (pemasukan per sumber → alokasi Kebutuhan/Keinginan/Tabungan per rekening → realisasi → laporan → kekayaan) dengan penyempurnaan: realisasi dari transaksi asli, saldo dihitung + cocokkan saldo, rollover, aman/hari, piutang/utang, dana titipan di luar kekayaan, snapshot bulanan; dikerjakan bertahap 5a–5d. **Dikonfirmasi Rahul 2026-12-01:** periode = bulan kalender (hitung mundur gajian tetap tampil), mulai bersih dari Desember 2026 (tanpa import sheet; kategori/sumber/rekening awal dari Setup sheet), target 50/30/20 (bisa diubah) | Sheet sudah jadi kebiasaan Rahul; kelemahannya (realisasi = salinan rencana, saldo tak terlacak, dana organisasi tercampur) diperbaiki di aplikasi |
 
 ---
 
@@ -725,67 +725,67 @@ yang menjelaskan alasannya.
 
 Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 
-### 2026-12-01 â€” Sesi 15: Rapikan MASTER.md
+### 2026-12-01 — Sesi 15: Rapikan MASTER.md
 - Rahul: "rapikan dulu MASTER.md yang tidak sinkron".
-- Bagian 13: item SQL dipecah â€” 0002 & 0004 dicentang (terdeteksi jalan di Sesi 14), 0003 tetap
+- Bagian 13: item SQL dipecah — 0002 & 0004 dicentang (terdeteksi jalan di Sesi 14), 0003 tetap
   terbuka; item project unggulan dicentang (DME & Skripsi sudah unggulan); "foto profil" dihapus dari
   Fase 1 sisa dan catatan penundaan (sudah selesai Sesi 14).
-- Roadmap (Bagian 7): status Fase 2 âœ… dan Fase 3 (kode + SQL 0001 âœ…, uji perangkat menunggu).
+- Roadmap (Bagian 7): status Fase 2 ✅ dan Fase 3 (kode + SQL 0001 ✅, uji perangkat menunggu).
 - Log Keputusan: baris K-31 dipindah ke urutan yang benar (setelah K-30).
 - Header: status menyebut 0001/0002/0004 jalan, 0003 belum terkonfirmasi.
 - Cek tabel `journal_entries` via REST awalnya gagal: domain project tidak ada di DNS (juga lewat
-  8.8.8.8 & 1.1.1.1) â†’ **project Supabase ter-pause** (paket Free, Â±7 hari tanpa aktivitas). Rahul
+  8.8.8.8 & 1.1.1.1) → **project Supabase ter-pause** (paket Free, ±7 hari tanpa aktivitas). Rahul
   me-restore dari dashboard (via iPad).
 - Setelah restore, dicek via REST anon: `journal_entries` & `tasks` 200 (kosong, tertutup RLS; tabel
-  fiktif â†’ 404 sebagai pembanding) â†’ **SQL 0003 sudah jalan**. 6 project publik terbaca; unggulan:
+  fiktif → 404 sebagai pembanding) → **SQL 0003 sudah jalan**. 6 project publik terbaca; unggulan:
   Life OS, Video Profil, DME, Skripsi CD4, PMSF (GROMICS tidak).
-- Cek situs live: alamat lama di header â†’ `DEPLOYMENT_NOT_FOUND`; Rahul memberi domain baru
+- Cek situs live: alamat lama di header → `DEPLOYMENT_NOT_FOUND`; Rahul memberi domain baru
   **https://raaahl15.vercel.app**. Di sana semua halaman publik EN & ID + 6 detail project 200, `lang`
-  benar, 404 untuk halaman tak dikenal, `/app/*` â†’ 307 ke `/login?next=â€¦`, login `noindex`. Screenshot
+  benar, 404 untuk halaman tak dikenal, `/app/*` → 307 ke `/login?next=…`, login `noindex`. Screenshot
   Edge headless (login, Welcome desktop & 820px, Portfolio "Showing 6 of 6", detail PMSF) tampil baik
-  dengan foto profil â€” versi terbaru `main` sudah ter-deploy. Isi Life OS setelah login belum dicek
+  dengan foto profil — versi terbaru `main` sudah ter-deploy. Isi Life OS setelah login belum dicek
   (Claude tidak memegang password; diuji Rahul).
-- **Perbaikan Welcome:** di lebar tablet (smâ€“lg, mis. iPad 820px) kartu "100+" ikut melar setinggi
-  kartu project (flex-row `align-items: stretch`) â†’ bawahnya kosong. `app/[lang]/page.tsx`:
-  `lg:self-end` â†’ `sm:self-end`, kartu kini setinggi isinya & sejajar bawah kartu project. Skill
+- **Perbaikan Welcome:** di lebar tablet (sm–lg, mis. iPad 820px) kartu "100+" ikut melar setinggi
+  kartu project (flex-row `align-items: stretch`) → bawahnya kosong. `app/[lang]/page.tsx`:
+  `lg:self-end` → `sm:self-end`, kartu kini setinggi isinya & sejajar bawah kartu project. Skill
   UI/UX Pro Max (`--stack html-tailwind`) hanya memberi pedoman umum flex. Lint & build lolos;
   screenshot lokal 500px (HP: tetap lebar penuh di bawah kartu), 820px, 1280px (tak berubah).
-- Atas izin Rahul, branch kerja di-merge (fast-forward) ke `main` â†’ Vercel deploy otomatis; dicek di
+- Atas izin Rahul, branch kerja di-merge (fast-forward) ke `main` → Vercel deploy otomatis; dicek di
   https://raaahl15.vercel.app (820px): kartu "100+" sudah rapi.
 - **Cek Life OS dengan login asli** (atas izin Rahul; password tidak disimpan, Rahul akan menggantinya).
   Playwright-core + Edge headless dari scratchpad, **hanya baca**: semua request POST/PATCH/DELETE
   setelah login diblokir (tercatat 0 percobaan). Login berhasil; Today, Tasks, Projects (+ detail
-  PMSF), Jurnal hari ini, cari jurnal, Money, Invest, Pengaturan â†’ semua 200 di 1280px & 820px, tanpa
+  PMSF), Jurnal hari ini, cari jurnal, Money, Invest, Pengaturan → semua 200 di 1280px & 820px, tanpa
   error console/halaman, tanpa scroll horizontal. Data: 6 project (3 Aktif, 3 Selesai; PMSF kini
   Publik + Unggulan), 0 task, belum ada entri jurnal, 5 konteks (Kuliah, BEM, Asprak, GMRT, KKN).
-- Temuan tampilan iPad (820px): kalender Jurnal turun ke bawah editor dan memakai lebar penuh â†’
-  sel tanggal Â±90px & lingkaran "hari ini" terlalu besar; chip konteks di Tasks terpotong di kanan
+- Temuan tampilan iPad (820px): kalender Jurnal turun ke bawah editor dan memakai lebar penuh →
+  sel tanggal ±90px & lingkaran "hari ini" terlalu besar; chip konteks di Tasks terpotong di kanan
   (bisa digeser, tapi tanpa petunjuk visual).
-- **Perbaikan iPad:** Jurnal (`app/(private)/app/journal/[date]/page.tsx`) â€” sidebar di mdâ€“lg jadi
+- **Perbaikan iPad:** Jurnal (`app/(private)/app/journal/[date]/page.tsx`) — sidebar di md–lg jadi
   grid 2 kolom (pencarian selebar penuh, kalender & "Tulisan terbaru" berdampingan; lg tetap kolom
-  samping) â†’ sel kalender 40px (sebelumnya Â±90px). Tasks (`tasks/page.tsx`) â€” chip konteks md+
+  samping) → sel kalender 40px (sebelumnya ±90px). Tasks (`tasks/page.tsx`) — chip konteks md+
   membungkus (semua terlihat); HP tetap geser dengan pudar di kanan (`mask-image`, `pr-8` agar chip
   terakhir bebas pudar, `pt-1` agar ring fokus tidak terpotong). Lint & build lolos; dicek lokal
   dengan login (hanya baca, tulis diblokir) di 390/820/1280px: tanpa scroll horizontal & error.
 - Atas izin Rahul, di-merge ke `main`.
 - **Konsep Money v2:** Rahul meminta Fase 5 mengikuti spreadsheet "Mastersheet Planner Rahul" (Google
   Sheets, dibaca lewat konektor: READ ME, Setup, Budgeting, Summary, Spending, Report, Assets,
-  Assets+). Dianalisis â†’ Bagian 2 (Money) & Bagian 4 (skema) ditulis ulang, Roadmap Fase 5 dipecah
-  5aâ€“5d, keputusan K-42 (draf). Catatan: template itu berlisensi (dilarang dibagikan/dijual ulang) â†’
-  hanya metodenya yang dipakai; repo publik â†’ tidak ada angka/nama pribadi dari sheet di dokumen ini.
+  Assets+). Dianalisis → Bagian 2 (Money) & Bagian 4 (skema) ditulis ulang, Roadmap Fase 5 dipecah
+  5a–5d, keputusan K-42 (draf). Catatan: template itu berlisensi (dilarang dibagikan/dijual ulang) →
+  hanya metodenya yang dipakai; repo publik → tidak ada angka/nama pribadi dari sheet di dokumen ini.
 - Rahul mengonfirmasi K-42: bulan kalender, mulai bersih, target 50/30/20.
-- **Fase 5a â€” kode:** `supabase/migrations/0005_money.sql` (money_settings, accounts [liquid,
+- **Fase 5a — kode:** `supabase/migrations/0005_money.sql` (money_settings, accounts [liquid,
   is_custodial, archived], categories [kind income/expense/savings + grp needs/wants], transactions
   [income/expense/transfer/adjustment, to_amount untuk beda mata uang, checked], exchange_rates per
   user, view `account_balances` security_invoker, RLS pemilik + policy transaksi memeriksa rekening &
-  kategori milik user; data awal: pengaturan, rekening "Tunai", 18 kategori dari Setup sheet â€” nama
+  kategori milik user; data awal: pengaturan, rekening "Tunai", 18 kategori dari Setup sheet — nama
   bank tidak ditulis karena repo publik). `lib/lifeos/money.ts` (tipe, `formatMoney`, `parseAmount`
   IDR/USD, `nextPayday`, `toIdr`), `lib/data/money.ts` (DAL), `app/(private)/app/money/actions.ts`
-  (transaksi, cocokkan saldo â†’ transaksi penyesuaian, rekening [hapus hanya bila tanpa transaksi,
+  (transaksi, cocokkan saldo → transaksi penyesuaian, rekening [hapus hanya bila tanpa transaksi,
   selain itu arsip], kategori, pengaturan, kurs harian). Halaman: `/app/money` Ringkasan (total
   saldo milikmu vs titipan, likuid, pemasukan/pengeluaran bulan ini, hitung mundur gajian, komposisi
   Kebutuhan/Keinginan/Tabungan vs target dengan garis target, rekening, transaksi terbaru),
-  `/app/money/transaksi` (bulan â†/â†’, filter rekening/kategori/belum dicek, total, daftar per tanggal,
+  `/app/money/transaksi` (bulan ←/→, filter rekening/kategori/belum dicek, total, daftar per tanggal,
   centang dicek optimistis, ubah/hapus di lembar), `/app/money/pengaturan` (gajian & target harus
   total 100%, kurs USD, rekening + cocokkan saldo, kategori per jenis/kelompok + arsip); tab Money
   (`components/lifeos/money-nav.tsx`) juga di Invest. Form transaksi: jenis (pengeluaran/pemasukan/
@@ -793,37 +793,64 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   mata uang meminta jumlah masuk, form tetap terbuka setelah simpan ("Catat lagi?").
 - Next 16: Ringkasan memakai `await connection()` sebelum `todayWib()` (build gagal karena `new Date()`
   saat prerender). Lint, `tsc`, build lolos (42 halaman). Dicek lokal dengan login (hanya baca):
-  sebelum SQL dijalankan, halaman Money menampilkan "Database belum disiapkan â†’ 0005_money.sql".
-- Rahul menjalankan `0005_money.sql`; dicek via REST anon: 5 tabel + view `account_balances` â†’ 200
+  sebelum SQL dijalankan, halaman Money menampilkan "Database belum disiapkan → 0005_money.sql".
+- Rahul menjalankan `0005_money.sql`; dicek via REST anon: 5 tabel + view `account_balances` → 200
   kosong (RLS menutup). Atas izin Rahul, **uji ujung-ke-ujung** di akun asli dengan rekening sementara
-  "UJI Claude" (lalu dihapus): buat rekening saldo awal 100.000 (input tampil "100.000") â†’ pengeluaran
-  25.000 + pemasukan 50.000 + transfer 10.000 ke Tunai = **115.000 âœ“** â†’ ubah pengeluaran ke 30.000 =
-  **110.000 âœ“** â†’ cocokkan saldo ke 120.000 = **120.000 âœ“** (penyesuaian +10.000 otomatis tercentang)
-  â†’ centang dicek âœ“ â†’ 820/390px tanpa scroll horizontal âœ“ â†’ semua transaksi & rekening uji dihapus,
-  Tunai kembali Rp0 âœ“. Tanpa error console.
-- Bug ditemukan & diperbaiki: `key` baris rekening/kategori memuat saldo/nama â†’ setelah cocokkan saldo
+  "UJI Claude" (lalu dihapus): buat rekening saldo awal 100.000 (input tampil "100.000") → pengeluaran
+  25.000 + pemasukan 50.000 + transfer 10.000 ke Tunai = **115.000 ✓** → ubah pengeluaran ke 30.000 =
+  **110.000 ✓** → cocokkan saldo ke 120.000 = **120.000 ✓** (penyesuaian +10.000 otomatis tercentang)
+  → centang dicek ✓ → 820/390px tanpa scroll horizontal ✓ → semua transaksi & rekening uji dihapus,
+  Tunai kembali Rp0 ✓. Tanpa error console.
+- Bug ditemukan & diperbaiki: `key` baris rekening/kategori memuat saldo/nama → setelah cocokkan saldo
   baris di-mount ulang dan lembar tertutup sebelum pesan "Saldo sudah cocok" tampil. Kini `key = id`.
-- Banner Today: "Fase 5a Â· Money" + tautan ke Money; kartu modul Money/Invest = Fase 5a/5d.
+- Banner Today: "Fase 5a · Money" + tautan ke Money; kartu modul Money/Invest = Fase 5a/5d.
+- **Fase 5b — kode:** `supabase/migrations/0006_budget.sql` (`budget_lines` per bulan kalender:
+  kategori + nominal IDR + rekening tujuan, unik per bulan/kategori; `recurring` jadwal bulanan; RLS +
+  policy cek kepemilikan kategori/rekening). `app/(private)/app/money/budget-actions.ts`: simpan
+  seluruh rencana (nominal 0 = dihapus), **salin rencana bulan lalu** (hanya bila bulan ini kosong;
+  opsi tambahkan sisa pos pengeluaran = rollover dihitung saat salin, bukan kolom terpisah), buat/catat/
+  lewati/hapus transaksi berulang (dicatat pada tanggal jatuh tempo lalu maju sebulan; tidak otomatis).
+  Halaman `/app/money/rencana` (bulan ←/→; kartu Pemasukan rencana/Tabungan/Kebutuhan/Keinginan; tiap
+  pos: nominal + rekening + bar realisasi aman/hampir/lewat dengan ikon & teks; panel: pemasukan,
+  teralokasi, belum dialokasikan / kelebihan alokasi, komposisi vs target, **isi tiap rekening**),
+  `/app/money/laporan` (tahun ←/→; total & savings rate; grafik batang berkelompok pemasukan vs
+  pengeluaran per bulan dengan legenda, tooltip hover/fokus, garis bantu redup, label pembaca layar per
+  kolom, "Lihat sebagai tabel" berisi rencana vs realisasi + savings rate; pemasukan per sumber &
+  pengeluaran per kategori). Ringkasan: **aman dibelanjakan /hari** (sisa rencana Kebutuhan+Keinginan ÷
+  hari tersisa bulan ini), **Perlu diperhatikan** (pos hampir/lewat), **Jatuh tempo** (Catat/Lewati);
+  data 5b opsional → Ringkasan tetap jalan sebelum 0006. Pengaturan: Transaksi berulang. Tab Money +
+  Rencana, Laporan.
+- Grafik (skill dataviz): palet diuji `validate_palette.js` — #1e7dff/#ea580c lolos light; dark
+  #fb923c & #f97316 gagal lightness band → #3d9bff/#ea580c lolos. Token `--chart-income/--chart-expense`
+  di `globals.css`. Tabungan tidak dijadikan seri ke-3 (tampil di tooltip & tabel).
+- Lint & build lolos (44 halaman). Sebelum 0006: Ringkasan & Pengaturan normal, Rencana/Laporan
+  menampilkan "Database belum disiapkan → 0006_budget.sql".
+- **Insiden encoding:** commit `6ace945` membaca `MASTER.md` dengan `Get-Content -Raw` (PowerShell 5.1 →
+  ANSI/Windows-1252) lalu menulis UTF-8 → 595 potongan teks rusak (mis. "·" jadi "Â·"), ikut ter-push ke
+  `main`. Diperbaiki per potongan (balik 1252→UTF-8 hanya bila hasilnya UTF-8 valid; teks yang sudah
+  benar dibiarkan), diverifikasi: selisih dengan `231b0ec` = hanya perubahan Sesi 15 yang disengaja;
+  pindai 96 file teks repo → bersih. Pelajaran: di PowerShell 5.1 selalu `-Encoding UTF8` /
+  `[IO.File]::ReadAllText` (lihat saran Bagian 13).
 
-### 2026-11-12 â€” Sesi 14: Foto profil asli
-- Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000Ã—6000).
+### 2026-11-12 — Sesi 14: Foto profil asli
+- Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
 - Skill UI/UX Pro Max: alt teks deskriptif, ukuran gambar sesuai tampilan, lazy di bawah layar.
-- Dipotong dengan Pillow â†’ `public/images/rahul-portrait.jpg` (5:6, 1200Ã—1440) dan
-  `rahul-avatar.jpg` (wajah, 256Ã—256). Komponen baru `components/site/profile-photo.tsx`
+- Dipotong dengan Pillow → `public/images/rahul-portrait.jpg` (5:6, 1200×1440) dan
+  `rahul-avatar.jpg` (wajah, 256×256). Komponen baru `components/site/profile-photo.tsx`
   (`ProfilePortrait` dengan alt EN/ID, `ProfileAvatar`); Next 16: `preload` menggantikan `priority`.
 - Dipasang di About (bingkai oval, `preload`), Welcome (kartu About), navbar + menu HP (menggantikan
   monogram "RG"), avatar akun di sidebar Life OS.
-- Verifikasi: lint & build lolos (40 halaman â€” halaman DME, Skripsi, PMSF kini dari database, tanda
+- Verifikasi: lint & build lolos (40 halaman — halaman DME, Skripsi, PMSF kini dari database, tanda
   SQL 0002 & 0004 sudah dijalankan; DME & Skripsi sudah ditandai unggulan oleh Rahul). Screenshot:
   About desktop & 500px, Welcome mode gelap.
 
-### 2026-11-12 â€” Sesi 13: Project PMSF ke Portfolio
+### 2026-11-12 — Sesi 13: Project PMSF ke Portfolio
 - Rahul: "yang psmf itu pmsf". Ditemukan di Drive: folder `Proyek_PMSF_Kelompok` (mata kuliah
-  Pembelajaran Mesin untuk Sistem Fisis, Kelompok 5) â€” sumber isi: `PMSF_Tracker` (History,
+  Pembelajaran Mesin untuk Sistem Fisis, Kelompok 5) — sumber isi: `PMSF_Tracker` (History,
   Work_Orders, Experiment_Log EXP-001 s.d. EXP-011). Tidak ada repo GitHub.
 - Isi project (EN + ID): Rahul sebagai Project Lead tim 5 orang; dataset UCI *Condition Monitoring of
   Hydraulic Systems*; fitur fisis + 68 fitur statistik; split per blok 50 siklus
-  (StratifiedGroupKFold) vs acak (RF 0,982 â†’ 0,804); 7 model, GridSearchCV, permutation importance;
+  (StratifiedGroupKFold) vs acak (RF 0,982 → 0,804); 7 model, GridSearchCV, permutation importance;
   hasil uji 450 siklus: LogReg + fitur fisis F1-macro 1,000, HGB fitur statistik 0,878. Nama anggota
   lain tidak dicantumkan.
 - **Temuan keamanan:** folder Drive PMSF terbuka untuk siapa saja dengan link sebagai **Editor**
@@ -832,15 +859,15 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - `supabase/migrations/0004_pmsf_project.sql` (publik, belum unggulan, kategori "Machine Learning",
   cover `pulse`) + data cadangan `content/profile.ts`. Tautan publik: halaman dataset UCI (dicek 200).
 
-### 2026-11-11 â€” Sesi 12: 3 project baru ke Portfolio + Fase 4 Journal
+### 2026-11-11 — Sesi 12: 3 project baru ke Portfolio + Fase 4 Journal
 - Rahul: "masukkan 3 project baruku (DME Capstone, Skripsi, PSMF), jadikan public, bisa lihat di
   GitHub/GDrive, lalu lanjutkan fase selanjutnya".
 - Bahan dicari di GitHub (`raaahl15`) & Drive:
-  - **DME Capstone** â†’ repo publik `dashboardcapstone` (README, Bimbingan 6, laporan PSTF 1). Folder
-    Drive `CAPSTONE_DME_AREA1` hanya dibagikan ke 4 anggota tim â†’ tidak ditautkan (K-35).
-  - **Skripsi** â†’ repo publik `Project-Skripsi` (README, `docs/STATUS.md`, `requirements.txt`) +
+  - **DME Capstone** → repo publik `dashboardcapstone` (README, Bimbingan 6, laporan PSTF 1). Folder
+    Drive `CAPSTONE_DME_AREA1` hanya dibagikan ke 4 anggota tim → tidak ditautkan (K-35).
+  - **Skripsi** → repo publik `Project-Skripsi` (README, `docs/STATUS.md`, `requirements.txt`) +
     folder Drive `Project-Skripsi` (sudah "siapa saja yang punya link").
-  - **PSMF** â†’ **tidak ditemukan** di Drive, GitHub, maupun disk lokal â†’ menunggu bahan dari Rahul.
+  - **PSMF** → **tidak ditemukan** di Drive, GitHub, maupun disk lokal → menunggu bahan dari Rahul.
 - Isi project ditulis dua bahasa, hanya klaim yang ada sumbernya; nama anggota tim & dosen tidak
   dicantumkan; angka desain yang masih draf/PLACEHOLDER tidak dikutip.
 - `supabase/migrations/0002_more_projects.sql`: constraint `cover_style` + `plant`/`cells`, insert 2
@@ -849,24 +876,24 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - Portfolio: tipe `Project` + `techStack`/`links`; `getPublicProjects` membaca `tech_stack,links`
   (disaring http/https); detail project punya kartu **Berkas project** (GitHub/Drive, tab baru, label
   pembaca layar) + **Alat**; ikon GitHub di `icons.tsx`; 2 cover SVG baru; opsi cover di form Life OS.
-- **Fase 4 â€” Journal:** `0003_journal.sql` (tabel + RLS + trigger + indeks tag); paket
+- **Fase 4 — Journal:** `0003_journal.sql` (tabel + RLS + trigger + indeks tag); paket
   `@blocknote/core|react|shadcn@0.56.0`; `@source` BlockNote di `globals.css` + gaya editor menyatu
   dengan kartu kaca; DAL (`getJournalEntry`, `getJournalRange`, `getRecentJournal`, `searchJournal`);
   Server Action `saveJournalEntry` (zod, batas 900 KB); `/app/journal/[date]` (editor, pindah hari,
   tombol Hari ini, kalender bulan `?m=` dengan emoji mood, tulisan terbaru) dan `/app/journal/cari`
-  (hasil + sorotan kata); `JournalEditor` (judul, mood 1â€“5 `aria-pressed`, tag chip, status simpan
+  (hasil + sorotan kata); `JournalEditor` (judul, mood 1–5 `aria-pressed`, tag chip, status simpan
   `aria-live`, coba lagi, simpan saat tab disembunyikan, peringatan saat menutup tab);
   `useTheme()` dari `theme-toggle`; `DbNotReady` menyebut file migration yang benar; kartu "Hari ini"
   menautkan ke jurnal.
 - Verifikasi: lint & build lolos (34 halaman). Screenshot Edge headless (dev server dengan Supabase
-  sengaja tak terjangkau â†’ data cadangan; halaman uji editor sementara, sudah dihapus): detail DME &
+  sengaja tak terjangkau → data cadangan; halaman uji editor sementara, sudah dihapus): detail DME &
   CD4, grid portfolio, editor jurnal desktop terang/gelap. Diperbaiki dari screenshot: latar editor
   BlockNote, chip tag di mode gelap, cover gelap menyatu dengan latar di dark mode. Catatan: Edge
-  headless memaksa lebar minimum Â±500px, jadi uji 390px tampak terpotong â€” di 500px layout pas.
+  headless memaksa lebar minimum ±500px, jadi uji 390px tampak terpotong — di 500px layout pas.
 - Belum diuji dengan database asli: SQL 0002 & 0003 belum dijalankan (Claude tidak punya akses).
 
-### 2026-11-10 â€” Sesi 11: Fase 3 â€” Projects & Tasks
-- Rahul mengirim Publishable key â†’ `.env.local` (tidak di-commit). Cek: sign-up publik sudah
+### 2026-11-10 — Sesi 11: Fase 3 — Projects & Tasks
+- Rahul mengirim Publishable key → `.env.local` (tidak di-commit). Cek: sign-up publik sudah
   mati (`disable_signup = true`); tabel belum ada.
 - `supabase/migrations/0001_projects_tasks.sql`: tabel `contexts`, `projects`, `tasks`,
   `project_files` + RLS (pemilik saja; project publik boleh dibaca anon) + trigger
@@ -875,47 +902,47 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - Paket baru: `zod` 4.6 (validasi Server Action, sesuai K-02).
 - Data layer: `lib/data/lifeos.ts` (DAL ber-RLS, deteksi "tabel belum ada"),
   `lib/data/public-projects.ts` (K-33), `lib/supabase/public.ts` & `client.ts`.
-- Server Actions: tasks (buat/ubah/status/hapus), projects (buat â†’ langsung ke detail, ubah
+- Server Actions: tasks (buat/ubah/status/hapus), projects (buat → langsung ke detail, ubah
   teks EN/ID + highlight + link + tech stack + tanggal + slug unik, flag Publik/Unggulan,
   hapus + bersihkan lampiran, catat/hapus lampiran), konteks (buat/ubah/hapus).
 - UI: `/app/tasks` (filter konteks & tampilan di URL, tambah cepat, List berkelompok
   Terlambat/Hari ini/Mendatang/Tanpa tenggat/Selesai dengan centang optimistis, Kanban drag &
   drop + "Pindah ke", editor dialog), `/app/projects` (filter status, kartu progres),
   `/app/projects/[id]` (task project, form detail, switch situs, lampiran, hapus),
-  Pengaturan â†’ Konteks (nama + warna, hapus dua langkah).
+  Pengaturan → Konteks (nama + warna, hapus dua langkah).
 - Portfolio, Welcome, dan detail publik kini membaca `getPublicProjects()`.
 - Build: sidebar/bottom nav dibungkus `<Suspense>` (pathname rute dinamis tidak diketahui saat
   prerender). Lint, typecheck, build lolos (33 halaman).
 - Belum diuji dengan data asli: menunggu Rahul menjalankan SQL (Claude tidak punya akses login).
 
-### 2026-11-10 â€” Sesi 10: Fase 2 â€” Auth & Shell Life OS
+### 2026-11-10 — Sesi 10: Fase 2 — Auth & Shell Life OS
 - Rahul: "lanjut fase 2". Dibaca panduan Next 16 *Authentication with Cache Components*.
 - Paket: `@supabase/supabase-js` 2.119, `@supabase/ssr` 0.12.7.
 - `lib/supabase/` (env, client server, refresh sesi untuk proxy), `lib/auth.ts` (DAL
   `getCurrentUser`, nama dari metadata `full_name`, fallback "Rahul"), `proxy.ts`
-  (`/app/*` tanpa sesi â†’ `/login?next=â€¦`; `/login` saat sudah login â†’ `/app`).
+  (`/app/*` tanpa sesi → `/login?next=…`; `/login` saat sudah login → `/app`).
 - Font & script tema dipindah ke `lib/fonts.ts` (dipakai 2 root layout).
 - `app/(private)/`: root layout (ID, noindex); **login** sesuai desain (form + panel biru yang
   bergeser ke kiri untuk mode pengunjung + tautan ke situs publik; versi HP; tampil
-  pemberitahuan bila env Supabase belum diisi; `next` hanya boleh ke `/appâ€¦`, pesan error
+  pemberitahuan bila env Supabase belum diisi; `next` hanya boleh ke `/app…`, pesan error
   umum); **shell Life OS**: sidebar pil (tooltip + aria-label, toggle tema vertikal, avatar),
   bottom nav HP (4 modul + "Lainnya" berupa lembar bawah), halaman "Hari ini" (sapaan +
   tanggal WIB, kartu modul + fasenya), placeholder Jurnal/Tasks/Projects/Money/Invest,
   Pengaturan (akun, tema, keluar).
 - Footer publik: tautan "Login" (sesuai desain v1.0). `.env.example` ditambahkan.
 - Verifikasi: lint & build lolos (`/app/*` = shell statis + bagian sesi dinamis); uji CDP:
-  `/app/tasks` â†’ `/login?next=%2Fapp%2Ftasks`, login desktop/HP/mode pengunjung, dan (dengan
+  `/app/tasks` → `/login?next=%2Fapp%2Ftasks`, login desktop/HP/mode pengunjung, dan (dengan
   bypass lokal sementara yang tidak di-commit) shell desktop terang/gelap, HP, lembar "Lainnya".
-- Ditemukan & diperbaiki: karakter "â€”/â€¦/â†’" rusak di `login-card.tsx` akibat `Set-Content`
-  PowerShell (encoding ANSI) â†’ selalu tulis file lewat tool editor / UTF-8 tanpa BOM.
+- Ditemukan & diperbaiki: karakter "—/…/→" rusak di `login-card.tsx` akibat `Set-Content`
+  PowerShell (encoding ANSI) → selalu tulis file lewat tool editor / UTF-8 tanpa BOM.
 - Rahul membuat project Supabase (Free, region Sydney), user tunggal + metadata `full_name`
   (via SQL Editor), mengisi env di Vercel (Type: Config) lalu redeploy.
 - Sempat muncul "Supabase belum dikonfigurasi" di iPad karena dibuka lewat alamat lain;
-  setelah dirapikan, **login berfungsi di HP, iPad, dan komputer** â†’ Fase 2 selesai.
+  setelah dirapikan, **login berfungsi di HP, iPad, dan komputer** → Fase 2 selesai.
 - Catatan: firewall Vercel (Security Checkpoint) memblokir pengecekan otomatis Claude ke situs
   produksi setelah polling berulang; verifikasi produksi dilakukan Rahul di perangkat asli.
 
-### 2026-11-10 â€” Sesi 9: Revisi Fase 1 dari Rahul (kehalusan & menu HP)
+### 2026-11-10 — Sesi 9: Revisi Fase 1 dari Rahul (kehalusan & menu HP)
 - Masukan Rahul setelah cek di iPad: animasi kurang mulus, menu HP kurang, ganti bahasa
   kurang mulus, toggle tema kurang mulus. Semua diperbaiki lalu di-merge ke `main`.
 - **Animasi:** `Reveal` tidak lagi menyembunyikan konten yang sudah terlihat saat load
@@ -923,7 +950,7 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   (status di atribut DOM, tanpa render ulang). Transisi masuk tiap halaman lewat
   `app/[lang]/template.tsx`. Blur kaca diturunkan (12px HP, 20px desktop) agar ringan di iPad.
   Counter tidak lompat ke 0 bila sudah terlihat, dan mulai sedikit sebelum terlihat.
-- **Ganti bahasa:** penyebab patah = `[lang]` adalah root layout â†’ ganti bahasa memuat ulang
+- **Ganti bahasa:** penyebab patah = `[lang]` adalah root layout → ganti bahasa memuat ulang
   dokumen. Solusi: `<a>` biasa (tanpa fetch RSC sia-sia), crossfade antar-dokumen
   (`@view-transition`), header tetap diam (`view-transition-name`), posisi scroll dipulihkan
   (sessionStorage + script akhir `<body>`, sadar prerender), prerender halaman bahasa lain saat
@@ -932,15 +959,15 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   dobel (`html.theme-vt`), header ikut lingkaran, durasi 600ms; fallback crossfade warna
   (`html.theme-fade`) untuk browser tanpa View Transitions.
 - **Navbar:** indikator aktif kini bergeser antar-link; navbar otomatis bergaya gelap di atas
-  hero (`data-dark-section`, `header-tone.tsx`, gaya awal dari CSS `body:has()` â†’ tanpa kedip).
-- **Menu HP:** desain ulang â€” pil atas berkaca, baris bernomor + lingkaran panah (aktif biru),
+  hero (`data-dark-section`, `header-tone.tsx`, gaya awal dari CSS `body:has()` → tanpa kedip).
+- **Menu HP:** desain ulang — pil atas berkaca, baris bernomor + lingkaran panah (aktif biru),
   kartu pengaturan Bahasa/Tema, CTA, Email/LinkedIn; animasi buka/tutup (`@starting-style`)
   + stagger; scroll halaman terkunci saat menu terbuka; safe-area bawah.
 - Verifikasi: lint & build lolos; uji lewat Edge + DevTools Protocol (viewport HP asli 390px,
-  klik menu, klik toggle tema, klik ENâ†’ID dari posisi scroll 1200px â†’ tetap di posisi itu).
+  klik menu, klik toggle tema, klik EN→ID dari posisi scroll 1200px → tetap di posisi itu).
 
-### 2026-11-10 â€” Sesi 8: Fase 1 â€” situs publik sesuai desain v1.0
-- Rahul menyetujui desain v1.0 ("sudah bagus") â†’ mulai Fase 1.
+### 2026-11-10 — Sesi 8: Fase 1 — situs publik sesuai desain v1.0
+- Rahul menyetujui desain v1.0 ("sudah bagus") → mulai Fase 1.
 - `globals.css`: token disamakan dengan v1.0 (kartu putih, `subtle`/text-3, `primary-soft`, `glass`,
   `success`, `warm` + soft, chart), utilitas `glass`, animasi `rise`/`warp`/`blink`/`marquee`,
   reveal saat scroll, aturan View Transitions; reduced motion menolkan durasi & delay.
@@ -951,18 +978,18 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   `experience-tabs` (pola tab WAI-ARIA), `project-filter`, `contact-form` + tombol salin, ikon LinkedIn.
 - `theme-toggle`: pil sun|moon, ganti tema dengan **lingkaran membesar** (View Transitions),
   sinkron antar-toggle lewat `useSyncExternalStore` (kelas `.dark` di `<html>`).
-- Halaman: Welcome (hero gelap, statistik darkâ†’light, project unggulan, cuplikan About,
+- Halaman: Welcome (hero gelap, statistik dark→light, project unggulan, cuplikan About,
   penutup), About, Portfolio (folder + filter), `/portfolio/[slug]` (generateStaticParams,
   tanpa `dynamicParams` karena Cache Components), Contact. Semua EN + ID, data dari
   `content/profile.ts` (ditambah project "Life OS", `stats`, highlight per project dari CV).
 - Kamus `en.json`/`id.json` diperluas untuk semua teks UI.
 - Verifikasi: lint & build lolos (24 halaman prerender); screenshot headless Edge 1440 & 375,
-  light & dark â†’ sesuai desain. Perbaikan dari screenshot: judul hero terlalu besar, kartu hero
+  light & dark → sesuai desain. Perbaikan dari screenshot: judul hero terlalu besar, kartu hero
   meregang, delay animasi tetap jalan saat reduced motion, garis warp menimpa teks di mobile,
   intro About dobel, angka folder organisasi.
 - Ditunda (lihat Bagian 13): foto asli, carousel Moments, 404 bergaya, OG image, kirim form langsung.
 
-### 2026-11-10 â€” Sesi 7: Desain UI/UX v1.0 di FigCraft
+### 2026-11-10 — Sesi 7: Desain UI/UX v1.0 di FigCraft
 - Koneksi MCP `figcraft` **berhasil** (attach 127.0.0.1:47821).
 - Skill UI/UX Pro Max dipakai untuk aturan glassmorphism, pola landing portfolio, chart
   (line/bar, label nilai, jangan andalkan warna saja), preset GSAP; gaya/palet/font tetap
@@ -979,20 +1006,20 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   - **04** Today mobile Light + Dark, bottom sheet catat pengeluaran.
 - Konten memakai data CV (`content/profile.ts`); data Life OS = contoh (dummy).
 - Perbaikan selama review screenshot: kontras teks putih di gradien (K-23), layout kolaps
-  (fill di dalam hug), teks outline variable font yang menampilkan kontur â†’ diganti teks
+  (fill di dalam hug), teks outline variable font yang menampilkan kontur → diganti teks
   "ghost" berisi, font Outfit/Instrument Serif/Inter Medium dimuat manual.
 - Export: 5 PDF per halaman, 4 PNG (cover, welcome, Today light/dark), `tokens-v1.0.css`
   di `D:\rahul\personal-web-design\export\`.
 - Unggah ke Drive: percobaan pertama ditolak izin; setelah Rahul meminta, 11 file (5 PDF,
   `.figcraft`, 4 PNG, `tokens-v1.0.css`) diunggah ke `06 - Design Files/2026-11-10_ui-v1.0`
   untuk direview dari iPad. (Catatan teknis: upload by-reference hanya jalan untuk file di
-  dalam folder kerja repo â†’ disalin sementara ke `.upload-tmp/` lalu dihapus.)
+  dalam folder kerja repo → disalin sementara ke `.upload-tmp/` lalu dihapus.)
 - Keputusan baru K-21 s.d. K-25; Bagian 6 dilengkapi spesifikasi v1.0.
 - Branch kerja di-merge (fast-forward) ke `main` dan di-push.
-- Deploy Vercel aktif: https://raaahl15-personal-web.vercel.app â€” dicek `/` (200, `lang=en`)
+- Deploy Vercel aktif: https://raaahl15-personal-web.vercel.app — dicek `/` (200, `lang=en`)
   dan `/id` (200, `lang=id`). Isi masih halaman sementara; tampilan v1.0 dibangun di Fase 1.
 
-### 2026-11-10 â€” Sesi 6: Rapikan Drive referensi
+### 2026-11-10 — Sesi 6: Rapikan Drive referensi
 - Dicek ulang root Drive: `03 - Assets` dan `README.md` **ternyata ada**; catatan
   Sesi 5 bahwa keduanya tidak ditemukan keliru (hasil pencarian waktu itu terpotong).
 - Dibuat subfolder baru `_umum/` (referensi lintas halaman) dan `login/` di
@@ -1000,7 +1027,7 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   tema), `welcome/` (3 video), `portfolio/` (1 video), `login/` (1 video).
   Path di Bagian 6 dan struktur di Bagian 10 diperbarui.
 - MCP `figcraft` masih gagal terhubung ("Connection closed").
-- Rahul menjawab 4 keputusan terbuka â†’ K-14 (vercel.app), K-15 (konteks task bebas),
+- Rahul menjawab 4 keputusan terbuka → K-14 (vercel.app), K-15 (konteks task bebas),
   K-16 (IDR + USD + modul Invest), K-17 (dua bahasa). Diperbarui: sitemap & modul
   (Bagian 2), skema database (Bagian 4: `contexts`, `currency`, `to_amount`,
   `exchange_rates`, `assets`, `trades`, konten project jsonb `{en,id}`), struktur
@@ -1015,26 +1042,26 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   `legacy/`. Token warna Sky Blue (light/dark), font Outfit + Inter (`next/font`),
   toggle tema tanpa kedip (inline script), `prefers-reduced-motion`, routing dua bahasa
   (K-18), halaman sementara berisi nama + ringkasan + kontak. Build & lint lolos;
-  tes routing: `/`â†’en, `/id`â†’id, `/en/*`â†’308 ke tanpa prefix, locale asingâ†’404.
+  tes routing: `/`→en, `/id`→id, `/en/*`→308 ke tanpa prefix, locale asing→404.
 - Semua commit di-merge (fast-forward) ke `main` dan di-push; sebelumnya `origin/main`
   masih berisi commit lama (upload `portfolio.html`). Deploy Vercel menunggu Rahul login.
 - Ditemukan: Next 16 mengganti `middleware.ts` menjadi `proxy.ts`; AGENTS.md bawaan
   meminta membaca dokumentasi di `node_modules/next/dist/docs/` sebelum menulis kode.
 
-### 2026-11-10 â€” Sesi 5: Analisis referensi & arah desain visual
+### 2026-11-10 — Sesi 5: Analisis referensi & arah desain visual
 - Dicek progres GitHub + Drive. Ditemukan: referensi (3 gambar, 6 video) diunggah
   langsung ke `02 - Design References` (subfolder per halaman masih kosong);
   folder `03 - Assets` dan `README.md` root Drive tidak ditemukan.
-- Dianalisis 3 gambar referensi (layout, palet Sky Blue, font pairing) â†’ Bagian 6
+- Dianalisis 3 gambar referensi (layout, palet Sky Blue, font pairing) → Bagian 6
   disusun ulang: layout, komponen, palet + pemakaian light/dark, tipografi.
 - Keputusan K-09 (arah visual biru langit + glassmorphism) dan K-10 (Outfit + Inter).
-- 6 video referensi dianalisis langsung (unduh dari Drive â†’ ambil frame dengan
-  OpenCV) â†’ bagian Animasi di Bagian 6 diisi; keputusan K-11 dan K-12.
+- 6 video referensi dianalisis langsung (unduh dari Drive → ambil frame dengan
+  OpenCV) → bagian Animasi di Bagian 6 diisi; keputusan K-11 dan K-12.
 - Dipasang skill **UI/UX Pro Max** (v2.15.0) di `.claude/skills/ui-ux-pro-max/`;
   aturan pemakaian ditulis di `CLAUDE.md`; keputusan K-13.
 - MCP `figcraft` gagal terhubung di sesi ini (aplikasi belum dibuka via shortcut).
 
-### 2026-11-10 â€” Sesi 4: Format referensi & koneksi FigCraft
+### 2026-11-10 — Sesi 4: Format referensi & koneksi FigCraft
 - Ditetapkan format referensi desain: foto/screenshot utama; video & TikTok
   dilengkapi screenshot + catatan + link sumber asli (lihat Bagian 10).
 - FigCraft (ArtCraft, desktop) dihubungkan ke Claude Code lewat MCP mode *attach*
@@ -1045,24 +1072,24 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   + template `links.txt` di `02 - Design References`; folder baru `06 - Design Files`;
   `README.md` Drive diperbarui (versi lama dipindah ke `05 - Backups`).
 
-### 2026-11-09 â€” Sesi 3: File master
+### 2026-11-09 — Sesi 3: File master
 - `docs/KONSEP.md` dipindah & dikembangkan menjadi `MASTER.md` di root repo.
 - Ditambah Bagian B: Log Keputusan, Log Pengerjaan, Saran & Ide, cara update.
 - Ditambah `CLAUDE.md` berisi aturan agar setiap sesi kerja selalu mencatat ke file ini.
 
-### 2026-11-09 â€” Sesi 2: Google Drive & rencana dokumentasi
+### 2026-11-09 — Sesi 2: Google Drive & rencana dokumentasi
 - Dibuat folder Google Drive **Personal Web** + 5 subfolder + `README.md`.
 - Dibuat `README.md` di repo yang menautkan ke folder Drive.
 - Diputuskan: pengerjaan dimulai dari awal, Rahul mengumpulkan referensi desain dulu.
 
-### 2026-11-09 â€” Sesi 1: Konsep & sistem
+### 2026-11-09 — Sesi 1: Konsep & sistem
 - Analisis repo lama: satu file `index.html` (Tailwind CDN, tema kosmik, halaman
   home/portfolio/projects/profile/dashboard ditukar dengan `display:none`, tanpa
   penyimpanan data).
 - Disusun konsep Public Site + Life OS, sitemap, arsitektur, skema database,
   struktur folder, token desain, roadmap 8 fase, catatan keamanan.
 
-### 2026-05-10 â€” Versi awal (sebelum dokumen ini)
+### 2026-05-10 — Versi awal (sebelum dokumen ini)
 - Upload `portfolio.html`, lalu di-rename menjadi `index.html`.
 
 ---
@@ -1070,56 +1097,60 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 ## 13. Saran & Ide ke Depan
 
 ### Langkah berikutnya (prioritas)
-- [x] Hubungkan alat desain (FigCraft) ke Claude Code â€” 2026-11-10
-- [x] Buka session Claude Code baru â†’ izinkan server `figcraft` â†’ tes koneksi â€” 2026-11-10
-- [x] Sesi desain pertama di FigCraft â†’ **desain UI/UX v1.0 lengkap** (27 frame) â€” 2026-11-10
-- [x] **Rahul:** review desain v1.0 â†’ "sudah bagus", lanjut Fase 1 â€” 2026-11-10
-- [x] Unggah desain v1.0 ke Drive `06 - Design Files/2026-11-10_ui-v1.0/` â€” 2026-11-10
+- [x] Hubungkan alat desain (FigCraft) ke Claude Code — 2026-11-10
+- [x] Buka session Claude Code baru → izinkan server `figcraft` → tes koneksi — 2026-11-10
+- [x] Sesi desain pertama di FigCraft → **desain UI/UX v1.0 lengkap** (27 frame) — 2026-11-10
+- [x] **Rahul:** review desain v1.0 → "sudah bagus", lanjut Fase 1 — 2026-11-10
+- [x] Unggah desain v1.0 ke Drive `06 - Design Files/2026-11-10_ui-v1.0/` — 2026-11-10
 - [ ] **Rahul (opsional):** pasang font Outfit, Inter (variable) & Instrument Serif di Windows
       agar FigCraft tidak perlu memuat font tiap sesi.
 - [x] Fase 1 (bagian besar): token v1.0 di `globals.css`, komponen situs, halaman Welcome, About,
-      Portfolio, detail project, Contact (EN + ID) â€” 2026-11-10, Sesi 8
-- [x] Fase 2 (kode): login, proteksi `/app/*`, shell Life OS â€” 2026-11-10, Sesi 10
-- [x] **Rahul â€” setup Supabase** (selesai 2026-11-10; langkah disimpan sebagai acuan):
-      1. supabase.com â†’ New project (region Singapore), simpan password database di tempat aman.
-      2. Authentication â†’ Sign In / Providers â†’ Email: aktif; **matikan "Allow new users to sign up"**.
-      3. Authentication â†’ Users â†’ Add user â†’ email + password milikmu (centang auto-confirm),
+      Portfolio, detail project, Contact (EN + ID) — 2026-11-10, Sesi 8
+- [x] Fase 2 (kode): login, proteksi `/app/*`, shell Life OS — 2026-11-10, Sesi 10
+- [x] **Rahul — setup Supabase** (selesai 2026-11-10; langkah disimpan sebagai acuan):
+      1. supabase.com → New project (region Singapore), simpan password database di tempat aman.
+      2. Authentication → Sign In / Providers → Email: aktif; **matikan "Allow new users to sign up"**.
+      3. Authentication → Users → Add user → email + password milikmu (centang auto-confirm),
          lalu edit user metadata: `{"full_name": "Rahul Ghulam Hidayatulloh"}`.
-      4. Project Settings â†’ API Keys: salin **Project URL** dan **Publishable key** (bukan secret).
-      5. Vercel â†’ personal-web â†’ Settings â†’ Environment Variables: isi
-         `NEXT_PUBLIC_SUPABASE_URL` & `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` â†’ Redeploy.
+      4. Project Settings → API Keys: salin **Project URL** dan **Publishable key** (bukan secret).
+      5. Vercel → personal-web → Settings → Environment Variables: isi
+         `NEXT_PUBLIC_SUPABASE_URL` & `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` → Redeploy.
       6. Kirim URL + publishable key ke Claude (aman, kunci publik) untuk `.env.local` & uji login.
-- [x] Uji login di produksi â€” berhasil di HP, iPad, dan komputer (2026-11-10)
+- [x] Uji login di produksi — berhasil di HP, iPad, dan komputer (2026-11-10)
 - [ ] Fase 2 opsional: reset password / magic link.
-- [x] **Rahul:** kirim Publishable key Supabase â†’ `.env.local` â€” 2026-11-10
-- [x] Fase 3 (kode): Tasks, Projects, lampiran, Konteks, Portfolio dari database â€” Sesi 11
-- [x] **Rahul:** jalankan `supabase/migrations/0001_projects_tasks.sql` â€” 2026-11-10. Dicek Claude
+- [x] **Rahul:** kirim Publishable key Supabase → `.env.local` — 2026-11-10
+- [x] Fase 3 (kode): Tasks, Projects, lampiran, Konteks, Portfolio dari database — Sesi 11
+- [x] **Rahul:** jalankan `supabase/migrations/0001_projects_tasks.sql` — 2026-11-10. Dicek Claude
       via REST anon: 3 project publik terbaca; contexts/tasks/project_files tertutup (RLS OK).
-- [x] **Rahul:** jalankan `0002_more_projects.sql` & `0004_pmsf_project.sql` â€” terdeteksi sudah jalan
+- [x] **Rahul:** jalankan `0002_more_projects.sql` & `0004_pmsf_project.sql` — terdeteksi sudah jalan
       2026-11-12 (Sesi 14: build membaca DME, Skripsi, PMSF dari database; DME & Skripsi unggulan).
-- [x] **Rahul:** jalankan `0003_journal.sql` â€” terkonfirmasi 2026-12-01 (Sesi 15): tabel
+- [x] **Rahul:** jalankan `0003_journal.sql` — terkonfirmasi 2026-12-01 (Sesi 15): tabel
       `journal_entries` ada (REST anon 200, isi tertutup RLS).
-- [ ] **Jaga Supabase tetap aktif:** paket Free di-pause otomatis setelah Â±7 hari tanpa aktivitas
-      (terjadi Novâ€“Des 2026, di-restore Rahul 2026-12-01). Pakai Life OS minimal seminggu sekali, atau
+- [ ] **Jaga Supabase tetap aktif:** paket Free di-pause otomatis setelah ±7 hari tanpa aktivitas
+      (terjadi Nov–Des 2026, di-restore Rahul 2026-12-01). Pakai Life OS minimal seminggu sekali, atau
       pertimbangkan ping otomatis mingguan / upgrade paket.
-- [x] Bahan project PMSF ditemukan (folder `Proyek_PMSF_Kelompok`) â†’ masuk Portfolio â€” Sesi 13
+- [x] Bahan project PMSF ditemukan (folder `Proyek_PMSF_Kelompok`) → masuk Portfolio — Sesi 13
 - [ ] **Rahul:** ubah akses link folder Drive `Proyek_PMSF_Kelompok` dari **Editor** ke Viewer atau
       Dibatasi (anggota tetap lewat email). Bila jadi Viewer, folder bisa ditautkan di Portfolio.
-- [x] **Rahul:** pilih project unggulan di Welcome â€” per 2026-12-01 unggulan: Life OS, Video Profil,
+- [x] **Rahul:** pilih project unggulan di Welcome — per 2026-12-01 unggulan: Life OS, Video Profil,
       DME Capstone, Skripsi CD4, PMSF; GROMICS tidak unggulan (ubah lewat switch "Unggulan" di Life OS).
 - [ ] **Rahul:** uji Jurnal di HP/iPad/komputer: tulis, mood, tag, pindah hari, kalender, cari.
 - [ ] **Rahul:** ganti password akun Life OS (dibagikan ke Claude di chat Sesi 15 untuk pengecekan).
-- [x] Rapikan Life OS di iPad: kalender Jurnal & chip konteks Tasks â€” 2026-12-01, Sesi 15
+- [x] Rapikan Life OS di iPad: kalender Jurnal & chip konteks Tasks — 2026-12-01, Sesi 15
 - [ ] Fase 4 lanjutan: unggah gambar ke jurnal (K-39), template entri harian, terjemahan menu `/`
       BlockNote ke Indonesia, ekspor jurnal ke Markdown.
-- [x] **Rahul:** konfirmasi konsep Money v2 (K-42) â†’ bulan kalender, mulai bersih, 50/30/20 â€” 2026-12-01
-- [x] Fase 5a (kode) â€” Money: rekening, kategori berkelompok, transaksi + catat cepat, transfer IDR/USD,
-      cocokkan saldo, kurs â€” 2026-12-01, Sesi 15
-- [x] **Rahul:** jalankan `supabase/migrations/0005_money.sql` â€” 2026-12-01 (terkonfirmasi REST)
-- [ ] **Rahul:** tambah rekening bank/e-wallet + saldo awal di Money â†’ Pengaturan; isi kurs USD bila
+- [x] **Rahul:** konfirmasi konsep Money v2 (K-42) → bulan kalender, mulai bersih, 50/30/20 — 2026-12-01
+- [x] Fase 5a (kode) — Money: rekening, kategori berkelompok, transaksi + catat cepat, transfer IDR/USD,
+      cocokkan saldo, kurs — 2026-12-01, Sesi 15
+- [x] **Rahul:** jalankan `supabase/migrations/0005_money.sql` — 2026-12-01 (terkonfirmasi REST)
+- [ ] **Rahul:** tambah rekening bank/e-wallet + saldo awal di Money → Pengaturan; isi kurs USD bila
       punya rekening USD; atur tanggal gajian.
-- [ ] Fase 5b â€” rencana bulanan (pemasukan per sumber, alokasi per pos & rekening, sisa, salin bulan
-      lalu, rollover), laporan alokasi vs realisasi, aman/hari, transaksi berulang.
+- [x] Fase 5b (kode) — rencana bulanan, salin bulan lalu + sisa, laporan, aman/hari, transaksi
+      berulang — 2026-12-01, Sesi 15
+- [ ] **Rahul:** jalankan `supabase/migrations/0006_budget.sql` di Supabase → SQL Editor.
+- [ ] Fase 5c — kekayaan bersih (aset non-kas, piutang/utang, target, snapshot bulanan).
+- Catatan teknis: di Windows PowerShell 5.1 jangan pakai `Get-Content`/`Set-Content` tanpa
+  `-Encoding UTF8` untuk file repo (default ANSI merusak karakter non-ASCII; insiden Sesi 15).
 - [ ] **Rahul:** uji di perangkat: tambah/centang/edit task, Kanban, buat project + lampiran,
       switch Publik/Unggulan, ubah konteks.
 - [ ] Fase 3 lanjutan (opsional): urutan manual task (drag di dalam kolom), subtask, pencarian.
@@ -1129,25 +1160,25 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
       layanan email, mis. Resend) menggantikan `mailto:`.
 - [ ] Desain v1.1 (setelah review): halaman About/Contact mobile, Login mobile, Journal & Money
       mobile, state kosong/loading/error, foto asli & cover project.
-- [x] **Rahul:** kumpulkan referensi desain di Drive `02 - Design References` â€” 2026-11-10 (3 gambar, 6 video)
-- [x] Susun ulang Bagian 6 (Desain Visual) berdasarkan referensi gambar â€” 2026-11-10
-- [x] Analisis 6 video referensi â†’ bagian Animasi di Bagian 6 â€” 2026-11-10
-- [x] Rapikan Drive: pindahkan referensi ke subfolder per halaman; cek `03 - Assets` & `README.md` root â€” 2026-11-10
+- [x] **Rahul:** kumpulkan referensi desain di Drive `02 - Design References` — 2026-11-10 (3 gambar, 6 video)
+- [x] Susun ulang Bagian 6 (Desain Visual) berdasarkan referensi gambar — 2026-11-10
+- [x] Analisis 6 video referensi → bagian Animasi di Bagian 6 — 2026-11-10
+- [x] Rapikan Drive: pindahkan referensi ke subfolder per halaman; cek `03 - Assets` & `README.md` root — 2026-11-10
 - [ ] Perbarui template `links.txt` di Drive: aturan "video wajib disertai screenshot" sudah tidak berlaku (K-12).
-- [x] **Rahul:** jawab Keputusan Terbuka di Bagian 9 (domain, konteks task, mata uang, bahasa) â€” 2026-11-10
-- [x] **Rahul:** konfirmasi bahasa default situs publik â†’ Inggris â€” 2026-11-10
-- [x] Siapkan teks halaman publik dalam **dua bahasa** (EN + ID) dari CV â€” 2026-11-10 (`content/profile.ts`)
+- [x] **Rahul:** jawab Keputusan Terbuka di Bagian 9 (domain, konteks task, mata uang, bahasa) — 2026-11-10
+- [x] **Rahul:** konfirmasi bahasa default situs publik → Inggris — 2026-11-10
+- [x] Siapkan teks halaman publik dalam **dua bahasa** (EN + ID) dari CV — 2026-11-10 (`content/profile.ts`)
 - [ ] **Rahul:** cek data CV yang mungkin sudah berubah per Nov 2026: status kelulusan
       UGM (CV: lulus Jun 2026), jabatan "Present" (Teknisiade, Kepala Biro BEM, Manajer
       Eksternal GMRT), apakah `ralogystudio.wuaze.com` masih dipakai, pengalaman baru
       (KKN, dll).
 - [ ] **Rahul:** bahan project portfolio di Drive `04 - Portfolio Content` (foto, peran,
-      tech stack, link) â€” minimal GROMICS; tambah project lain bila ada.
-- [x] **Rahul:** foto profil untuk situs â€” dikirim & dipasang 2026-11-12 (Sesi 14). Opsional: simpan
+      tech stack, link) — minimal GROMICS; tambah project lain bila ada.
+- [x] **Rahul:** foto profil untuk situs — dikirim & dipasang 2026-11-12 (Sesi 14). Opsional: simpan
       file asli ke Drive `03 - Assets`.
-- [x] Mulai Fase 0: setup project Next.js baru, pindahkan `index.html` ke `legacy/` â€” 2026-11-10
-- [x] Merge branch kerja ke `main` + push ke GitHub â€” 2026-11-10
-- [x] **Rahul:** hubungkan repo ke **Vercel** â†’ https://raaahl15-personal-web.vercel.app â€” 2026-11-10
+- [x] Mulai Fase 0: setup project Next.js baru, pindahkan `index.html` ke `legacy/` — 2026-11-10
+- [x] Merge branch kerja ke `main` + push ke GitHub — 2026-11-10
+- [x] **Rahul:** hubungkan repo ke **Vercel** → https://raaahl15-personal-web.vercel.app — 2026-11-10
 - Catatan: cek data CV dan bahan project (2 poin di atas) bisa dikerjakan sekarang (desain v1.0
   selesai di Sesi 7; foto profil sudah selesai di Sesi 14); cover project akan menggantikan
   placeholder gradien di desain.
@@ -1156,15 +1187,15 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 ### Saran
 - Mulai dari **situs publik dulu** (Fase 1) supaya cepat punya sesuatu yang bisa dibagikan.
 - Siapkan konten portfolio sejak sekarang di Drive `04 - Portfolio Content`
-  (satu subfolder per project: foto, ringkasan 2â€“3 kalimat, peran kamu, tech stack, link).
+  (satu subfolder per project: foto, ringkasan 2–3 kalimat, peran kamu, tech stack, link).
 - Dari dashboard lama, konteks yang sudah terlihat: BEM KM FT UGM, Asprak Fisika
-  Dasar, GMRT, KKN Saba Mortara â†’ kandidat awal kategori task & project.
+  Dasar, GMRT, KKN Saba Mortara → kandidat awal kategori task & project.
 - Kalau `MASTER.md` sudah terlalu panjang (>1000 baris), pecah bagian fitur ke
   `docs/features/*.md`, tapi tetap ditautkan dari sini.
 
 ### Bank ide (belum dijadwalkan)
 - Habit tracker, reading/watch list, goals tahunan
-- Global search (âŒ˜K) lintas journal, task, project
+- Global search (⌘K) lintas journal, task, project
 - Reminder via email/Telegram, integrasi Google Calendar
 - Sinkron otomatis dokumen ke Google Drive via GitHub Action
 - Mode PWA agar bisa di-install di HP
@@ -1175,8 +1206,8 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 
 Setiap kali ada pengerjaan:
 
-1. **Log Pengerjaan (12):** tambah entri baru paling atas â€”
-   `### YYYY-MM-DD â€” Sesi N: judul` + poin apa yang dikerjakan.
+1. **Log Pengerjaan (12):** tambah entri baru paling atas —
+   `### YYYY-MM-DD — Sesi N: judul` + poin apa yang dikerjakan.
 2. **Log Keputusan (11):** kalau ada keputusan baru / perubahan, tambah baris `K-xx`.
 3. **Saran & Ide (13):** centang yang selesai, tambah langkah berikutnya.
 4. **Bagian A:** kalau konsep/sistem berubah, edit bagian terkait.
