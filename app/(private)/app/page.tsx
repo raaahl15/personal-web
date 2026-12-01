@@ -10,8 +10,8 @@ const modules = [
   { href: "/app/tasks", title: "Tasks", desc: "List & Kanban, konteks Kuliah · BEM · Asprak · GMRT · KKN", phase: "Fase 3", icon: SquareCheckBig },
   { href: "/app/projects", title: "Projects", desc: "Project + lampiran; tandai Publik → tampil di Portfolio", phase: "Fase 3", icon: FolderClosed },
   { href: "/app/journal", title: "Jurnal", desc: "Satu halaman per hari, editor blok, mood & tag", phase: "Fase 4", icon: BookOpen },
-  { href: "/app/money", title: "Money", desc: "Akun IDR & USD, transaksi, budget, grafik", phase: "Fase 5", icon: Wallet },
-  { href: "/app/money/invest", title: "Invest", desc: "Trade forex, saham, crypto + jurnal trading", phase: "Fase 5", icon: TrendingUp },
+  { href: "/app/money", title: "Money", desc: "Rekening IDR & USD, transaksi, komposisi 50/30/20", phase: "Fase 5a", icon: Wallet },
+  { href: "/app/money/invest", title: "Invest", desc: "Trade forex, saham, crypto + jurnal trading", phase: "Fase 5d", icon: TrendingUp },
 ];
 
 // Dashboard "Hari ini" — Fase 2: kerangka. Widget ringkasan diisi di Fase 6 (MASTER.md Bagian 7).
@@ -24,16 +24,16 @@ export default function TodayPage() {
 
       <section className="relative overflow-hidden rounded-[32px] bg-linear-to-br from-sky-750 via-sky-700 to-sky-600 p-7 text-white sm:p-9">
         <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-sky-300/30 blur-3xl" />
-        <p className="text-xs font-semibold tracking-[0.14em] text-sky-100 uppercase">Fase 4 · Jurnal</p>
-        <h2 className="mt-2 max-w-xl text-3xl leading-tight font-light">Tasks, Projects, dan Jurnal sudah aktif.</h2>
+        <p className="text-xs font-semibold tracking-[0.14em] text-sky-100 uppercase">Fase 5a · Money</p>
+        <h2 className="mt-2 max-w-xl text-3xl leading-tight font-light">Money sudah aktif: rekening & transaksi.</h2>
         <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-sky-50">
-          Tulis jurnal hari ini — tersimpan otomatis. Berikutnya: Money (Fase 5).
+          Catat pengeluaran dan pemasukan hari ini. Berikutnya: rencana bulanan 50/30/20 (Fase 5b).
         </p>
         <Link
-          href="/app/journal"
+          href="/app/money"
           className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-sky-750 outline-none hover:bg-sky-50 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-sky-700"
         >
-          Tulis jurnal hari ini <ArrowUpRight className="size-4" aria-hidden />
+          Buka Money <ArrowUpRight className="size-4" aria-hidden />
         </Link>
       </section>
 

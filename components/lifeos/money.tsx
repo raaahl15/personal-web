@@ -553,7 +553,7 @@ export function AccountManager({ accounts }: { accounts: Account[] }) {
     <div className="flex flex-col gap-4">
       <ul className="flex flex-col gap-2">
         {accounts.map((a) => (
-          <AccountRow key={`${a.id}-${a.name}-${a.archived}-${a.balance}-${a.type}-${a.liquid}-${a.is_custodial}`} account={a} />
+          <AccountRow key={a.id} account={a} />
         ))}
       </ul>
       <form key={formKey} action={action} onChange={(e) => {
@@ -679,7 +679,7 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
                 ? [...items].sort((a, b) => (a.grp === b.grp ? a.position - b.position : a.grp === "needs" ? -1 : 1))
                 : items
               ).map((c) => (
-                <CategoryRow key={`${c.id}-${c.name}-${c.grp}-${c.color}-${c.archived}`} category={c} />
+                <CategoryRow key={c.id} category={c} />
               ))}
             </ul>
             <NewCategory kind={s.kind} />
