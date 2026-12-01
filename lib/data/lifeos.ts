@@ -23,7 +23,7 @@ export class DatabaseNotReadyError extends Error {
   }
 }
 
-function check<T>(res: { data: T | null; error: { code?: string; message: string } | null }): T {
+export function check<T>(res: { data: T | null; error: { code?: string; message: string } | null }): T {
   if (res.error) {
     // PGRST205/42P01 = tabel belum ada → migration belum dijalankan.
     if (res.error.code === "PGRST205" || res.error.code === "42P01") throw new DatabaseNotReadyError();
@@ -32,7 +32,7 @@ function check<T>(res: { data: T | null; error: { code?: string; message: string
   return res.data as T;
 }
 
-async function db() {
+export async function db() {
   await getCurrentUser();
   return createClient();
 }

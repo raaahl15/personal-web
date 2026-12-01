@@ -118,7 +118,7 @@ bukan di-hardcode, tapi dari tabel `projects` yang `is_public = true`.
 - Switch `is_public` → tampil di Portfolio
 - Switch `featured` → tampil di Welcome page
 
-**💰 Money (`/app/money`) — konsep v2 (K-42, draf 2026-12-01)**
+**💰 Money (`/app/money`) — konsep v2 (K-42, dikonfirmasi 2026-12-01)**
 
 Dasar: metode spreadsheet planner Rahul ("Mastersheet Planner Rahul", template Money Management V3
 @andreqve — template berbayar berlisensi; yang diambil **metodenya**, bukan tata letak/teks). Alur
@@ -275,7 +275,7 @@ journal_entries     (id, user_id, entry_date UNIQUE per user, title,
                      mood smallint 1–5?, tags text[], created_at, updated_at)
                      -- RLS: pemilik saja. Entri yang dikosongkan dihapus (kalender hanya hari bertulisan)
 
--- Money v2 (K-42, draf — final saat Fase 5 dimulai)
+-- Money v2 (K-42)
 money_settings      (user_id pk, payday_day smallint, period[calendar|payday],
                      target_needs/wants/savings smallint ← % (default 50/30/20))
 
@@ -717,7 +717,7 @@ yang menjelaskan alasannya.
 | K-39 | 2026-11-11 | Unggah gambar ke jurnal **ditunda** (gambar lewat URL saja) | Bucket privat butuh signed URL yang kedaluwarsa → URL di isi blok akan putus; perlu resolver path → URL dulu |
 | K-40 | 2026-11-12 | Project **PMSF** (Pembelajaran Mesin untuk Sistem Fisis — klasifikasi kondisi katup hidrolik) masuk Portfolio dengan tautan ke **sumber dataset UCI**, bukan folder Drive kelompok | Folder `Proyek_PMSF_Kelompok` terbuka "siapa saja yang punya link" sebagai **Editor** → menautkannya di situs publik = orang asing bisa mengubah/menghapus isi; tidak ada repo GitHub |
 | K-41 | 2026-11-12 | **Foto profil asli** dipakai di About (potret, `preload`), kartu About di Welcome, avatar navbar & menu HP, dan avatar akun Life OS; file di `public/images/` dipotong & dikompres dari asli 4000×6000 (potret 1200×1440 ±180 KB, avatar 256×256 ±12 KB), disajikan `next/image` (srcset + blur). Logo "RG" sidebar Life OS tetap sebagai ikon aplikasi | Menggantikan placeholder Fase 1; file asli 4000×6000 terlalu berat untuk web (aturan skill: ukuran sesuai tampilan) |
-| K-42 | 2026-12-01 | **Konsep Money v2** mengikuti metode spreadsheet planner Rahul (pemasukan per sumber → alokasi Kebutuhan/Keinginan/Tabungan per rekening → realisasi → laporan → kekayaan) dengan penyempurnaan: realisasi dari transaksi asli, saldo dihitung + cocokkan saldo, rollover, aman/hari, piutang/utang, dana titipan di luar kekayaan, snapshot bulanan; dikerjakan bertahap 5a–5d. **Draf — menunggu konfirmasi Rahul** (periode, import data) | Sheet sudah jadi kebiasaan Rahul; kelemahannya (realisasi = salinan rencana, saldo tak terlacak, dana organisasi tercampur) diperbaiki di aplikasi |
+| K-42 | 2026-12-01 | **Konsep Money v2** mengikuti metode spreadsheet planner Rahul (pemasukan per sumber → alokasi Kebutuhan/Keinginan/Tabungan per rekening → realisasi → laporan → kekayaan) dengan penyempurnaan: realisasi dari transaksi asli, saldo dihitung + cocokkan saldo, rollover, aman/hari, piutang/utang, dana titipan di luar kekayaan, snapshot bulanan; dikerjakan bertahap 5a–5d. **Dikonfirmasi Rahul 2026-12-01:** periode = bulan kalender (hitung mundur gajian tetap tampil), mulai bersih dari Desember 2026 (tanpa import sheet; kategori/sumber/rekening awal dari Setup sheet), target 50/30/20 (bisa diubah) | Sheet sudah jadi kebiasaan Rahul; kelemahannya (realisasi = salinan rencana, saldo tak terlacak, dana organisasi tercampur) diperbaiki di aplikasi |
 
 ---
 
@@ -773,6 +773,27 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   Assets+). Dianalisis → Bagian 2 (Money) & Bagian 4 (skema) ditulis ulang, Roadmap Fase 5 dipecah
   5a–5d, keputusan K-42 (draf). Catatan: template itu berlisensi (dilarang dibagikan/dijual ulang) →
   hanya metodenya yang dipakai; repo publik → tidak ada angka/nama pribadi dari sheet di dokumen ini.
+- Rahul mengonfirmasi K-42: bulan kalender, mulai bersih, target 50/30/20.
+- **Fase 5a — kode:** `supabase/migrations/0005_money.sql` (money_settings, accounts [liquid,
+  is_custodial, archived], categories [kind income/expense/savings + grp needs/wants], transactions
+  [income/expense/transfer/adjustment, to_amount untuk beda mata uang, checked], exchange_rates per
+  user, view `account_balances` security_invoker, RLS pemilik + policy transaksi memeriksa rekening &
+  kategori milik user; data awal: pengaturan, rekening "Tunai", 18 kategori dari Setup sheet — nama
+  bank tidak ditulis karena repo publik). `lib/lifeos/money.ts` (tipe, `formatMoney`, `parseAmount`
+  IDR/USD, `nextPayday`, `toIdr`), `lib/data/money.ts` (DAL), `app/(private)/app/money/actions.ts`
+  (transaksi, cocokkan saldo → transaksi penyesuaian, rekening [hapus hanya bila tanpa transaksi,
+  selain itu arsip], kategori, pengaturan, kurs harian). Halaman: `/app/money` Ringkasan (total
+  saldo milikmu vs titipan, likuid, pemasukan/pengeluaran bulan ini, hitung mundur gajian, komposisi
+  Kebutuhan/Keinginan/Tabungan vs target dengan garis target, rekening, transaksi terbaru),
+  `/app/money/transaksi` (bulan ←/→, filter rekening/kategori/belum dicek, total, daftar per tanggal,
+  centang dicek optimistis, ubah/hapus di lembar), `/app/money/pengaturan` (gajian & target harus
+  total 100%, kurs USD, rekening + cocokkan saldo, kategori per jenis/kelompok + arsip); tab Money
+  (`components/lifeos/money-nav.tsx`) juga di Invest. Form transaksi: jenis (pengeluaran/pemasukan/
+  transfer), nominal besar dengan pemisah ribuan otomatis, chip kategori per kelompok, transfer beda
+  mata uang meminta jumlah masuk, form tetap terbuka setelah simpan ("Catat lagi?").
+- Next 16: Ringkasan memakai `await connection()` sebelum `todayWib()` (build gagal karena `new Date()`
+  saat prerender). Lint, `tsc`, build lolos (42 halaman). Dicek lokal dengan login (hanya baca):
+  sebelum SQL dijalankan, halaman Money menampilkan "Database belum disiapkan → 0005_money.sql".
 
 ### 2026-11-12 — Sesi 14: Foto profil asli
 - Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
@@ -1081,9 +1102,13 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - [x] Rapikan Life OS di iPad: kalender Jurnal & chip konteks Tasks — 2026-12-01, Sesi 15
 - [ ] Fase 4 lanjutan: unggah gambar ke jurnal (K-39), template entri harian, terjemahan menu `/`
       BlockNote ke Indonesia, ekspor jurnal ke Markdown.
-- [ ] **Rahul:** konfirmasi konsep Money v2 (K-42): periode budget (bulan kalender / siklus gajian),
-      import data sheet Jan–Sep 2026 atau mulai bersih, rasio target 50/30/20.
-- [ ] Fase 5a — Money: rekening, kategori berkelompok, transaksi + catat cepat, transfer IDR/USD.
+- [x] **Rahul:** konfirmasi konsep Money v2 (K-42) → bulan kalender, mulai bersih, 50/30/20 — 2026-12-01
+- [x] Fase 5a (kode) — Money: rekening, kategori berkelompok, transaksi + catat cepat, transfer IDR/USD,
+      cocokkan saldo, kurs — 2026-12-01, Sesi 15
+- [ ] **Rahul:** jalankan `supabase/migrations/0005_money.sql` di Supabase → SQL Editor, lalu tambah
+      rekening bank/e-wallet + saldo awal di Money → Pengaturan.
+- [ ] Fase 5b — rencana bulanan (pemasukan per sumber, alokasi per pos & rekening, sisa, salin bulan
+      lalu, rollover), laporan alokasi vs realisasi, aman/hari, transaksi berulang.
 - [ ] **Rahul:** uji di perangkat: tambah/centang/edit task, Kanban, buat project + lampiran,
       switch Publik/Unggulan, ubah konteks.
 - [ ] Fase 3 lanjutan (opsional): urutan manual task (drag di dalam kolom), subtask, pencarian.

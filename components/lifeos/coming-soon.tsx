@@ -7,18 +7,23 @@ export function ComingSoon({
   phase,
   description,
   features,
+  header,
 }: {
   title: string;
   phase: string;
   description: string;
   features: string[];
+  /** Ganti judul bawaan (mis. MoneyHeader dengan tab). */
+  header?: React.ReactNode;
 }) {
   return (
     <div className="flex flex-col gap-8">
-      <div>
-        <p className="text-sm font-medium text-subtle">Life OS</p>
-        <h1 className="mt-1 text-[clamp(2.25rem,4vw,2.75rem)] leading-tight font-light">{title}</h1>
-      </div>
+      {header ?? (
+        <div>
+          <p className="text-sm font-medium text-subtle">Life OS</p>
+          <h1 className="mt-1 text-[clamp(2.25rem,4vw,2.75rem)] leading-tight font-light">{title}</h1>
+        </div>
+      )}
       <section className="glass flex max-w-3xl flex-col gap-6 rounded-[32px] p-7 sm:p-9">
         <span className="w-fit rounded-full bg-primary-soft px-3.5 py-1.5 text-xs font-semibold">{phase}</span>
         <p className="text-[17px] leading-relaxed text-muted-foreground">{description}</p>
