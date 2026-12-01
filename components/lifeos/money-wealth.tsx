@@ -36,7 +36,8 @@ export function SnapshotRecorder() {
   useEffect(() => {
     if (done.current) return;
     done.current = true;
-    void recordSnapshot();
+    // Pelengkap: gagal (offline dsb.) diabaikan — dicoba lagi saat halaman dibuka berikutnya.
+    recordSnapshot().catch(() => {});
   }, []);
   return null;
 }
