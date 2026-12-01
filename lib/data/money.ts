@@ -1,6 +1,14 @@
 import "server-only";
 import { check, db } from "@/lib/data/lifeos";
-import { DEFAULT_SETTINGS, type Account, type Category, type MoneySettings, type Transaction } from "@/lib/lifeos/money";
+import {
+  DEFAULT_SETTINGS,
+  type Account,
+  type BudgetLine,
+  type Category,
+  type MoneySettings,
+  type Recurring,
+  type Transaction,
+} from "@/lib/lifeos/money";
 
 /** DAL Money (Fase 5a). Sama seperti lib/data/lifeos.ts: wajib login, RLS membatasi ke pemilik. */
 
@@ -58,10 +66,49 @@ export async function getTransactions(filter: {
     await q
       .order("occurred_on", { ascending: false })
       .order("created_at", { ascending: false })
-      .limit(filter.limit ?? 500)
+      .limit(filter.limit ?? 5000)
       .returns<TxnRow[]>(),
   );
   return rows.map((t) => ({ ...t, amount: num(t.amount), to_amount: t.to_amount == null ? null : num(t.to_amount) }));
+}
+
+/** Rencana bulan `period` (YYYY-MM-01). */
+export async function getBudget(period: string): Promise<BudgetLine[]> {
+  const supabase = await db();
+  const rows = check(
+    await supabase
+      .from("budget_lines")
+      .select("category_id,amount,account_id")
+      .eq("period", period)
+      .returns<(Omit<BudgetLine, "amount"> & { amount: string | number })[]>(),
+  );
+  return rows.map((r) => ({ ...r, amount: num(r.amount) }));
+}
+
+/** Rencana dalam rentang bulan (untuk laporan tahunan). */
+export async function getBudgetRange(fromPeriod: string, toPeriod: string): Promise<(BudgetLine & { period: string })[]> {
+  const supabase = await db();
+  const rows = check(
+    await supabase
+      .from("budget_lines")
+      .select("period,category_id,amount,account_id")
+      .gte("period", fromPeriod)
+      .lte("period", toPeriod)
+      .returns<(Omit<BudgetLine, "amount"> & { amount: string | number; period: string })[]>(),
+  );
+  return rows.map((r) => ({ ...r, amount: num(r.amount) }));
+}
+
+export async function getRecurring(): Promise<Recurring[]> {
+  const supabase = await db();
+  const rows = check(
+    await supabase
+      .from("recurring")
+      .select("id,name,type,account_id,category_id,amount,day_of_month,next_on,active")
+      .order("next_on")
+      .returns<(Omit<Recurring, "amount"> & { amount: string | number })[]>(),
+  );
+  return rows.map((r) => ({ ...r, amount: num(r.amount) }));
 }
 
 /** Kurs USD→IDR terbaru yang diisi manual (null bila belum ada). */

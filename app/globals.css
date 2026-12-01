@@ -120,6 +120,9 @@
   --chart-3: #0a3b7a;
   --chart-4: #97c9ff;
   --chart-5: #062956;
+  /* Grafik Money (dataviz validator: lolos light & dark) — pemasukan vs pengeluaran */
+  --chart-income: #1e7dff;
+  --chart-expense: #ea580c;
   --radius: 1rem;
   --sidebar: #e1f0ff;
   --sidebar-foreground: #021024;
@@ -151,6 +154,8 @@ body:has([data-dark-section]) #site-nav:not([data-tone="light"]) {
   --success-soft: #052e16;
   --warm: #fb923c;
   --warm-soft: #431407;
+  --chart-income: #3d9bff;
+  --chart-expense: #ea580c;
   --popover: #021024;
   --popover-foreground: #f0f7ff;
   --primary: #3d9bff;              /* Pure Sky — 6.9:1 dengan teks Ink Sky */

@@ -6,9 +6,21 @@ import { ArrowRight, CalendarClock } from "lucide-react";
 import { withDb } from "@/components/lifeos/db-not-ready";
 import { MoneyHeader } from "@/components/lifeos/money-nav";
 import { QuickAddTransaction, TransactionList } from "@/components/lifeos/money";
-import { getAccounts, getCategories, getMoneySettings, getTransactions, getUsdRate } from "@/lib/data/money";
+import { DueRecurring, UsageBar } from "@/components/lifeos/money-plan";
+import { DatabaseNotReadyError } from "@/lib/data/lifeos";
+import { getAccounts, getBudget, getCategories, getMoneySettings, getRecurring, getTransactions, getUsdRate } from "@/lib/data/money";
 import { formatShort, lastDayOfMonth, todayWib } from "@/lib/lifeos/dates";
-import { GROUP_LABEL, formatMoney, nextPayday, toIdr, type Account } from "@/lib/lifeos/money";
+import { GROUP_LABEL, actualsByCategory, formatMoney, nextPayday, toIdr, usageTone, type Account } from "@/lib/lifeos/money";
+
+/** Data Fase 5b opsional: bila 0006 belum dijalankan, Ringkasan tetap tampil tanpa bagian itu. */
+async function optional<T>(p: Promise<T>, fallback: T): Promise<T> {
+  try {
+    return await p;
+  } catch (e) {
+    if (e instanceof DatabaseNotReadyError) return fallback;
+    throw e;
+  }
+}
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Money" };
@@ -31,13 +43,15 @@ async function Overview() {
   return withDb(async () => {
     const today = todayWib();
     const month = today.slice(0, 7);
-    const [accounts, categories, settings, rate, monthTxns, recent] = await Promise.all([
+    const [accounts, categories, settings, rate, monthTxns, recent, plan, recurring] = await Promise.all([
       getAccounts(),
       getCategories({ includeArchived: true }),
       getMoneySettings(),
       getUsdRate(),
       getTransactions({ from: `${month}-01`, to: lastDayOfMonth(month) }),
       getTransactions({ limit: 6 }),
+      optional(getBudget(`${month}-01`), []),
+      optional(getRecurring(), []),
     ]);
     const r = rate?.rate ?? null;
     const lookups = { accounts, categories, today };
@@ -65,6 +79,18 @@ async function Overview() {
     }
     const payday = nextPayday(today, settings.payday_day);
     const target = { needs: settings.target_needs, wants: settings.target_wants, savings: settings.target_savings };
+
+    // Fase 5b: aman dibelanjakan per hari = sisa rencana Kebutuhan+Keinginan ÷ hari tersisa bulan ini.
+    const actuals = actualsByCategory(monthTxns, accCur, r);
+    const expensePlan = plan.filter((l) => categories.find((c) => c.id === l.category_id)?.kind === "expense");
+    const plannedSpend = expensePlan.reduce((s, l) => s + l.amount, 0);
+    const daysLeftInMonth = Number(lastDayOfMonth(month).slice(8)) - Number(today.slice(8)) + 1;
+    const safePerDay = plannedSpend > 0 ? Math.max(0, plannedSpend - (byGroup.needs + byGroup.wants)) / daysLeftInMonth : null;
+    const alerts = expensePlan
+      .map((l) => ({ l, cat: categories.find((c) => c.id === l.category_id)!, actual: actuals.get(l.category_id) ?? 0 }))
+      .filter((x) => ["near", "over"].includes(usageTone(x.actual, x.l.amount)))
+      .sort((a, b) => b.actual / b.l.amount - a.actual / a.l.amount);
+    const due = recurring.filter((x) => x.active && x.next_on <= today);
 
     return (
       <>
@@ -101,6 +127,24 @@ async function Overview() {
             <span className="text-[15px] text-muted-foreground">
               {formatShort(payday.date)} · sisa bulan ini {formatMoney(income - expense)}
             </span>
+            <div className="mt-2 border-t pt-3">
+              {safePerDay != null ? (
+                <>
+                  <span className="text-sm font-medium text-subtle">Aman dibelanjakan</span>
+                  <p className="font-heading text-2xl font-medium tabular-nums">
+                    {formatMoney(Math.floor(safePerDay))}
+                    <span className="text-base font-normal text-subtle"> /hari</span>
+                  </p>
+                  <span className="text-[13px] text-subtle">
+                    sisa rencana Kebutuhan + Keinginan ÷ {daysLeftInMonth} hari tersisa
+                  </span>
+                </>
+              ) : (
+                <Link href="/app/money/rencana" className="text-sm font-semibold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+                  Buat rencana bulan ini → lihat “aman dibelanjakan per hari”
+                </Link>
+              )}
+            </div>
           </div>
 
           <div className="glass flex flex-col gap-4 rounded-[28px] p-6">
@@ -138,6 +182,32 @@ async function Overview() {
             {income === 0 && <p className="text-[13px] text-subtle">Catat pemasukan bulan ini supaya persentasenya terhitung.</p>}
           </div>
         </section>
+
+        <DueRecurring items={due} accounts={accounts} />
+
+        {alerts.length > 0 && (
+          <section aria-labelledby="alert-h" className="flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="alert-h" className="text-2xl font-medium">
+                Perlu diperhatikan
+              </h2>
+              <Link href="/app/money/rencana" className="flex h-11 items-center gap-1 rounded-full px-3 text-sm font-semibold text-primary outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+                Rencana <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {alerts.map(({ l, cat, actual }) => (
+                <li key={l.category_id} className="flex flex-col gap-2 rounded-[24px] bg-card p-5">
+                  <span className="flex items-baseline justify-between gap-2 text-[15px] font-medium">
+                    {cat.name}
+                    <span className="text-[13px] font-normal text-subtle">dari {formatMoney(l.amount)}</span>
+                  </span>
+                  <UsageBar actual={actual} planned={l.amount} label={cat.name} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section aria-labelledby="acc-h" className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">

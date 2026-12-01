@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils";
 const TABS = [
   { href: "/app/money", label: "Ringkasan" },
   { href: "/app/money/transaksi", label: "Transaksi" },
+  { href: "/app/money/rencana", label: "Rencana" },
+  { href: "/app/money/laporan", label: "Laporan" },
   { href: "/app/money/invest", label: "Invest" },
   { href: "/app/money/pengaturan", label: "Pengaturan" },
 ] as const;

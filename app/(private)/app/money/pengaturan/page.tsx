@@ -3,11 +3,19 @@ import { Suspense } from "react";
 import { withDb } from "@/components/lifeos/db-not-ready";
 import { MoneyHeader } from "@/components/lifeos/money-nav";
 import { AccountManager, CategoryManager, MoneySettingsForm, UsdRateForm } from "@/components/lifeos/money";
-import { getAccounts, getCategories, getMoneySettings, getUsdRate } from "@/lib/data/money";
+import { RecurringManager } from "@/components/lifeos/money-plan";
+import { getAccounts, getCategories, getMoneySettings, getRecurring, getUsdRate } from "@/lib/data/money";
 
 export const metadata: Metadata = { title: "Pengaturan Money" };
 
-// Pengaturan Money — Fase 5a: gajian & target 50/30/20, kurs USD, rekening, kategori.
+// Pengaturan Money — Fase 5a/5b: gajian & target 50/30/20, kurs USD, rekening, transaksi berulang, kategori.
+
+async function Recurrings() {
+  return withDb(async () => {
+    const [items, accounts, categories] = await Promise.all([getRecurring(), getAccounts(), getCategories({ includeArchived: true })]);
+    return <RecurringManager items={items} accounts={accounts} categories={categories} />;
+  }, "0006_budget.sql");
+}
 export default function MoneySettingsPage() {
   return (
     <div className="flex max-w-4xl flex-col gap-10">
@@ -54,6 +62,11 @@ async function Content() {
         </Section>
         <Section id="ms-akun" title="Rekening" hint="Saldo dihitung dari saldo awal + transaksi. Pakai “Cocokkan saldo” bila beda dengan aplikasi bank.">
           <AccountManager accounts={accounts} />
+        </Section>
+        <Section id="ms-rec" title="Transaksi berulang" hint="Gym, langganan, kiriman bulanan. Saat jatuh tempo muncul di Ringkasan — kamu tinggal ketuk Catat atau Lewati.">
+          <Suspense fallback={<span aria-hidden className="h-40 animate-pulse rounded-[24px] bg-muted" />}>
+            <Recurrings />
+          </Suspense>
         </Section>
         <Section id="ms-kat" title="Kategori">
           <CategoryManager categories={categories} />

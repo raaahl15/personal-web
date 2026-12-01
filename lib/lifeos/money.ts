@@ -130,6 +130,63 @@ export function nextPayday(today: string, day: number): { date: string; daysLeft
   return { date, daysLeft: Math.round((target.getTime() - Date.parse(`${today}T00:00:00Z`)) / 86_400_000) };
 }
 
+// ---------------------------------------------------------------------------
+// Fase 5b — rencana bulanan, realisasi, transaksi berulang
+// ---------------------------------------------------------------------------
+
+export type BudgetLine = { category_id: string; amount: number; account_id: string | null };
+
+export type Recurring = {
+  id: string;
+  name: string;
+  type: "income" | "expense";
+  account_id: string;
+  category_id: string | null;
+  amount: number;
+  day_of_month: number;
+  next_on: string;
+  active: boolean;
+};
+
+/** Status pemakaian pos: aman < 80%, hampir 80–100%, lewat > 100%. */
+export type UsageTone = "none" | "ok" | "near" | "over";
+export function usageTone(actual: number, planned: number): UsageTone {
+  if (planned <= 0) return actual > 0 ? "over" : "none";
+  const pct = actual / planned;
+  return pct > 1 ? "over" : pct >= 0.8 ? "near" : "ok";
+}
+export const USAGE_LABEL: Record<UsageTone, string> = { none: "", ok: "Aman", near: "Hampir habis", over: "Lewat budget" };
+
+/**
+ * Realisasi per kategori (IDR) dari transaksi: pemasukan per sumber, pengeluaran per kategori,
+ * tabungan = transfer yang diberi pos tabungan.
+ */
+export function actualsByCategory(txns: Transaction[], currencyOf: (accountId: string) => Currency, rate: number | null) {
+  const map = new Map<string, number>();
+  for (const t of txns) {
+    if (!t.category_id || t.type === "adjustment") continue;
+    map.set(t.category_id, (map.get(t.category_id) ?? 0) + toIdr(t.amount, currencyOf(t.account_id), rate));
+  }
+  return map;
+}
+
+/** Tanggal berikutnya di bulan setelah `date`, pada `day` (dibatasi ke hari terakhir bulan). */
+export function nextMonthlyDate(date: string, day: number): string {
+  const [y, m] = date.split("-").map(Number);
+  const ny = m === 12 ? y + 1 : y;
+  const nm = m === 12 ? 1 : m + 1;
+  const last = new Date(Date.UTC(ny, nm, 0)).getUTCDate();
+  return `${ny}-${String(nm).padStart(2, "0")}-${String(Math.min(day, last)).padStart(2, "0")}`;
+}
+
+/** Jatuh tempo pertama mulai hari ini: bulan ini bila tanggalnya belum lewat, selain itu bulan depan. */
+export function firstDueDate(today: string, day: number): string {
+  const [y, m, d] = today.split("-").map(Number);
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const thisMonth = Math.min(day, last);
+  return thisMonth >= d ? `${today.slice(0, 7)}-${String(thisMonth).padStart(2, "0")}` : nextMonthlyDate(today, day);
+}
+
 /** Pengaruh transaksi terhadap saldo sebuah rekening (dalam mata uang rekening itu). */
 export function effectOn(t: Transaction, accountId: string): number {
   let v = 0;
