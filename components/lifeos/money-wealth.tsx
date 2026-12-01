@@ -247,15 +247,18 @@ function DebtRow({ d, today }: { d: Debt; today: string }) {
   const [pending, start] = useTransition();
   const overdue = !d.settled_on && d.due_on && d.due_on < today;
   return (
-    <li className={cn("flex flex-wrap items-center gap-3 rounded-[20px] bg-card p-4", d.settled_on && "opacity-60")}>
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-[15px] font-medium">{d.person}</span>
-        <span className={cn("text-[13px] text-subtle", overdue && "font-semibold text-warm")}>
-          {d.settled_on ? `Lunas ${formatShort(d.settled_on)}` : d.due_on ? `${overdue ? "Lewat tempo" : "Jatuh tempo"} ${formatShort(d.due_on)}` : "Tanpa tenggat"}
-          {d.note ? ` · ${d.note}` : ""}
+    <li className={cn("flex flex-col gap-3 rounded-[20px] bg-card p-4 sm:flex-row sm:items-center", d.settled_on && "opacity-60")}>
+      {/* HP: nama + jumlah di atas, tombol di bawah (tidak berdesakan). */}
+      <div className="flex min-w-0 flex-1 items-start justify-between gap-3 sm:items-center">
+        <span className="flex min-w-0 flex-col">
+          <span className="truncate text-[15px] font-medium">{d.person}</span>
+          <span className={cn("text-[13px] text-subtle", overdue && "font-semibold text-warm")}>
+            {d.settled_on ? `Lunas ${formatShort(d.settled_on)}` : d.due_on ? `${overdue ? "Lewat tempo" : "Jatuh tempo"} ${formatShort(d.due_on)}` : "Tanpa tenggat"}
+            {d.note ? ` · ${d.note}` : ""}
+          </span>
         </span>
-      </span>
-      <span className="shrink-0 text-[15px] font-semibold tabular-nums">{formatMoney(d.amount, d.currency)}</span>
+        <span className="shrink-0 text-[15px] font-semibold tabular-nums">{formatMoney(d.amount, d.currency)}</span>
+      </div>
       <div className="flex shrink-0 items-center gap-1">
         <button
           type="button"

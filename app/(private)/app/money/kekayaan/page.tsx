@@ -95,7 +95,7 @@ async function Content() {
             {[
               { k: "Likuid", v: nw.liquid },
               { k: "Non-likuid", v: nw.nonliquid, hint: nw.receivable ? `termasuk piutang ${formatMoney(nw.receivable)}` : undefined },
-              { k: "Utang", v: -nw.payable, tone: nw.payable ? "text-warm" : "" },
+              { k: "Utang", v: nw.payable ? -nw.payable : 0, tone: nw.payable ? "text-warm" : "" },
               { k: "Dana titipan", v: nw.custodial, hint: "tidak dihitung" },
             ].map((s) => (
               <div key={s.k} className="glass flex flex-col gap-1 rounded-[24px] p-5">
