@@ -675,6 +675,8 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   `lg:self-end` → `sm:self-end`, kartu kini setinggi isinya & sejajar bawah kartu project. Skill
   UI/UX Pro Max (`--stack html-tailwind`) hanya memberi pedoman umum flex. Lint & build lolos;
   screenshot lokal 500px (HP: tetap lebar penuh di bawah kartu), 820px, 1280px (tak berubah).
+- Atas izin Rahul, branch kerja di-merge (fast-forward) ke `main` → Vercel deploy otomatis; dicek di
+  https://raaahl15.vercel.app (820px): kartu "100+" sudah rapi.
 
 ### 2026-11-12 — Sesi 14: Foto profil asli
 - Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
