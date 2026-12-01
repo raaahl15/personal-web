@@ -9,7 +9,7 @@
 | Pemilik | Rahul Ghulam |
 | Repo | https://github.com/raaahl15/personal-web |
 | Google Drive | https://drive.google.com/drive/folders/13VVrjm4MkPGJBJFvxNU29PSw40nHE-U0 |
-| Situs (Vercel) | https://personal-web-coral-pi.vercel.app (project Vercel `personal-web`, auto-deploy dari `main`; alias lama `raaahl15-personal-web.vercel.app`) |
+| Situs (Vercel) | https://raaahl15.vercel.app (auto-deploy dari `main`; alamat lama `personal-web-coral-pi.vercel.app` & `raaahl15-personal-web.vercel.app` sudah mati — `DEPLOYMENT_NOT_FOUND`, dicek 2026-12-01) |
 | Supabase | Project `xhoonuobulugboohqxqc` (region Sydney `ap-southeast-2`, paket Free) — URL `https://xhoonuobulugboohqxqc.supabase.co` |
 | Status saat ini | **Fase 4 — Journal (kode selesai, menunggu SQL):** editor blok BlockNote per tanggal, simpan otomatis, mood, tag, kalender, pencarian. Portfolio +3 project (DME Capstone, Skripsi CD4, PMSF Katup Hidrolik) dengan tautan GitHub/Drive/dataset. Foto profil asli terpasang. Semua SQL (0001–0004) sudah jalan (dicek 2026-12-01) → Jurnal aktif; **menunggu Rahul menguji Jurnal di perangkat** |
 | Terakhir diperbarui | 2026-12-01 |
@@ -664,6 +664,14 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - Setelah restore, dicek via REST anon: `journal_entries` & `tasks` 200 (kosong, tertutup RLS; tabel
   fiktif → 404 sebagai pembanding) → **SQL 0003 sudah jalan**. 6 project publik terbaca; unggulan:
   Life OS, Video Profil, DME, Skripsi CD4, PMSF (GROMICS tidak).
+- Cek situs live: alamat lama di header → `DEPLOYMENT_NOT_FOUND`; Rahul memberi domain baru
+  **https://raaahl15.vercel.app**. Di sana semua halaman publik EN & ID + 6 detail project 200, `lang`
+  benar, 404 untuk halaman tak dikenal, `/app/*` → 307 ke `/login?next=…`, login `noindex`. Screenshot
+  Edge headless (login, Welcome desktop & 820px, Portfolio "Showing 6 of 6", detail PMSF) tampil baik
+  dengan foto profil — versi terbaru `main` sudah ter-deploy. Isi Life OS setelah login belum dicek
+  (Claude tidak memegang password; diuji Rahul).
+- Catatan kecil: di lebar iPad (820px) kartu "100+" di Welcome ikut setinggi kartu project sehingga
+  bagian bawahnya kosong — bisa dirapikan nanti.
 
 ### 2026-11-12 — Sesi 14: Foto profil asli
 - Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
