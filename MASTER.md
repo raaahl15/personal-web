@@ -677,6 +677,15 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
   screenshot lokal 500px (HP: tetap lebar penuh di bawah kartu), 820px, 1280px (tak berubah).
 - Atas izin Rahul, branch kerja di-merge (fast-forward) ke `main` → Vercel deploy otomatis; dicek di
   https://raaahl15.vercel.app (820px): kartu "100+" sudah rapi.
+- **Cek Life OS dengan login asli** (atas izin Rahul; password tidak disimpan, Rahul akan menggantinya).
+  Playwright-core + Edge headless dari scratchpad, **hanya baca**: semua request POST/PATCH/DELETE
+  setelah login diblokir (tercatat 0 percobaan). Login berhasil; Today, Tasks, Projects (+ detail
+  PMSF), Jurnal hari ini, cari jurnal, Money, Invest, Pengaturan → semua 200 di 1280px & 820px, tanpa
+  error console/halaman, tanpa scroll horizontal. Data: 6 project (3 Aktif, 3 Selesai; PMSF kini
+  Publik + Unggulan), 0 task, belum ada entri jurnal, 5 konteks (Kuliah, BEM, Asprak, GMRT, KKN).
+- Temuan tampilan iPad (820px): kalender Jurnal turun ke bawah editor dan memakai lebar penuh →
+  sel tanggal ±90px & lingkaran "hari ini" terlalu besar; chip konteks di Tasks terpotong di kanan
+  (bisa digeser, tapi tanpa petunjuk visual).
 
 ### 2026-11-12 — Sesi 14: Foto profil asli
 - Rahul mengirim foto (studio, kemeja biru tua Fakultas Teknik, latar abu-abu; 4000×6000).
@@ -981,6 +990,9 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - [x] **Rahul:** pilih project unggulan di Welcome — per 2026-12-01 unggulan: Life OS, Video Profil,
       DME Capstone, Skripsi CD4, PMSF; GROMICS tidak unggulan (ubah lewat switch "Unggulan" di Life OS).
 - [ ] **Rahul:** uji Jurnal di HP/iPad/komputer: tulis, mood, tag, pindah hari, kalender, cari.
+- [ ] **Rahul:** ganti password akun Life OS (dibagikan ke Claude di chat Sesi 15 untuk pengecekan).
+- [ ] Rapikan Life OS di iPad: batasi lebar kalender Jurnal saat turun ke bawah editor; beri petunjuk
+      geser (fade) pada chip konteks Tasks. (Temuan Sesi 15)
 - [ ] Fase 4 lanjutan: unggah gambar ke jurnal (K-39), template entri harian, terjemahan menu `/`
       BlockNote ke Indonesia, ekspor jurnal ke Markdown.
 - [ ] Fase 5 — Money (akun IDR/USD, kategori, transaksi, budget, grafik, kurs) setelah Jurnal diuji.
