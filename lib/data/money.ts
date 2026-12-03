@@ -1,7 +1,9 @@
 import "server-only";
-import { check, db } from "@/lib/data/lifeos";
+import { DatabaseNotReadyError, check, db } from "@/lib/data/lifeos";
+import { computePositions, investHoldings, type InvestAsset, type Trade } from "@/lib/lifeos/invest";
 import {
   DEFAULT_SETTINGS,
+  toIdr,
   type Account,
   type BudgetLine,
   type Category,
@@ -178,6 +180,50 @@ export async function getSnapshots(limit = 24): Promise<Snapshot[]> {
   return rows
     .map((r) => ({ period: String(r.period), net_idr: num(r.net_idr), liquid_idr: num(r.liquid_idr), nonliquid_idr: num(r.nonliquid_idr), payable_idr: num(r.payable_idr) }))
     .reverse();
+}
+
+// ---------------------------------------------------------------------------
+// Fase 5d — Invest
+// ---------------------------------------------------------------------------
+
+export async function getInvestAssets(): Promise<InvestAsset[]> {
+  const supabase = await db();
+  const rows = check(
+    await supabase
+      .from("invest_assets")
+      .select("id,symbol,name,class,currency,mode,multiplier,last_price,price_updated_at,archived")
+      .order("archived")
+      .order("symbol")
+      .returns<(Omit<InvestAsset, "multiplier" | "last_price"> & { multiplier: string | number; last_price: string | number | null })[]>(),
+  );
+  return rows.map((r) => ({ ...r, multiplier: num(r.multiplier), last_price: r.last_price == null ? null : num(r.last_price) }));
+}
+
+type TradeRow = Omit<Trade, "quantity" | "price" | "fee" | "realized_pnl"> & Record<"quantity" | "price" | "fee" | "realized_pnl", string | number>;
+export const TRADE_COLUMNS = "id,account_id,asset_id,side,quantity,price,fee,traded_on,realized_pnl,note,created_at";
+export const toTrade = (t: TradeRow): Trade => ({ ...t, quantity: num(t.quantity), price: num(t.price), fee: num(t.fee), realized_pnl: num(t.realized_pnl) });
+
+/** Semua trade (posisi butuh seluruh riwayat), terbaru dulu. */
+export async function getTrades(): Promise<Trade[]> {
+  const supabase = await db();
+  const rows = check(
+    await supabase.from("trades").select(TRADE_COLUMNS).order("traded_on", { ascending: false }).order("created_at", { ascending: false }).limit(10000).returns<TradeRow[]>(),
+  );
+  return rows.map(toTrade);
+}
+
+/**
+ * Nilai posisi Invest per kelas (IDR) untuk kekayaan bersih. Opsional: sebelum 0008 dijalankan
+ * hasilnya kosong supaya Kekayaan tetap jalan.
+ */
+export async function getInvestHoldings(rate: number | null): Promise<{ label: string; value: number }[]> {
+  try {
+    const [assets, trades] = await Promise.all([getInvestAssets(), getTrades()]);
+    return investHoldings(computePositions(trades, assets), (amount, currency) => toIdr(amount, currency, rate));
+  } catch (e) {
+    if (e instanceof DatabaseNotReadyError) return [];
+    throw e;
+  }
 }
 
 /** Kurs USD→IDR terbaru yang diisi manual (null bila belum ada). */

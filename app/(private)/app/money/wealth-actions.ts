@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { z } from "zod";
-import { getAccounts, getDebts, getUsdRate, getValuations } from "@/lib/data/money";
+import { getAccounts, getDebts, getInvestHoldings, getUsdRate, getValuations } from "@/lib/data/money";
 import { authedClient, dbError, firstError, optionalDate, optionalText, type ActionResult } from "@/lib/lifeos/action-utils";
 import { todayWib } from "@/lib/lifeos/dates";
 import { computeNetWorth, parseAmount, type Currency } from "@/lib/lifeos/money";
@@ -194,7 +194,8 @@ export async function saveWealthTarget(_prev: ActionResult, fd: FormData): Promi
 export async function recordSnapshot(): Promise<ActionResult> {
   const { supabase } = await authedClient();
   const [accounts, valuations, debts, rate] = await Promise.all([getAccounts({ includeArchived: true }), getValuations(), getDebts(), getUsdRate()]);
-  const nw = computeNetWorth(accounts, valuations, debts, rate?.rate ?? null);
+  const invest = await getInvestHoldings(rate?.rate ?? null);
+  const nw = computeNetWorth(accounts, valuations, debts, rate?.rate ?? null, invest);
   const { error } = await supabase.from("net_worth_snapshots").upsert(
     {
       period: `${todayWib().slice(0, 7)}-01`,

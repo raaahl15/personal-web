@@ -257,8 +257,15 @@ export type NetWorth = {
 /**
  * Kekayaan bersih (IDR) = saldo rekening milik sendiri + aset non-kas + piutang − utang.
  * Rekening titipan (is_custodial) tidak dihitung. Piutang dihitung non-likuid.
+ * `invest` (Fase 5d) = nilai posisi terbuka per kelas dalam IDR (likuid); kas broker sudah ada di saldo rekening.
  */
-export function computeNetWorth(accounts: Account[], valuations: Valuation[], debts: Debt[], rate: number | null): NetWorth {
+export function computeNetWorth(
+  accounts: Account[],
+  valuations: Valuation[],
+  debts: Debt[],
+  rate: number | null,
+  invest: { label: string; value: number }[] = [],
+): NetWorth {
   let liquid = 0;
   let nonliquid = 0;
   let custodial = 0;
@@ -280,6 +287,10 @@ export function computeNetWorth(accounts: Account[], valuations: Valuation[], de
     if (x.liquid) liquid += v;
     else nonliquid += v;
     add(VALUATION_CLASS_LABEL[x.class], v);
+  }
+  for (const h of invest) {
+    liquid += h.value;
+    add(h.label, h.value);
   }
   let receivable = 0;
   let payable = 0;

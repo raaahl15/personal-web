@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { withDb } from "@/components/lifeos/db-not-ready";
 import { MoneyHeader } from "@/components/lifeos/money-nav";
 import { DebtManager, SnapshotRecorder, ValuationManager, WealthTargetForm } from "@/components/lifeos/money-wealth";
-import { getAccounts, getDebts, getMoneySettings, getSnapshots, getUsdRate, getValuations } from "@/lib/data/money";
+import { getAccounts, getDebts, getInvestHoldings, getMoneySettings, getSnapshots, getUsdRate, getValuations } from "@/lib/data/money";
 import { todayWib } from "@/lib/lifeos/dates";
 import { computeNetWorth, formatCompact, formatMoney, toIdr } from "@/lib/lifeos/money";
 import { cn } from "@/lib/utils";
@@ -39,7 +39,8 @@ async function Content() {
       getSnapshots(24),
     ]);
     const r = rate?.rate ?? null;
-    const nw = computeNetWorth(accounts, valuations, debts, r);
+    const invest = await getInvestHoldings(r);
+    const nw = computeNetWorth(accounts, valuations, debts, r, invest);
     const target = settings.wealth_target;
     const pct = target ? Math.round((nw.net / target) * 100) : null;
     const custodial = accounts.filter((a) => a.is_custodial);
@@ -197,7 +198,12 @@ async function Content() {
               Aset non-kas
             </h2>
             <p className="mt-1 text-[15px] text-muted-foreground">
-              Emas, reksa dana, obligasi, BPJS, properti. Nilainya diperbarui manual — tekan “Perbarui” saat cek harga.
+              Emas, reksa dana, obligasi, BPJS, properti. Nilainya diperbarui manual — tekan “Perbarui” saat cek harga. Saham, crypto &
+              forex yang dicatat di{" "}
+              <Link href="/app/money/invest" className="font-semibold text-primary underline-offset-4 hover:underline">
+                Invest
+              </Link>{" "}
+              sudah dihitung otomatis — jangan dicatat dua kali.
             </p>
           </div>
           <ValuationManager items={valuations} rate={r} />

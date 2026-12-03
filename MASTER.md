@@ -11,8 +11,8 @@
 | Google Drive | https://drive.google.com/drive/folders/13VVrjm4MkPGJBJFvxNU29PSw40nHE-U0 |
 | Situs (Vercel) | https://raaahl15.vercel.app (auto-deploy dari `main`; alamat lama `personal-web-coral-pi.vercel.app` & `raaahl15-personal-web.vercel.app` sudah mati — `DEPLOYMENT_NOT_FOUND`, dicek 2026-12-01) |
 | Supabase | Project `xhoonuobulugboohqxqc` (region Sydney `ap-southeast-2`, paket Free) — URL `https://xhoonuobulugboohqxqc.supabase.co` |
-| Status saat ini | **Fase 5a — Money (selesai & teruji):** rekening IDR/USD, kategori Kebutuhan/Keinginan/Tabungan, transaksi + catat cepat, transfer, cocokkan saldo, kurs, komposisi vs target 50/30/20 (konsep v2 K-42 dari spreadsheet planner). Fase 4 Jurnal aktif (SQL 0001–0005 sudah jalan). Situs: raaahl15.vercel.app. **Fase 5b (selesai & teruji):** rencana bulanan per sumber/pos/rekening, salin bulan lalu + sisa, laporan tahunan, aman dibelanjakan /hari, transaksi berulang (SQL 0001–0006 sudah jalan). **Fase 5c (selesai & teruji):** kekayaan bersih, aset non-kas, piutang/utang, dana titipan terpisah, target tabungan/pemasukan, snapshot bulanan (SQL 0001–0007 sudah jalan). Berikutnya: Fase 5d Invest |
-| Terakhir diperbarui | 2026-12-01 |
+| Status saat ini | **Fase 5a — Money (selesai & teruji):** rekening IDR/USD, kategori Kebutuhan/Keinginan/Tabungan, transaksi + catat cepat, transfer, cocokkan saldo, kurs, komposisi vs target 50/30/20 (konsep v2 K-42 dari spreadsheet planner). Fase 4 Jurnal aktif (SQL 0001–0005 sudah jalan). Situs: raaahl15.vercel.app. **Fase 5b (selesai & teruji):** rencana bulanan per sumber/pos/rekening, salin bulan lalu + sisa, laporan tahunan, aman dibelanjakan /hari, transaksi berulang (SQL 0001–0006 sudah jalan). **Fase 5c (selesai & teruji):** kekayaan bersih, aset non-kas, piutang/utang, dana titipan terpisah, target tabungan/pemasukan, snapshot bulanan (SQL 0001–0007 sudah jalan). **Fase 5d — Invest (kode selesai, Sesi 16):** aset spot/margin, trade + jurnal trading, posisi harga rata-rata, P/L, saldo broker ikut trade, nilai masuk Kekayaan — menunggu Rahul menjalankan `0008_invest.sql` lalu uji. Berikutnya: Fase 6 Dashboard Today |
+| Terakhir diperbarui | 2026-12-03 |
 
 ## Daftar Isi
 
@@ -77,7 +77,7 @@ prefix `/id` (`/id/about`). Life OS (`/app/*`) hanya bahasa Indonesia.
 /app/projects           → Kumpulan project + file/link + progres
 /app/projects/[id]      → Detail project (task, catatan, lampiran)
 /app/money              → Money management (transaksi, budget, laporan)
-/app/money/invest       → Portofolio trading/investasi (forex, saham, crypto, dll)
+/app/money/invest       → Portofolio trading/investasi + jurnal trading (?aset=<id>&semua=1)
 /app/settings           → Profil, kategori, export data
 ```
 
@@ -178,13 +178,24 @@ Halaman:
   mencatat jumlah keluar & masuk (kurs tersirat); total ditampilkan dalam IDR (`exchange_rates`,
   manual dulu).
 
-**📈 Invest (`/app/money/invest`)** — trading & investasi (K-16)
-- Aset dengan kelas: forex, saham, crypto, lainnya (reksadana, obligasi, emas, …)
-- Catat trade: beli/jual (atau long/short untuk forex), jumlah, harga, fee, tanggal,
-  akun broker, catatan/alasan masuk (jurnal trading)
-- Posisi terbuka + rata-rata harga, P/L terealisasi per trade, ringkasan per kelas aset
-- Harga terkini diisi manual dulu; integrasi API harga (crypto/saham/forex) nanti
-- Dikerjakan **setelah** Money dasar stabil (lihat Roadmap Fase 5)
+**📈 Invest (`/app/money/invest`)** — trading & investasi (K-16, K-43; Fase 5d)
+- Aset dengan kelas: saham, crypto, forex, lainnya; mata uang harga IDR/USD (= mata uang rekening
+  broker); **mode** *spot* (beli pakai uang penuh: saham, crypto) atau *margin/CFD* (forex, futures:
+  hanya untung/rugi yang masuk saldo, bisa short); **ukuran kontrak** (saham BEI 1 lot = 100 lembar,
+  forex 1 lot = 100.000).
+- Catat trade (= satu eksekusi): beli/jual (Buy/Long – Sell/Short untuk margin), jumlah, harga, fee,
+  tanggal, rekening broker, **jurnal trading** (alasan masuk/keluar, pelajaran).
+- Posisi per rekening+aset dihitung dengan **metode harga rata-rata**: tambah searah = rata-rata baru,
+  berlawanan = menutup (P/L terealisasi per trade), melewati nol = berbalik arah. Spot tidak boleh
+  dijual melebihi yang dimiliki.
+- **Saldo rekening broker ikut trade** (view `account_balances`): spot beli −nilai−fee / jual +nilai−fee;
+  margin +P/L−fee. Setoran ke broker tetap lewat Transfer di Money.
+- Halaman: nilai posisi terbuka, P/L berjalan, P/L terealisasi tahun ini (bersih fee), win rate, posisi
+  terbuka (jumlah, rata-rata, harga terkini, nilai, P/L %), jurnal trading (filter per aset), posisi
+  ditutup, kelola aset.
+- **Kekayaan** menambahkan nilai posisi terbuka per kelas ("Saham (Invest)", …) sebagai likuid; posisi
+  margin dihitung P/L berjalannya saja (kas sudah di saldo broker).
+- Harga terkini diisi manual ("Perbarui harga"); tanpa harga → nilai = modal. Integrasi API harga nanti.
 
 **⚙️ Settings**
 Kelola kategori, akun, profil publik, dan **export semua data ke JSON/CSV**.
@@ -313,14 +324,15 @@ net_worth_snapshots (id, user_id, taken_on date, total_idr, liquid_idr, nonliqui
 
 exchange_rates      (id, rate_date, base='USD', quote='IDR', rate numeric)
 
--- Invest (K-16)
-assets              (id, user_id, symbol, name, class[forex|stock|crypto|other],
-                     quote_currency[IDR|USD], last_price numeric?, price_updated_at?)
+-- Invest (K-16, K-43) — dibuat oleh supabase/migrations/0008_invest.sql
+invest_assets       (id, user_id, symbol, name?, class[stock|crypto|forex|other],
+                     currency[IDR|USD], mode[spot|margin], multiplier numeric ← ukuran kontrak,
+                     last_price numeric?, price_updated_at?, archived)  UNIQUE (user, symbol, currency)
 
-trades              (id, user_id, account_id, asset_id,
-                     side[buy|sell|long|short], quantity numeric, price numeric,
-                     fee numeric, opened_at, closed_at?, close_price numeric?,
-                     realized_pnl numeric?, note, created_at)
+trades              (id, user_id, account_id → accounts RESTRICT, asset_id → invest_assets RESTRICT,
+                     side[buy|sell], quantity, price, fee, traded_on date,
+                     realized_pnl ← dihitung ulang aplikasi (harga rata-rata), note ← jurnal, created_at)
+                     -- account_balances (diganti di 0008) ikut menjumlah arus kas trade
 ```
 
 Relasi penting:
@@ -356,7 +368,7 @@ personal-web/
 │        ├─ page.tsx              ← Dashboard "Hari ini"
 │        ├─ tasks/ projects/      ← Fase 3
 │        ├─ journal/[date] journal/cari journal/actions.ts   ← Fase 4
-│        ├─ money/ money/invest/  ← placeholder s.d. Fase 5
+│        ├─ money/ money/invest/  ← Fase 5a–5d (Ringkasan … Kekayaan, Target, Invest)
 │        └─ settings/
 ├─ components/
 │  ├─ ui/                         ← shadcn (button, card, dialog…)
@@ -569,7 +581,7 @@ Kerjakan bertahap, tiap fase menghasilkan sesuatu yang bisa langsung dipakai.
 | **2. Auth & Shell** | Supabase, login, middleware `/app`, sidebar Life OS | Ruang private bisa diakses ✅ (login teruji di produksi 2026-11-10) |
 | **3. Projects & Tasks** | CRUD project + task + lampiran, Kanban; Portfolio mulai ambil data dari DB | Kumpulan tugas/project jalan (kode + SQL 0001 ✅ 2026-11-10; uji di perangkat menunggu Rahul) |
 | **4. Journal** | Editor BlockNote, satu entri per hari, mood, kalender, search | Journaling harian jalan (kode ✅ 2026-11-11, SQL 0003 ✅ dicek 2026-12-01; uji perangkat menunggu Rahul) |
-| **5. Money** (konsep v2, K-42) | **5a** rekening, kategori berkelompok, transaksi + catat cepat, transfer IDR/USD · **5b** rencana bulanan (pemasukan per sumber, alokasi per pos & rekening, 50/30/20), ringkasan, laporan · **5c** kekayaan bersih, target, piutang/utang, dana titipan, snapshot · **5d** Invest (aset, trade, P/L) | Money management + jurnal trading jalan |
+| **5. Money** (konsep v2, K-42) | **5a** rekening, kategori berkelompok, transaksi + catat cepat, transfer IDR/USD · **5b** rencana bulanan (pemasukan per sumber, alokasi per pos & rekening, 50/30/20), ringkasan, laporan · **5c** kekayaan bersih, target, piutang/utang, dana titipan, snapshot · **5d** Invest (aset, trade, P/L) | Money management + jurnal trading jalan (5a–5c ✅ kode + SQL + uji 2026-12-01; 5d kode ✅ 2026-12-03, SQL 0008 & uji menunggu) |
 | **6. Dashboard Today** | Gabungkan ringkasan semua modul di `/app` | Satu layar untuk hari ini |
 | **7. Polish** | PWA (install di HP), export data, dark/light, fitur lanjutan | Siap dipakai harian |
 
@@ -718,10 +730,43 @@ yang menjelaskan alasannya.
 | K-40 | 2026-11-12 | Project **PMSF** (Pembelajaran Mesin untuk Sistem Fisis — klasifikasi kondisi katup hidrolik) masuk Portfolio dengan tautan ke **sumber dataset UCI**, bukan folder Drive kelompok | Folder `Proyek_PMSF_Kelompok` terbuka "siapa saja yang punya link" sebagai **Editor** → menautkannya di situs publik = orang asing bisa mengubah/menghapus isi; tidak ada repo GitHub |
 | K-41 | 2026-11-12 | **Foto profil asli** dipakai di About (potret, `preload`), kartu About di Welcome, avatar navbar & menu HP, dan avatar akun Life OS; file di `public/images/` dipotong & dikompres dari asli 4000×6000 (potret 1200×1440 ±180 KB, avatar 256×256 ±12 KB), disajikan `next/image` (srcset + blur). Logo "RG" sidebar Life OS tetap sebagai ikon aplikasi | Menggantikan placeholder Fase 1; file asli 4000×6000 terlalu berat untuk web (aturan skill: ukuran sesuai tampilan) |
 | K-42 | 2026-12-01 | **Konsep Money v2** mengikuti metode spreadsheet planner Rahul (pemasukan per sumber → alokasi Kebutuhan/Keinginan/Tabungan per rekening → realisasi → laporan → kekayaan) dengan penyempurnaan: realisasi dari transaksi asli, saldo dihitung + cocokkan saldo, rollover, aman/hari, piutang/utang, dana titipan di luar kekayaan, snapshot bulanan; dikerjakan bertahap 5a–5d. **Dikonfirmasi Rahul 2026-12-01:** periode = bulan kalender (hitung mundur gajian tetap tampil), mulai bersih dari Desember 2026 (tanpa import sheet; kategori/sumber/rekening awal dari Setup sheet), target 50/30/20 (bisa diubah) | Sheet sudah jadi kebiasaan Rahul; kelemahannya (realisasi = salinan rencana, saldo tak terlacak, dana organisasi tercampur) diperbaiki di aplikasi |
+| K-43 | 2026-12-03 | **Invest (Fase 5d):** trade dicatat per eksekusi (fill) beli/jual, bukan "trade bulat" buka–tutup; posisi & P/L terealisasi dengan **metode harga rata-rata** per rekening+aset (`realized_pnl` dihitung ulang server tiap perubahan); aset punya **mode** spot/margin & ukuran kontrak; mata uang aset = mata uang rekening broker; **saldo broker ikut arus kas trade** lewat view `account_balances`; nilai posisi terbuka masuk Kekayaan (likuid); harga manual; spot tidak boleh minus; angka desimal gaya Indonesia (koma), titik ribuan hanya untuk IDR | Satu model untuk investasi bertahap (DCA saham/crypto) dan trading forex long/short; tanpa saldo broker yang ikut trade, kekayaan dobel-hitung (kas + saham) |
 
 ---
 
 ## 12. Log Pengerjaan (History)
+
+### 2026-12-03 — Sesi 16: Fase 5d — Invest
+- Rahul: "lanjutkan pengerjaan terakhir" → langkah berikutnya di Bagian 13 = Fase 5d Invest. Model
+  diputuskan Claude (K-43), dicatat untuk dikonfirmasi.
+- Catatan commit `2d9db1e` (Sesi 15, belum tercatat): `SnapshotRecorder` mengabaikan kegagalan jaringan
+  (`recordSnapshot().catch(() => {})`) — dicoba lagi saat Kekayaan dibuka berikutnya.
+- `supabase/migrations/0008_invest.sql`: `invest_assets`, `trades` (FK RESTRICT ke rekening & aset), RLS
+  pemilik + policy trade memeriksa rekening & aset milik user, view `account_balances` diganti agar
+  menjumlah arus kas trade (spot ∓nilai−fee, margin P/L−fee).
+- `lib/lifeos/invest.ts`: tipe, `replayTrades` (harga rata-rata, tutup sebagian, berbalik arah, deteksi
+  jual melebihi posisi spot), `computePositions`, `investHoldings`, `tradeCash`, `parseDecimal`,
+  `formatPrice/Qty`. DAL `getInvestAssets`, `getTrades`, `getInvestHoldings` (kosong sebelum 0008 →
+  Kekayaan tetap jalan). `computeNetWorth` menerima nilai Invest; Kekayaan & `recordSnapshot` memakainya.
+- `app/(private)/app/money/invest-actions.ts`: aset (tambah/ubah — mata uang/mode/kontrak terkunci bila
+  sudah ada trade; harga terkini; arsip; hapus hanya tanpa trade), trade simpan/hapus → putar ulang
+  pasangan rekening+aset (lama & baru bila dipindah), tolak bila spot jadi minus, tulis `realized_pnl`
+  semua trade yang berubah; tanggal tidak boleh masa depan; rekening harus semata uang dengan aset.
+  `deleteAccount` kini juga menolak rekening yang punya trade.
+- Halaman `/app/money/invest` (menggantikan placeholder): kartu nilai posisi terbuka, P/L berjalan, P/L
+  terealisasi tahun ini (bersih fee), win rate; posisi terbuka (Long/Short/Dimiliki, jumlah, rata-rata,
+  harga terkini/“belum diisi”, nilai, P/L & %, Perbarui harga) + chip per kelas; jurnal trading (30
+  terbaru, filter per aset, “Tampilkan semua”, ketuk untuk ubah/hapus); posisi ditutup (P/L bersih);
+  kelola aset. Komponen `components/lifeos/invest.tsx` (form trade di lembar: aset, arah, rekening
+  semata uang [broker dulu], jumlah, harga, fee, tanggal, jurnal; “Catat lagi?” setelah simpan).
+- Kekayaan: teks aset non-kas mengingatkan saham/crypto/forex di Invest sudah dihitung otomatis.
+  Today: banner "Fase 5 · Money & Invest", kartu Money = Fase 5.
+- Uji logika (skrip Node di scratchpad): rata-rata 2 lot@1.000 + 2 lot@1.200 = 1.100, jual 3 lot@1.300 →
+  P/L 60.000 ✓; jual melebihi posisi spot terdeteksi ✓; short EURUSD 1 lot 1,1000 → 1,0950 = +500 ✓;
+  berbalik arah ✓; urutan input acak ✓; arus kas beli spot ✓; nilai & P/L berjalan posisi ✓; parser
+  angka ("0,5", "1.000.000", "1.085" USD, "1.234,56") ✓.
+- Lint, `tsc`, build lolos. Belum diuji di aplikasi dengan login (SQL 0008 belum dijalankan; sebelum itu
+  Invest menampilkan "Database belum disiapkan → 0008_invest.sql", halaman Money lain normal).
 
 Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 
@@ -1196,8 +1241,15 @@ Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
 - [x] **Rahul:** jalankan `supabase/migrations/0007_wealth.sql` — 2026-12-01 (terkonfirmasi REST)
 - [ ] **Rahul:** isi Money → Kekayaan: aset non-kas (emas, reksa dana, BPJS, …), piutang/utang, target
       kekayaan; tandai rekening organisasi sebagai "Dana titipan"; buat target di Money → Target.
-- [ ] Fase 5d — Invest (aset, trade beli/jual/long/short, posisi & rata-rata harga, P/L, jurnal
-      trading); nilai saham/crypto/forex di Kekayaan diambil dari Invest.
+- [x] Fase 5d (kode) — Invest: aset, trade beli/jual/long/short, posisi & rata-rata harga, P/L, jurnal
+      trading; nilai posisi masuk Kekayaan — 2026-12-03, Sesi 16
+- [ ] **Rahul:** jalankan `supabase/migrations/0008_invest.sql` di SQL Editor, lalu kabari Claude
+      untuk uji ujung-ke-ujung 5d (rekening & aset "UJI", dihapus setelahnya).
+- [ ] **Rahul:** konfirmasi model Invest K-43 (trade per eksekusi + harga rata-rata, mode spot/margin).
+- [ ] **Rahul:** isi Invest: rekening jenis Broker (IDR/USD) + saldo via Transfer, tambah aset, catat
+      posisi yang sedang dipegang (satu trade beli dengan harga rata-rata dari broker), isi harga terkini.
+- [ ] Invest lanjutan (opsional): harga otomatis dari API (crypto/saham/forex), grafik ekuitas, statistik
+      per setup/tag di jurnal trading, impor riwayat dari CSV broker.
 - Catatan teknis: di Windows PowerShell 5.1 jangan pakai `Get-Content`/`Set-Content` tanpa
   `-Encoding UTF8` untuk file repo (default ANSI merusak karakter non-ASCII; insiden Sesi 15).
 - [ ] **Rahul:** uji di perangkat: tambah/centang/edit task, Kanban, buat project + lampiran,

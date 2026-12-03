@@ -10,7 +10,7 @@ const modules = [
   { href: "/app/tasks", title: "Tasks", desc: "List & Kanban, konteks Kuliah · BEM · Asprak · GMRT · KKN", phase: "Fase 3", icon: SquareCheckBig },
   { href: "/app/projects", title: "Projects", desc: "Project + lampiran; tandai Publik → tampil di Portfolio", phase: "Fase 3", icon: FolderClosed },
   { href: "/app/journal", title: "Jurnal", desc: "Satu halaman per hari, editor blok, mood & tag", phase: "Fase 4", icon: BookOpen },
-  { href: "/app/money", title: "Money", desc: "Rekening IDR & USD, transaksi, komposisi 50/30/20", phase: "Fase 5a", icon: Wallet },
+  { href: "/app/money", title: "Money", desc: "Transaksi, rencana 50/30/20, laporan, kekayaan bersih & target", phase: "Fase 5", icon: Wallet },
   { href: "/app/money/invest", title: "Invest", desc: "Trade forex, saham, crypto + jurnal trading", phase: "Fase 5d", icon: TrendingUp },
 ];
 
@@ -24,10 +24,10 @@ export default function TodayPage() {
 
       <section className="relative overflow-hidden rounded-[32px] bg-linear-to-br from-sky-750 via-sky-700 to-sky-600 p-7 text-white sm:p-9">
         <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-sky-300/30 blur-3xl" />
-        <p className="text-xs font-semibold tracking-[0.14em] text-sky-100 uppercase">Fase 5a · Money</p>
-        <h2 className="mt-2 max-w-xl text-3xl leading-tight font-light">Money sudah aktif: rekening & transaksi.</h2>
+        <p className="text-xs font-semibold tracking-[0.14em] text-sky-100 uppercase">Fase 5 · Money & Invest</p>
+        <h2 className="mt-2 max-w-xl text-3xl leading-tight font-light">Money lengkap: rencana, kekayaan, dan Invest.</h2>
         <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-sky-50">
-          Catat pengeluaran dan pemasukan hari ini. Berikutnya: rencana bulanan 50/30/20 (Fase 5b).
+          Catat pengeluaran hari ini, cek rencana 50/30/20, dan catat trade beserta jurnalnya di Invest.
         </p>
         <Link
           href="/app/money"

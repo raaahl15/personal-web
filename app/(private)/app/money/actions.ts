@@ -199,6 +199,9 @@ export async function deleteAccount(id: string): Promise<ActionResult> {
     .select("id", { count: "exact", head: true })
     .or(`account_id.eq.${id},to_account_id.eq.${id}`);
   if (count) return { error: "Rekening ini punya transaksi — arsipkan saja agar riwayat tetap ada." };
+  // Trade Invest (0008) juga merujuk rekening; tabel belum ada → count null → lanjut.
+  const { count: trades } = await supabase.from("trades").select("id", { count: "exact", head: true }).eq("account_id", id);
+  if (trades) return { error: "Rekening ini punya trade di Invest — arsipkan saja agar riwayat tetap ada." };
   const { error } = await supabase.from("accounts").delete().eq("id", id);
   if (error) return dbError(error.message);
   refresh();
