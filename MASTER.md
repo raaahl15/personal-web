@@ -12,7 +12,7 @@
 | Situs (Vercel) | https://raaahl15.vercel.app (auto-deploy dari `main`; alamat lama `personal-web-coral-pi.vercel.app` & `raaahl15-personal-web.vercel.app` sudah mati — `DEPLOYMENT_NOT_FOUND`, dicek 2026-12-01) |
 | Supabase | Project `xhoonuobulugboohqxqc` (region Sydney `ap-southeast-2`, paket Free) — URL `https://xhoonuobulugboohqxqc.supabase.co` |
 | Status saat ini | **Fase 5a — Money (selesai & teruji):** rekening IDR/USD, kategori Kebutuhan/Keinginan/Tabungan, transaksi + catat cepat, transfer, cocokkan saldo, kurs, komposisi vs target 50/30/20 (konsep v2 K-42 dari spreadsheet planner). Fase 4 Jurnal aktif (SQL 0001–0005 sudah jalan). Situs: raaahl15.vercel.app. **Fase 5b (selesai & teruji):** rencana bulanan per sumber/pos/rekening, salin bulan lalu + sisa, laporan tahunan, aman dibelanjakan /hari, transaksi berulang (SQL 0001–0006 sudah jalan). **Fase 5c (selesai & teruji):** kekayaan bersih, aset non-kas, piutang/utang, dana titipan terpisah, target tabungan/pemasukan, snapshot bulanan (SQL 0001–0007 sudah jalan). Berikutnya: Fase 5d Invest |
-| Terakhir diperbarui | 2026-12-01 |
+| Terakhir diperbarui | 2026-12-12 |
 
 ## Daftar Isi
 
@@ -718,12 +718,24 @@ yang menjelaskan alasannya.
 | K-40 | 2026-11-12 | Project **PMSF** (Pembelajaran Mesin untuk Sistem Fisis — klasifikasi kondisi katup hidrolik) masuk Portfolio dengan tautan ke **sumber dataset UCI**, bukan folder Drive kelompok | Folder `Proyek_PMSF_Kelompok` terbuka "siapa saja yang punya link" sebagai **Editor** → menautkannya di situs publik = orang asing bisa mengubah/menghapus isi; tidak ada repo GitHub |
 | K-41 | 2026-11-12 | **Foto profil asli** dipakai di About (potret, `preload`), kartu About di Welcome, avatar navbar & menu HP, dan avatar akun Life OS; file di `public/images/` dipotong & dikompres dari asli 4000×6000 (potret 1200×1440 ±180 KB, avatar 256×256 ±12 KB), disajikan `next/image` (srcset + blur). Logo "RG" sidebar Life OS tetap sebagai ikon aplikasi | Menggantikan placeholder Fase 1; file asli 4000×6000 terlalu berat untuk web (aturan skill: ukuran sesuai tampilan) |
 | K-42 | 2026-12-01 | **Konsep Money v2** mengikuti metode spreadsheet planner Rahul (pemasukan per sumber → alokasi Kebutuhan/Keinginan/Tabungan per rekening → realisasi → laporan → kekayaan) dengan penyempurnaan: realisasi dari transaksi asli, saldo dihitung + cocokkan saldo, rollover, aman/hari, piutang/utang, dana titipan di luar kekayaan, snapshot bulanan; dikerjakan bertahap 5a–5d. **Dikonfirmasi Rahul 2026-12-01:** periode = bulan kalender (hitung mundur gajian tetap tampil), mulai bersih dari Desember 2026 (tanpa import sheet; kategori/sumber/rekening awal dari Setup sheet), target 50/30/20 (bisa diubah) | Sheet sudah jadi kebiasaan Rahul; kelemahannya (realisasi = salinan rencana, saldo tak terlacak, dana organisasi tercampur) diperbaiki di aplikasi |
+| K-44 | 2026-12-12 | **Keepalive Supabase:** Vercel Cron memanggil `/api/keepalive` 2× sehari (01:00 & 13:00 UTC = 08:00 & 20:00 WIB); route membaca 1 baris project publik lewat kunci publik (tanpa menulis). Opsional: isi env `CRON_SECRET` di Vercel agar route hanya melayani Vercel Cron | Paket Free mem-pause project setelah ±7 hari tanpa aktivitas database (ter-pause 19 Nov & Sesi 15; peringatan lagi 10 Des). Nomor K-43 dipakai Fase 5d di branch `claude/quirky-mayer-7x2l4x` |
 
 ---
 
 ## 12. Log Pengerjaan (History)
 
 Urutan terbaru di atas. Setiap sesi kerja menambah satu entri.
+
+### 2026-12-12 — Sesi 17: Keepalive Supabase
+- Rahul: "Add keepalive" — setelah email Supabase 10 Des bahwa project `xhoonuobulugboohqxqc` akan
+  di-pause lagi karena kurang aktivitas (sebelumnya sudah ter-pause 19 Nov).
+- Ditambah `app/api/keepalive/route.ts` (GET; baca `request.headers` → selalu dinamis per request
+  dengan Cache Components) yang membaca 1 baris `projects` publik via `createPublicClient()`.
+- Ditambah `vercel.json` dengan 2 Cron Job harian ke `/api/keepalive` (01:00 & 13:00 UTC). Cron Vercel
+  hanya jalan di deployment produksi (`main`).
+- Bila env `CRON_SECRET` diisi di Vercel, route menolak panggilan tanpa header yang cocok (K-44).
+- Catatan: dibuat dari `main` (`2d9db1e`), terpisah dari branch Fase 5d; `MASTER.md` mungkin bentrok
+  saat Fase 5d digabung — cukup pertahankan kedua entri.
 
 ### 2026-12-01 — Sesi 15: Rapikan MASTER.md
 - Rahul: "rapikan dulu MASTER.md yang tidak sinkron".
